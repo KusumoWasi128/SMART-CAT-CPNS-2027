@@ -7,6 +7,7 @@ import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
   return {
+    base: '/SMART-CAT-CPNS-2027/',
     plugins: [
       react(),
       tailwindcss(),
@@ -23,7 +24,7 @@ export default defineConfig(() => {
           'offline.html',
         ],
         manifest: {
-          id: '/',
+          id: '/SMART-CAT-CPNS-2027/',
           name: 'SMART CAT CPNS 2027',
           short_name: 'CAT CPNS 27',
           description:
@@ -32,8 +33,8 @@ export default defineConfig(() => {
           background_color: '#E8F0EB',
           display: 'standalone',
           orientation: 'any',
-          start_url: '/',
-          scope: '/',
+          start_url: '/SMART-CAT-CPNS-2027/',
+          scope: '/SMART-CAT-CPNS-2027/',
           lang: 'id',
           categories: ['education', 'productivity'],
           icons: [

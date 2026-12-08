@@ -96,6 +96,36 @@ function generateTiuQuestions(): Question[] {
     idx++;
   };
 
+  const pushAlignedQ = (
+    subcategory: string,
+    difficulty: Difficulty,
+    question: string,
+    options: [string, string, string, string, string],
+    correctIndex: number,
+    explanation: string,
+    materialRef: string,
+    tip: string,
+    figural: FiguralVisual
+  ) => {
+    const q = question.trim();
+    if (usedQuestions.has(q)) return;
+    usedQuestions.add(q);
+    result.push({
+      id: `TIU-${String(idx).padStart(3, '0')}`,
+      category: 'TIU',
+      subcategory,
+      difficulty,
+      question: q,
+      options,
+      correctIndex,
+      explanation,
+      materialRef,
+      tip,
+      figural,
+    });
+    idx++;
+  };
+
   // 1. VERBAL: ANALOGI (50 questions)
   const analogies: Array<[string, string, string, string, [string, string, string, string], string]> = [
     ['DOKTER : STETOSKOP', 'KOKI : WAJAN', 'alat kerja utama profesi', 'Dokter menggunakan stetoskop, sebagaimana koki menggunakan wajan.', ['KERTAS : BUKU', 'HUJAN : BASAH', 'KAYU : POHON', 'SEPATU : KAKI'], 'Gunakan jembatan kalimat "[Profesi] menggunakan [alat]".'],
@@ -129,7 +159,7 @@ function generateTiuQuestions(): Question[] {
   analogies.forEach(([left, right, rel, exp, dist, tip], i) => {
     pushQ(
       'Analogi',
-      i % 3 === 0 ? 'Mudah' : 'Menengah',
+      i < 15 ? 'Mudah' : 'Menengah',
       `Tentukan pasangan kata yang memiliki hubungan setara dengan: ${left} = ...`,
       right,
       dist,
@@ -143,7 +173,7 @@ function generateTiuQuestions(): Question[] {
     const [l1, l2] = left.split(' : ');
     pushQ(
       'Analogi',
-      'Menengah',
+      i < 10 ? 'Menengah' : 'Sulit',
       `Padanan hubungan kata yang paling tepat untuk ${r1} : ${r2} adalah...`,
       `${l1} : ${l2}`,
       dist,
@@ -172,7 +202,7 @@ function generateTiuQuestions(): Question[] {
     // Pattern 1: Modus Tollens
     pushQ(
       'Silogisme',
-      i % 2 === 0 ? 'Mudah' : 'Menengah',
+      i < 8 ? 'Mudah' : 'Menengah',
       `Jika seseorang adalah ${A}, maka ia wajib ${B}. Raka tidak ${B}. Kesimpulan yang sahih adalah...`,
       `Raka bukan seorang ${A}`,
       [
@@ -226,7 +256,7 @@ function generateTiuQuestions(): Question[] {
     // Pattern 4: Negation of Universal Quantifier
     pushQ(
       'Silogisme',
-      'Menengah',
+      i < 2 ? 'Menengah' : 'Sulit',
       `Ingkaran (negasi) yang tepat dari pernyataan "Semua ${A} mampu ${B}" adalah...`,
       `Ada ${A} yang tidak mampu ${B}`,
       [
@@ -269,7 +299,7 @@ function generateTiuQuestions(): Question[] {
     // Queue order: exact 1..5 -> n3, n1, n4, n2, n5
     pushQ(
       'Analisis',
-      'Menengah',
+      i < 4 ? 'Menengah' : 'Sulit',
       `Dalam antrean loket bernomor 1 hingga 5 untuk ${n1}, ${n2}, ${n3}, ${n4}, dan ${n5}: ${n5} mendapat giliran paling akhir. ${n2} tepat di depan ${n5}. ${n3} berada di urutan paling awal. Jika ${n1} tepat setelah ${n3}, maka urutan ketiga ditempati oleh...`,
       n4,
       [n1, n2, n3, n5],
@@ -451,7 +481,7 @@ function generateTiuQuestions(): Question[] {
     const passage = `Penerapan tata kelola berbasis data pada program ${topic.toLowerCase()} mampu memangkas waktu tunggu proses administrasi hingga ${pct}%. Kendati demikian, pemutakhiran data lapangan secara berkala tetap mutlak diperlukan agar kebijakan tepat sasaran.`;
     pushQ(
       'Pemahaman Bacaan',
-      i % 2 === 0 ? 'Mudah' : 'Menengah',
+      i < 6 ? 'Mudah' : 'Menengah',
       `Bacalah kutipan: "${passage}" Simpulan paling logis dari bacaan tentang ${topic.toLowerCase()} adalah...`,
       `Efisiensi waktu sebesar ${pct}% pada ${topic.toLowerCase()} harus dijaga melalui pembaruan data berkala`,
       [
@@ -467,7 +497,7 @@ function generateTiuQuestions(): Question[] {
     );
     pushQ(
       'Pemahaman Bacaan',
-      'Menengah',
+      i < 4 ? 'Menengah' : 'Sulit',
       `Berdasarkan kutipan mengenai ${topic.toLowerCase()}: "${passage}", tujuan utama pemutakhiran data lapangan berkala adalah...`,
       'Memastikan kebijakan yang diambil tetap tepat sasaran',
       [
@@ -483,21 +513,20 @@ function generateTiuQuestions(): Question[] {
     );
   });
 
-  // 5. NUMERIK: ARITMETIKA (55 questions) - 100% mathematically computed!
-  for (let i = 0; i < 55; i++) {
+  // 5. NUMERIK: ARITMETIKA (50 questions) - 100% mathematically computed & distinct!
+  for (let i = 0; i < 50; i++) {
     if (i % 3 === 0) {
-      // a^2 - b^2 + c * d
-      const b = 15 + (i % 9) * 5;
-      const a = b + 20 + (i % 4) * 10;
-      const c = 4 + (i % 5) * 2;
-      const d = 15 + (i % 4) * 5;
+      const b = 12 + i * 2;
+      const a = b + 15 + (i % 5) * 3;
+      const c = 3 + (i % 7);
+      const d = 10 + (i % 6) * 2;
       const ans = a * a - b * b + c * d;
       const dist = buildNumericDistractors(ans, [-200, -100, 100, 250, -50, 50], (n) =>
         n.toLocaleString('id-ID')
       );
       pushQ(
         'Aritmetika',
-        'Menengah',
+        Math.floor(i / 3) < 10 ? 'Menengah' : 'Sulit',
         `Hasil perhitungan dari ${a}² - ${b}² + ${c} × ${d} adalah...`,
         ans.toLocaleString('id-ID'),
         dist,
@@ -507,18 +536,17 @@ function generateTiuQuestions(): Question[] {
         i + 400
       );
     } else if (i % 3 === 1) {
-      // Distributive factoring: k*m + k*n - k*p
-      const k = 12 + (i % 13);
-      const m = 45 + i;
-      const n = 55 - (i % 10);
-      const p = 20 + (i % 7);
+      const k = 11 + i;
+      const m = 40 + i;
+      const n = 60 - (i % 9);
+      const p = 15 + (i % 7);
       const ans = k * (m + n - p);
       const dist = buildNumericDistractors(ans, [-k, k, 2 * k, -2 * k, 10], (nVal) =>
         nVal.toLocaleString('id-ID')
       );
       pushQ(
         'Aritmetika',
-        'Mudah',
+        Math.floor(i / 3) < 14 ? 'Mudah' : 'Menengah',
         `Nilai dari (${k} × ${m}) + (${k} × ${n}) - (${k} × ${p}) adalah...`,
         ans.toLocaleString('id-ID'),
         dist,
@@ -528,13 +556,12 @@ function generateTiuQuestions(): Question[] {
         i + 450
       );
     } else {
-      // Mixed arithmetic with division & square root
-      const rootBase = 6 + (i % 9);
+      const rootBase = 5 + i;
       const sq = rootBase * rootBase;
-      const divisor = 3 + (i % 5);
-      const quotient = 12 + (i % 11);
+      const divisor = 3 + (i % 6);
+      const quotient = 10 + i;
       const dividend = divisor * quotient;
-      const mult = 5 + (i % 6);
+      const mult = 4 + (i % 7);
       const ans = rootBase + quotient * mult;
       const dist = buildNumericDistractors(ans, [-6, 6, 12, -4, 4], (nVal) =>
         nVal.toLocaleString('id-ID')
@@ -553,12 +580,11 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 6. NUMERIK: DERET ANGKA (55 questions) - mathematically generated & verified!
-  for (let i = 0; i < 55; i++) {
+  // 6. NUMERIK: DERET ANGKA (45 questions) - mathematically generated & strictly distinct!
+  for (let i = 0; i < 45; i++) {
     const type = i % 4;
     if (type === 0) {
-      // 2nd-order arithmetic sequence (increasing differences)
-      const start = 3 + (i % 15);
+      const start = 2 + i;
       const d0 = 2 + (i % 5);
       const step = 2 + (i % 3);
       const seq = [start];
@@ -570,7 +596,7 @@ function generateTiuQuestions(): Question[] {
       const dist = buildNumericDistractors(nextVal, [-step, step, -2, 4, 6], (n) => String(n));
       pushQ(
         'Deret Angka',
-        'Menengah',
+        Math.floor(i / 4) < 7 ? 'Menengah' : 'Sulit',
         `Bilangan yang tepat untuk melengkapi deret berikut: ${shown}, ... adalah...`,
         String(nextVal),
         dist,
@@ -580,8 +606,7 @@ function generateTiuQuestions(): Question[] {
         i + 560
       );
     } else if (type === 1) {
-      // Geometric *2 + k
-      const a0 = 2 + (i % 6);
+      const a0 = 1 + i;
       const c = (i % 5) + 1;
       const seq = [a0];
       for (let k = 0; k < 4; k++) {
@@ -602,18 +627,17 @@ function generateTiuQuestions(): Question[] {
         i + 620
       );
     } else if (type === 2) {
-      // Alternating 2-track sequence
-      const a0 = 10 + (i % 12);
-      const b0 = 40 + (i % 15);
-      const da = 4 + (i % 4);
-      const db = -(3 + (i % 3));
+      const a0 = 8 + i;
+      const b0 = 45 + i * 2;
+      const da = 3 + (i % 4);
+      const db = -(2 + (i % 3));
       const seq = [a0, b0, a0 + da, b0 + db, a0 + 2 * da, b0 + 2 * db];
       const nextVal = a0 + 3 * da;
       const shown = seq.join(', ');
       const dist = buildNumericDistractors(nextVal, [-da, da, -2, 3, 5], (n) => String(n));
       pushQ(
         'Deret Angka',
-        'Menengah',
+        Math.floor(i / 4) < 6 ? 'Menengah' : 'Sulit',
         `Lanjutkan pola dua larik berikut: ${shown}, ...`,
         String(nextVal),
         dist,
@@ -623,9 +647,8 @@ function generateTiuQuestions(): Question[] {
         i + 680
       );
     } else {
-      // Fibonacci-like sequence
-      const a0 = 2 + (i % 7);
-      const a1 = 5 + (i % 8);
+      const a0 = 1 + i;
+      const a1 = 4 + i + (i % 3);
       const seq = [a0, a1];
       for (let k = 2; k < 6; k++) {
         seq.push(seq[k - 1] + seq[k - 2]);
@@ -647,23 +670,21 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 7. NUMERIK: PERBANDINGAN (45 questions)
-  for (let i = 0; i < 45; i++) {
+  // 7. NUMERIK: PERBANDINGAN (35 questions)
+  const stoppedCombos: Array<[number, number, number, number]> = [
+    [12, 30, 10, 4],
+    [15, 24, 8, 4],
+    [20, 25, 10, 3],
+    [18, 22, 6, 4],
+    [24, 20, 5, 3],
+    [16, 26, 8, 6],
+    [14, 28, 8, 6],
+  ];
+  for (let i = 0; i < 35; i++) {
     if (i % 2 === 0) {
-      // Stopped project inverse proportion: exact integer extra workers!
-      // Pick remDaysNormal = 10 or 12 or 15, stopDays = 2,3,4,5 so extra is exact integer
-      const combos: Array<[number, number, number, number]> = [
-        [12, 30, 10, 4], // total work left = 12*20=240, rem=16? Wait: total=30, worked=10, stop=4 -> rem=16 -> 240/16=15 -> extra=3
-        [15, 24, 8, 4],  // left=15*16=240, rem=12 -> 20 -> extra=5
-        [20, 25, 10, 3], // left=20*15=300, rem=12 -> 25 -> extra=5
-        [18, 22, 6, 4],  // left=18*16=288, rem=12 -> 24 -> extra=6
-        [24, 20, 5, 3],  // left=24*15=360, rem=12 -> 30 -> extra=6
-        [16, 26, 8, 6],  // left=16*18=288, rem=12 -> 24 -> extra=8
-        [14, 28, 8, 6],  // left=14*20=280, rem=14 -> 20 -> extra=6
-        [21, 22, 7, 5],  // left=21*15=315, rem=10 -> wait 31.5! Avoid! Let's compute & assert integer!
-      ];
-      const kScale = 1 + (i % 3);
-      const base = combos[i % 7];
+      const j = i / 2; // 0..17
+      const kScale = 1 + Math.floor(j / stoppedCombos.length); // 1, 2, 3
+      const base = stoppedCombos[j % stoppedCombos.length];
       const workers = base[0] * kScale;
       const totalDays = base[1];
       const worked = base[2];
@@ -686,16 +707,16 @@ function generateTiuQuestions(): Question[] {
         i + 800
       );
     } else {
-      // Direct proportion: distance & fuel
-      const fuel1 = 4 + (i % 6);
-      const kmPerLiter = 12 + (i % 5);
+      const j = (i - 1) / 2; // 0..16
+      const fuel1 = 3 + j;
+      const kmPerLiter = 11 + (j % 5);
       const dist1 = fuel1 * kmPerLiter;
-      const fuel2 = fuel1 + 3 + (i % 5);
+      const fuel2 = fuel1 + 3 + (j % 4);
       const dist2 = fuel2 * kmPerLiter;
       const dist = buildNumericDistractors(dist2, [-kmPerLiter, kmPerLiter, 10, -10, 20], (n) => `${n} km`);
       pushQ(
         'Perbandingan',
-        'Mudah',
+        j < 12 ? 'Mudah' : 'Menengah',
         `Sebuah kendaraan dinas menghabiskan ${fuel1} liter BBM untuk menempuh jarak ${dist1} km. Pada kecepatan rata-rata yang sama, berapa jarak yang dapat ditempuh dengan ${fuel2} liter BBM?`,
         `${dist2} km`,
         dist,
@@ -707,17 +728,22 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 8. NUMERIK: PERSENTASE (45 questions)
-  for (let i = 0; i < 45; i++) {
+  // 8. NUMERIK: PERSENTASE (30 questions)
+  const doubleDiscounts: Array<[number, number]> = [
+    [10, 5], [10, 15], [10, 20], [15, 10], [15, 20],
+    [20, 5], [20, 10], [20, 15], [25, 10], [25, 20],
+    [30, 10], [30, 15], [35, 10], [40, 15], [50, 10],
+  ];
+  for (let i = 0; i < 30; i++) {
     if (i % 2 === 0) {
-      // Reverse discount -> find original price
-      const disc = [10, 15, 20, 25, 30][i % 5];
-      const orig = (150 + i * 15) * 1000;
+      const j = i / 2; // 0..14
+      const disc = [10, 15, 20, 25, 30][j % 5];
+      const orig = (120 + j * 25) * 1000;
       const paid = (orig * (100 - disc)) / 100;
       const dist = buildNumericDistractors(orig, [-25000, 25000, -50000, 50000, 30000], formatRp);
       pushQ(
         'Persentase',
-        'Menengah',
+        j < 6 ? 'Mudah' : 'Menengah',
         `Setelah mendapatkan diskon ${disc}%, seorang pembeli membayar ${formatRp(paid)} untuk sebuah perangkat kerja. Berapakah harga awal perangkat tersebut sebelum diskon?`,
         formatRp(orig),
         dist,
@@ -727,9 +753,8 @@ function generateTiuQuestions(): Question[] {
         i + 900
       );
     } else {
-      // Double discount equivalent
-      const d1 = [10, 20, 25, 30, 40][i % 5];
-      const d2 = [5, 10, 20, 15, 10][(i * 2) % 5];
+      const j = (i - 1) / 2; // 0..14
+      const [d1, d2] = doubleDiscounts[j];
       const eq = d1 + d2 - (d1 * d2) / 100;
       const fmt = (n: number) => `${Number.isInteger(n) ? n : n.toFixed(1).replace('.', ',')}%`;
       const dist = buildNumericDistractors(eq, [2, -2, (d1 * d2) / 100, -5, 5], fmt);
@@ -747,7 +772,7 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 9. NUMERIK: PECAHAN (45 questions)
+  // 9. NUMERIK: PECAHAN (35 questions)
   const specialFracs: Array<[string, number, number]> = [
     ['12,5%', 1, 8],
     ['25%', 1, 4],
@@ -759,9 +784,9 @@ function generateTiuQuestions(): Question[] {
     ['60%', 3, 5],
     ['80%', 4, 5],
   ];
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 35; i++) {
     const [pctLabel, num1, den1] = specialFracs[i % specialFracs.length];
-    const mult1 = (2 + (i % 6)) * den1;
+    const mult1 = (2 + Math.floor(i / specialFracs.length)) * den1;
     const part1 = (mult1 / den1) * num1;
 
     const den2 = [3, 4, 5, 6][i % 4];
@@ -773,7 +798,7 @@ function generateTiuQuestions(): Question[] {
     const dist = buildNumericDistractors(total, [-4, -2, 2, 4, 6], (n) => String(n));
     pushQ(
       'Pecahan',
-      i % 2 === 0 ? 'Mudah' : 'Menengah',
+      i < 12 ? 'Mudah' : i < 23 ? 'Menengah' : 'Sulit',
       `Nilai dari (${pctLabel} × ${mult1}) + (${num2}/${den2} × ${mult2}) adalah...`,
       String(total),
       dist,
@@ -784,15 +809,15 @@ function generateTiuQuestions(): Question[] {
     );
   }
 
-  // 10. NUMERIK: SOAL CERITA MATEMATIKA (45 questions)
-  for (let i = 0; i < 45; i++) {
+  // 10. NUMERIK: SOAL CERITA MATEMATIKA (30 questions)
+  for (let i = 0; i < 30; i++) {
     if (i % 2 === 0) {
-      // Meeting / Berpapasan problem (exact whole/half hour)
-      const v1 = 40 + (i % 4) * 10;
-      const v2 = 50 + (i % 3) * 10;
-      const hours = 1 + (i % 3); // 1, 2, 3 jam
+      const j = i / 2; // 0..14
+      const v1 = 35 + j * 3;
+      const v2 = 45 + (j % 4) * 5;
+      const hours = 1 + (j % 3);
       const distance = (v1 + v2) * hours;
-      const startHour = 7 + (i % 3);
+      const startHour = 6 + (j % 3);
       const meetHour = startHour + hours;
       const ans = `${String(meetHour).padStart(2, '0')}.00`;
       const dist: [string, string, string, string] = [
@@ -803,7 +828,7 @@ function generateTiuQuestions(): Question[] {
       ];
       pushQ(
         'Soal Cerita Matematika',
-        'Menengah',
+        j < 5 ? 'Mudah' : 'Menengah',
         `Jarak kota A dan B adalah ${distance} km. Pada pukul ${String(startHour).padStart(2, '0')}.00, mobil X berangkat dari kota A menuju B berkecepatan ${v1} km/jam. Pada waktu yang sama, mobil Y berangkat dari kota B menuju A berkecepatan ${v2} km/jam. Pukul berapakah keduanya berpapasan?`,
         ans,
         dist,
@@ -813,15 +838,15 @@ function generateTiuQuestions(): Question[] {
         i + 1060
       );
     } else {
-      // Combined average (Rata-rata gabungan)
-      const n1 = 10 + (i % 5) * 2;
-      const x1 = 72 + (i % 5) * 2;
-      const n2 = 10;
-      const x2 = x1 + 6 + (i % 3) * 3;
+      const j = (i - 1) / 2; // 0..14
+      const sizePairs: Array<[number, number]> = [[10, 10], [15, 10], [12, 8], [16, 4], [15, 25]];
+      const [n1, n2] = sizePairs[j % sizePairs.length];
+      const x1 = 68 + j;
+      const x2 = x1 + 6 + (j % 3) * 2;
       const totalScore = n1 * x1 + n2 * x2;
       const totalN = n1 + n2;
       const avg = totalScore / totalN;
-      const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ','));
+      const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, '').replace('.', ','));
       const dist = buildNumericDistractors(avg, [-1.5, 1.5, -3, 3, 2], fmt);
       pushQ(
         'Soal Cerita Matematika',
@@ -837,16 +862,16 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 11. NUMERIK: KUANTITATIF X vs Y (40 questions)
-  for (let i = 0; i < 40; i++) {
+  // 11. NUMERIK: KUANTITATIF X vs Y (25 questions)
+  for (let i = 0; i < 25; i++) {
     const caseType = i % 4;
+    const subIdx = Math.floor(i / 4);
     if (caseType === 0) {
-      // x^2 = k^2, y = k - 1 -> indeterminate
-      const k = 3 + (i % 8);
+      const k = 3 + subIdx; // 3..9 (7 questions)
       const y = k - 1;
       pushQ(
         'Kuantitatif',
-        'Menengah',
+        subIdx < 5 ? 'Menengah' : 'Sulit',
         `Diketahui x adalah bilangan bulat yang memenuhi x² = ${k * k}, sedangkan y = ${y}. Hubungan yang tepat antara x dan y adalah...`,
         'Hubungan x dan y tidak dapat ditentukan',
         ['x > y', 'x < y', 'x = y', 'x = 2y'],
@@ -856,14 +881,13 @@ function generateTiuQuestions(): Question[] {
         i + 1180
       );
     } else if (caseType === 1) {
-      // Definite P > Q using algebraic expressions
-      const a = 4 + (i % 9);
-      const b = 2 + (i % 5);
+      const a = 5 + subIdx; // 5..10 (6 questions)
+      const b = 2 + (subIdx % 3);
       const pVal = a * b + a;
       const qVal = a * b + b;
       pushQ(
         'Kuantitatif',
-        'Mudah',
+        subIdx < 4 ? 'Mudah' : 'Menengah',
         `Diketahui P = ${a} × ${b} + ${a} dan Q = ${a} × ${b} + ${b}. Hubungan yang benar antara P dan Q adalah...`,
         'P > Q',
         ['P < Q', 'P = Q', 'P = 2Q', 'Hubungan P dan Q tidak dapat ditentukan'],
@@ -873,8 +897,7 @@ function generateTiuQuestions(): Question[] {
         i + 1230
       );
     } else if (caseType === 2) {
-      // 0 < x < 1: compare x vs x^2
-      const exp = 2 + (i % 3);
+      const exp = 2 + subIdx; // x^2..x^7 (6 questions)
       pushQ(
         'Kuantitatif',
         'Sulit',
@@ -887,9 +910,8 @@ function generateTiuQuestions(): Question[] {
         i + 1280
       );
     } else {
-      // Linear inequality comparison
-      const m = 3 + (i % 5);
-      const val = 6 + (i % 6);
+      const m = 3 + (subIdx % 4);
+      const val = 5 + subIdx; // 5..10 (6 questions)
       const p = m * val;
       const q = m * (val + 2);
       pushQ(
@@ -906,7 +928,7 @@ function generateTiuQuestions(): Question[] {
     }
   }
 
-  // 12. FIGURAL (60 questions across Analogi Gambar, Ketidaksamaan Gambar, Serial Gambar, Pola Visual)
+  // 12. FIGURAL (100 questions: 25 Analogi Gambar + 25 Ketidaksamaan Gambar + 25 Serial Gambar + 25 Pola Visual)
   const shapes: Array<'triangle' | 'square' | 'pentagon' | 'hexagon' | 'diamond' | 'star' | 'circle' | 'cross'> = [
     'triangle',
     'square',
@@ -932,153 +954,283 @@ function generateTiuQuestions(): Question[] {
     solid: 'berisi warna penuh',
     striped: 'berarsir garis',
   };
+  const fills: Array<'outline' | 'solid' | 'striped'> = ['outline', 'solid', 'striped'];
 
-  // 15 Analogi Gambar
-  for (let i = 0; i < 15; i++) {
-    const s1 = shapes[i % 5];
-    const s2 = shapes[(i + 2) % 5];
-    const rotStep = 90;
+  const rotateAligned = <T,>(items: [T, T, T, T, T], shift: number): { arr: [T, T, T, T, T]; zeroNewIdx: number } => {
+    const s = ((shift % 5) + 5) % 5;
+    const arr: [T, T, T, T, T] = [
+      items[(0 + s) % 5],
+      items[(1 + s) % 5],
+      items[(2 + s) % 5],
+      items[(3 + s) % 5],
+      items[(4 + s) % 5],
+    ];
+    return { arr, zeroNewIdx: (5 - s) % 5 };
+  };
+
+  // 12A. ANALOGI GAMBAR (25 questions)
+  for (let i = 0; i < 25; i++) {
+    const s1 = shapes[i % 8];
+    const s2 = shapes[(i + 1 + Math.floor(i / 8)) % 8];
+    const rotStart = [0, 45, 90, 135][Math.floor(i / 8) % 4];
+    const rotStep = [45, 90, 135, 180][i % 4];
+    const rotTarget = (rotStart + rotStep) % 360;
+    const f1 = fills[i % 3];
+    const f2 = fills[(i + 1) % 3];
     const d1 = 1 + (i % 3);
-    const d2 = d1 + 1;
+    const dStep = i >= 12 ? 2 : 1;
+    const d2 = d1 + dStep;
+    const inner: 'none' | 'line' = i >= 16 ? 'line' : 'none';
 
     const correctOpt: FiguralVisual['optionShapes'][0] = {
       shape: s2,
-      rotation: rotStep,
-      fill: 'solid',
+      rotation: rotTarget,
+      fill: f2,
       dots: d2,
-      inner: 'none',
+      inner,
     };
 
-    const optList: FiguralVisual['optionShapes'] = [
+    const rawOpts: [
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0]
+    ] = [
       correctOpt,
-      { shape: s2, rotation: 0, fill: 'solid', dots: d2, inner: 'none' },
-      { shape: s2, rotation: rotStep, fill: 'outline', dots: d2, inner: 'none' },
-      { shape: s2, rotation: rotStep, fill: 'solid', dots: d1, inner: 'none' },
-      { shape: s1, rotation: rotStep, fill: 'solid', dots: d2, inner: 'none' },
+      { shape: s2, rotation: (rotTarget + 90) % 360, fill: f2, dots: d2, inner },
+      { shape: s2, rotation: rotTarget, fill: f1, dots: d2, inner },
+      { shape: s2, rotation: rotTarget, fill: f2, dots: d1, inner },
+      { shape: s1, rotation: rotTarget, fill: f2, dots: d2, inner },
     ];
 
-    // Rotate options deterministically
-    const shift = i % 5;
-    const shiftedOpts = [
-      optList[(0 + shift) % 5],
-      optList[(1 + shift) % 5],
-      optList[(2 + shift) % 5],
-      optList[(3 + shift) % 5],
-      optList[(4 + shift) % 5],
-    ];
-    const labels = shiftedOpts.map(
-      (o) => `${shapeIndo[o.shape]} (${fillIndo[o.fill]}, rotasi ${o.rotation}°, ${o.dots} titik)`
-    );
-    const correctLabel = labels[shiftedOpts.indexOf(correctOpt)];
-    const wrongLabels = labels.filter((l) => l !== correctLabel) as [string, string, string, string];
+    const { arr: optionShapes, zeroNewIdx: correctIdx } = rotateAligned(rawOpts, i * 2 + 1);
+    const options = optionShapes.map(
+      (o) =>
+        `${shapeIndo[o.shape]} (${fillIndo[o.fill]}, rotasi ${o.rotation}°, ${o.dots} titik${o.inner === 'line' ? ', bergaris dalam' : ''})`
+    ) as [string, string, string, string, string];
 
-    pushQ(
+    const innerDesc = inner === 'line' ? ' berpenunjuk garis' : '';
+    pushAlignedQ(
       'Analogi Gambar',
-      i % 2 === 0 ? 'Mudah' : 'Menengah',
-      `Perhatikan diagram transformasi: Gambar 1 (${shapeIndo[s1]} putih, ${d1} titik) berubah menjadi Gambar 2 (${shapeIndo[s1]} warna penuh, rotasi 90°, ${d2} titik). Jika pola perubahan yang sama diterapkan pada Gambar 3 (${shapeIndo[s2]} putih, ${d1} titik), manakah Gambar 4 yang tepat?`,
-      correctLabel,
-      wrongLabels,
-      `Aturan A→B: rotasi 90° searah jarum jam, isi berubah dari putih menjadi solid penuh, dan jumlah titik bertambah +1 (${d1} → ${d2}). Diterapkan pada ${shapeIndo[s2]} menghasilkan ${correctLabel}.`,
+      i < 6 ? 'Mudah' : i < 17 ? 'Menengah' : 'Sulit',
+      `Perhatikan diagram transformasi: Gambar 1 (${shapeIndo[s1]}${innerDesc}, ${fillIndo[f1]}, rotasi ${rotStart}°, ${d1} titik) berubah menjadi Gambar 2 (${shapeIndo[s1]}${innerDesc}, ${fillIndo[f2]}, rotasi ${rotTarget}°, ${d2} titik). Jika pola yang sama diterapkan pada Gambar 3 (${shapeIndo[s2]}${innerDesc}, ${fillIndo[f1]}, rotasi ${rotStart}°, ${d1} titik), manakah Gambar 4 yang tepat?`,
+      options,
+      correctIdx,
+      `Aturan Gambar 1 → 2: bentuk dasar tetap, rotasi bertambah +${rotStep}° (${rotStart}° → ${rotTarget}°), corak berubah dari ${fillIndo[f1]} menjadi ${fillIndo[f2]}, dan jumlah titik bertambah +${dStep} (${d1} → ${d2}). Diterapkan pada ${shapeIndo[s2]} menghasilkan opsi ${String.fromCharCode(65 + correctIdx)}: ${options[correctIdx]}.`,
       'Figural: Analogi Gambar',
-      'Periksa tiga atribut berurutan: bentuk dasar, warna isi, dan jumlah titik.',
-      i + 1400,
+      'Periksa tiga atribut berurutan: perubahan sudut rotasi, perubahan corak isi, dan selisih jumlah titik.',
       {
         type: 'analogy',
         promptShapes: [
-          { shape: s1, rotation: 0, fill: 'outline', dots: d1, inner: 'none' },
-          { shape: s1, rotation: 90, fill: 'solid', dots: d2, inner: 'none' },
-          { shape: s2, rotation: 0, fill: 'outline', dots: d1, inner: 'none' },
+          { shape: s1, rotation: rotStart, fill: f1, dots: d1, inner },
+          { shape: s1, rotation: rotTarget, fill: f2, dots: d2, inner },
+          { shape: s2, rotation: rotStart, fill: f1, dots: d1, inner },
         ],
-        optionShapes: shiftedOpts,
-      }
-    );
-  }
-
-  // 15 Ketidaksamaan Gambar
-  for (let i = 0; i < 15; i++) {
-    const baseShapes = [
-      { shape: 'triangle' as const, sides: 3 },
-      { shape: 'square' as const, sides: 4 },
-      { shape: 'pentagon' as const, sides: 5 },
-      { shape: 'hexagon' as const, sides: 6 },
-      { shape: 'diamond' as const, sides: 4 },
-    ];
-    const oddIdx = i % 5;
-    const optionShapes: FiguralVisual['optionShapes'] = baseShapes.map((item, k) => ({
-      shape: item.shape,
-      rotation: (k * 45) % 180,
-      fill: 'outline',
-      dots: k === oddIdx ? item.sides - 1 : item.sides,
-      inner: 'none',
-    }));
-
-    const labels = optionShapes.map(
-      (o, k) => `Gambar ${String.fromCharCode(65 + k)}: ${shapeIndo[o.shape]} dengan ${o.dots} titik`
-    );
-    const correctLabel = labels[oddIdx];
-    const wrongLabels = labels.filter((_, k) => k !== oddIdx) as [string, string, string, string];
-
-    pushQ(
-      'Ketidaksamaan Gambar',
-      'Mudah',
-      `Perhatikan kelima gambar bangun datar bertitik berikut. Empat gambar memiliki kesamaan aturan antara jumlah sisi dan jumlah titik, sedangkan satu gambar berbeda. Manakah gambar yang tidak sepola?`,
-      correctLabel,
-      wrongLabels,
-      `Pada empat gambar lainnya, jumlah titik tepat sama dengan jumlah sisi bangun (Segitiga=3, Persegi=4, Segilima=5, Segienam=6). Sedangkan pada ${correctLabel}, jumlah titik tidak sama dengan jumlah sisi bangunnya.`,
-      'Figural: Ketidaksamaan Gambar (Odd One Out)',
-      'Hitung jumlah sisi bangun lalu cocokkan dengan jumlah titik/garis pendukung.',
-      i + 1460,
-      {
-        type: 'odd-one-out',
-        promptShapes: [],
         optionShapes,
       }
     );
   }
 
-  // 15 Serial Gambar
-  for (let i = 0; i < 15; i++) {
-    const s = shapes[i % 4];
-    const startRot = (i * 45) % 360;
-    const stepRot = 45;
+  // 12B. KETIDAKSAMAAN GAMBAR (25 questions across 3 distinct visual rules)
+  const polyPool = [
+    { shape: 'triangle' as const, sides: 3 },
+    { shape: 'square' as const, sides: 4 },
+    { shape: 'pentagon' as const, sides: 5 },
+    { shape: 'hexagon' as const, sides: 6 },
+    { shape: 'diamond' as const, sides: 4 },
+    { shape: 'star' as const, sides: 5 },
+  ];
+
+  for (let i = 0; i < 25; i++) {
+    const oddIdx = (i * 2 + 1) % 5;
+
+    if (i < 9) {
+      // Rule 1 (9 questions): Jumlah sisi/sudut = jumlah titik (kecuali 1 gambar)
+      const skipIdx = i % 6;
+      const selected = polyPool.filter((_, idxP) => idxP !== skipIdx); // 5 shapes
+      const fill = fills[i % 3];
+      const delta = i % 2 === 0 ? -1 : 1;
+      const inner: 'none' | 'line' = i >= 5 ? 'line' : 'none';
+      const optionShapes = selected.map((item, k) => ({
+        shape: item.shape,
+        rotation: (k * 45 + i * 15) % 180,
+        fill,
+        dots: k === oddIdx ? item.sides + delta : item.sides,
+        inner,
+      }));
+      const options = optionShapes.map(
+        (o, k) => `Gambar ${String.fromCharCode(65 + k)}: ${shapeIndo[o.shape]} (${o.dots} titik)`
+      ) as [string, string, string, string, string];
+      const setNames = selected.map((s) => shapeIndo[s.shape]).join(', ');
+
+      pushAlignedQ(
+        'Ketidaksamaan Gambar',
+        i < 6 ? 'Mudah' : 'Menengah',
+        `Amati kelima bangun datar bercorak ${fillIndo[fill]}${inner === 'line' ? ' dengan garis penunjuk dalam' : ''} (${setNames}). Empat gambar memiliki kesamaan hubungan antara jumlah sisi/sudut luar dan jumlah titik, sedangkan satu gambar menyimpang (${delta > 0 ? 'kelebihan' : 'kekurangan'} 1 titik). Manakah gambar yang tidak sepola?`,
+        options,
+        oddIdx,
+        `Pada empat gambar lainnya, jumlah titik tepat sama dengan jumlah sisi/sudut bangunnya. Sedangkan pada ${options[oddIdx]}, jumlah titik tidak sesuai (${selected[oddIdx].sides + delta} titik untuk ${selected[oddIdx].sides} sisi/sudut).`,
+        'Figural: Ketidaksamaan Gambar (Odd One Out)',
+        'Hitung jumlah sisi/sudut tiap bangun lalu cocokkan dengan jumlah titik di sekitarnya.',
+        {
+          type: 'odd-one-out',
+          promptShapes: [],
+          optionShapes,
+        }
+      );
+    } else if (i < 17) {
+      // Rule 2 (8 questions): 4 gambar memiliki corak isi sama, 1 berbeda
+      const sub = i - 9;
+      const startShapeIdx = sub % shapes.length;
+      const chosenShapes = Array.from({ length: 5 }, (_, k) => shapes[(startShapeIdx + k) % shapes.length]);
+      const mainFill = fills[sub % 3];
+      const oddFill = fills[(sub + 1) % 3];
+      const dotCount = 1 + (sub % 3);
+      const inner: 'none' | 'line' = sub >= 4 ? 'line' : 'none';
+
+      const optionShapes = chosenShapes.map((sh, k) => ({
+        shape: sh,
+        rotation: (k * 45) % 360,
+        fill: k === oddIdx ? oddFill : mainFill,
+        dots: dotCount,
+        inner,
+      }));
+      const options = optionShapes.map(
+        (o, k) => `Gambar ${String.fromCharCode(65 + k)}: ${shapeIndo[o.shape]} (${fillIndo[o.fill]})`
+      ) as [string, string, string, string, string];
+      const setNames = chosenShapes.map((s) => shapeIndo[s]).join(', ');
+
+      pushAlignedQ(
+        'Ketidaksamaan Gambar',
+        'Menengah',
+        `Perhatikan lima simbol bertitik ${dotCount}${inner === 'line' ? ' bergaris dalam' : ''} berikut (${setNames}). Empat gambar mengikuti pola corak isi yang seragam, sedangkan satu gambar berbeda sendiri. Manakah yang berbeda?`,
+        options,
+        oddIdx,
+        `Empat gambar lainnya sama-sama bercorak ${fillIndo[mainFill]}, sedangkan ${options[oddIdx]} bercorak ${fillIndo[oddFill]}.`,
+        'Figural: Ketidaksamaan Gambar (Odd One Out)',
+        'Bandingkan pola arsiran/isi bangun secara cepat sebelum melihat detail rotasi.',
+        {
+          type: 'odd-one-out',
+          promptShapes: [],
+          optionShapes,
+        }
+      );
+    } else {
+      // Rule 3 (8 questions): 4 gambar memiliki/tidak memiliki garis penunjuk dalam atau paritas titik berbeda
+      const sub = i - 17;
+      const startShapeIdx = (sub + 2) % shapes.length;
+      const chosenShapes = Array.from({ length: 5 }, (_, k) => shapes[(startShapeIdx + k) % shapes.length]);
+      const fill = fills[sub % 3];
+      const mainInner: 'none' | 'line' = sub % 2 === 0 ? 'line' : 'none';
+      const oddInner: 'none' | 'line' = mainInner === 'line' ? 'none' : 'line';
+      const baseDots = 2 + (sub % 3);
+
+      const optionShapes = chosenShapes.map((sh, k) => ({
+        shape: sh,
+        rotation: (k * 90 + sub * 45) % 360,
+        fill,
+        dots: baseDots,
+        inner: k === oddIdx ? oddInner : mainInner,
+      }));
+      const options = optionShapes.map(
+        (o, k) =>
+          `Gambar ${String.fromCharCode(65 + k)}: ${shapeIndo[o.shape]} (${o.inner === 'line' ? 'ada garis dalam' : 'tanpa garis dalam'})`
+      ) as [string, string, string, string, string];
+      const setNames = chosenShapes.map((s) => shapeIndo[s]).join(', ');
+
+      pushAlignedQ(
+        'Ketidaksamaan Gambar',
+        sub < 3 ? 'Menengah' : 'Sulit',
+        `Dari lima figur ${fillIndo[fill]} dengan ${baseDots} titik berikut (${setNames}), empat figur memiliki kesamaan kelengkapan komponen internal, sementara satu figur berbeda. Pilih gambar yang tidak sekelompok!`,
+        options,
+        oddIdx,
+        `Empat figur lainnya sama-sama ${mainInner === 'line' ? 'memiliki garis penunjuk di dalam bangun' : 'polos tanpa garis penunjuk di dalam bangun'}, sedangkan ${options[oddIdx]} justru ${oddInner === 'line' ? 'memiliki garis dalam' : 'tanpa garis dalam'}.`,
+        'Figural: Ketidaksamaan Gambar (Odd One Out)',
+        'Cek elemen internal (garis penunjuk/sumbu) selain bentuk luar bangun.',
+        {
+          type: 'odd-one-out',
+          promptShapes: [],
+          optionShapes,
+        }
+      );
+    }
+  }
+
+  // 12C. SERIAL GAMBAR (25 questions - unique sequences & aligned options)
+  for (let i = 0; i < 25; i++) {
+    const s = shapes[i % shapes.length];
+    const startRot = (Math.floor(i / shapes.length) * 90 + (i % 4) * 45) % 360;
+    const stepRot = [45, 90, 135, 315][i % 4];
+    const rotLabel = stepRot === 315 ? '-45° (315° searah jarum jam)' : `+${stepRot}°`;
+
+    const fillMode = i % 3;
+    const fillAt = (step: number): 'outline' | 'solid' | 'striped' => {
+      if (fillMode === 0) return step % 2 === 0 ? 'outline' : 'solid';
+      if (fillMode === 1) return step % 2 === 0 ? 'solid' : 'striped';
+      return fills[step % 3];
+    };
+    const fillRuleDesc =
+      fillMode === 0
+        ? 'putih–penuh bergantian'
+        : fillMode === 1
+        ? 'penuh–bergaris bergantian'
+        : 'putih → penuh → bergaris berulang';
+
+    const dotMode = i % 2;
+    const dotsAt = (step: number) => (dotMode === 0 ? step + 1 : 5 - step);
+    const dotRuleDesc = dotMode === 0 ? 'titik bertambah +1' : 'titik berkurang -1';
+
     const promptShapes: FiguralVisual['promptShapes'] = [0, 1, 2, 3].map((step) => ({
       shape: s,
       rotation: (startRot + step * stepRot) % 360,
-      fill: step % 2 === 0 ? 'outline' : 'solid',
-      dots: step + 1,
+      fill: fillAt(step),
+      dots: dotsAt(step),
       inner: 'line',
     }));
+
     const targetRot = (startRot + 4 * stepRot) % 360;
+    const targetFill = fillAt(4);
+    const targetDots = dotsAt(4);
+    const altFill1 = fills[(fills.indexOf(targetFill) + 1) % 3];
+    const altDots = dotMode === 0 ? targetDots - 1 : targetDots + 1;
+
     const correctOpt: FiguralVisual['optionShapes'][0] = {
       shape: s,
       rotation: targetRot,
-      fill: 'outline',
-      dots: 5,
+      fill: targetFill,
+      dots: targetDots,
       inner: 'line',
     };
-    const optionShapes: FiguralVisual['optionShapes'] = [
-      correctOpt,
-      { shape: s, rotation: (targetRot + 90) % 360, fill: 'outline', dots: 5, inner: 'line' },
-      { shape: s, rotation: targetRot, fill: 'solid', dots: 5, inner: 'line' },
-      { shape: s, rotation: targetRot, fill: 'outline', dots: 4, inner: 'line' },
-      { shape: s, rotation: (targetRot + 45) % 360, fill: 'solid', dots: 5, inner: 'line' },
-    ];
-    const labels = optionShapes.map(
-      (o) => `${shapeIndo[o.shape]} (${fillIndo[o.fill]}, rotasi ${o.rotation}°, ${o.dots} titik)`
-    );
-    const correctLabel = labels[0];
-    const wrongLabels = labels.slice(1) as [string, string, string, string];
 
-    pushQ(
+    const rawOpts: [
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0]
+    ] = [
+      correctOpt,
+      { shape: s, rotation: (targetRot + 90) % 360, fill: targetFill, dots: targetDots, inner: 'line' },
+      { shape: s, rotation: targetRot, fill: altFill1, dots: targetDots, inner: 'line' },
+      { shape: s, rotation: targetRot, fill: targetFill, dots: altDots, inner: 'line' },
+      { shape: s, rotation: (targetRot + 45) % 360, fill: altFill1, dots: targetDots, inner: 'line' },
+    ];
+
+    const { arr: optionShapes, zeroNewIdx: correctIdx } = rotateAligned(rawOpts, i * 3 + 2);
+    const options = optionShapes.map(
+      (o) => `${shapeIndo[o.shape]} (${fillIndo[o.fill]}, rotasi ${o.rotation}°, ${o.dots} titik)`
+    ) as [string, string, string, string, string];
+
+    pushAlignedQ(
       'Serial Gambar',
-      'Menengah',
-      `Perhatikan seri ke-1 hingga ke-4 pada diagram (${shapeIndo[s]} berputar +45° per langkah, bergantian putih-penuh, dan titik bertambah +1). Gambar manakah yang tepat mengisi posisi seri ke-5?`,
-      correctLabel,
-      wrongLabels,
-      `Dari seri 1 ke 4, rotasi bertambah +45° setiap langkah (langkah ke-5 = ${targetRot}°), warna isi berselang-seling sehingga langkah ke-5 kembali putih (outline), dan jumlah titik menjadi 5.`,
+      i < 6 ? 'Mudah' : i < 18 ? 'Menengah' : 'Sulit',
+      `Perhatikan seri ke-1 hingga ke-4 (awal rotasi ${startRot}°, ${shapeIndo[s]} berputar ${rotLabel} per langkah, corak ${fillRuleDesc}, dan ${dotRuleDesc}). Gambar manakah yang tepat mengisi posisi seri ke-5?`,
+      options,
+      correctIdx,
+      `Pada langkah ke-5: sudut rotasi = (${startRot}° + 4 × ${stepRot}°) mod 360° = ${targetRot}°, corak isi menjadi ${fillIndo[targetFill]}, dan jumlah titik menjadi ${targetDots}. Jawaban tepat adalah ${String.fromCharCode(65 + correctIdx)}.`,
       'Figural: Serial Gambar (Kelanjutan Pola)',
-      'Pisahkan analisis rotasi sudut, pergantian warna isi, dan pertambahan jumlah titik.',
-      i + 1500,
+      'Pisahkan analisis rotasi sudut, pergantian corak isi, dan perubahan jumlah titik satu per satu.',
       {
         type: 'sequence',
         promptShapes,
@@ -1087,60 +1239,80 @@ function generateTiuQuestions(): Question[] {
     );
   }
 
-  // 15 Pola Visual (Matriks 3x3)
-  const matrixTriples: Array<[typeof shapes[number], typeof shapes[number], typeof shapes[number]]> = [
-    ['circle', 'triangle', 'square'],
-    ['square', 'pentagon', 'hexagon'],
-    ['triangle', 'diamond', 'star'],
-    ['circle', 'square', 'star'],
-    ['pentagon', 'triangle', 'circle'],
-  ];
-  for (let i = 0; i < 15; i++) {
-    const [sh1, sh2, sh3] = matrixTriples[i % matrixTriples.length];
-    const targetFill = i % 2 === 0 ? 'striped' : 'solid';
-    const targetShape = sh3;
-    const correctOpt: FiguralVisual['optionShapes'][0] = {
-      shape: targetShape,
-      rotation: 0,
-      fill: targetFill,
-      dots: 1,
-      inner: 'none',
-    };
-    const otherFill = targetFill === 'striped' ? 'solid' : 'striped';
-    const optionShapes: FiguralVisual['optionShapes'] = [
-      correctOpt,
-      { shape: targetShape, rotation: 0, fill: otherFill, dots: 1, inner: 'none' },
-      { shape: targetShape, rotation: 0, fill: 'outline', dots: 1, inner: 'none' },
-      { shape: sh1, rotation: 0, fill: targetFill, dots: 1, inner: 'none' },
-      { shape: sh2, rotation: 0, fill: targetFill, dots: 1, inner: 'none' },
-    ];
-    const labels = optionShapes.map((o) => `${shapeIndo[o.shape]} (${fillIndo[o.fill]})`);
-    const correctLabel = labels[0];
-    const wrongLabels = labels.slice(1) as [string, string, string, string];
+  // 12D. POLA VISUAL / MATRIKS (25 questions - unique triples & non-spoiling prompt)
+  const matrixTriples: Array<[typeof shapes[number], typeof shapes[number], typeof shapes[number]]> = [];
+  for (let a = 0; a < shapes.length && matrixTriples.length < 25; a++) {
+    for (let b = a + 1; b < shapes.length && matrixTriples.length < 25; b++) {
+      for (let c = b + 1; c < shapes.length && matrixTriples.length < 25; c++) {
+        matrixTriples.push([shapes[a], shapes[b], shapes[c]]);
+      }
+    }
+  }
 
-    pushQ(
+  for (let i = 0; i < 25; i++) {
+    const [sh1, sh2, sh3] = matrixTriples[i];
+    const f1 = fills[i % 3];
+    const f2 = fills[(i + 1) % 3];
+    const targetFill = fills[(i + 2) % 3];
+    const dotStep = i % 2 === 0 ? 1 : 0; // 1->2->3 or 2->2->2
+    const d1 = dotStep === 1 ? 1 : 2 + (i % 2);
+    const d2 = d1 + dotStep;
+    const targetDots = d2 + dotStep;
+    const rot1 = (i % 4) * 45;
+    const rotStep = i >= 12 ? 45 : 0;
+    const rot2 = (rot1 + rotStep) % 360;
+    const targetRot = (rot2 + rotStep) % 360;
+    const inner: 'none' | 'line' = rotStep > 0 ? 'line' : 'none';
+
+    const correctOpt: FiguralVisual['optionShapes'][0] = {
+      shape: sh3,
+      rotation: targetRot,
+      fill: targetFill,
+      dots: targetDots,
+      inner,
+    };
+
+    const rawOpts: [
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0],
+      FiguralVisual['optionShapes'][0]
+    ] = [
+      correctOpt,
+      { shape: sh3, rotation: targetRot, fill: f2, dots: targetDots, inner },
+      { shape: sh3, rotation: targetRot, fill: f1, dots: targetDots, inner },
+      { shape: sh1, rotation: targetRot, fill: targetFill, dots: targetDots, inner },
+      { shape: sh2, rotation: targetRot, fill: targetFill, dots: targetDots, inner },
+    ];
+
+    const { arr: optionShapes, zeroNewIdx: correctIdx } = rotateAligned(rawOpts, i + 1);
+    const options = optionShapes.map(
+      (o) =>
+        `${shapeIndo[o.shape]} (${fillIndo[o.fill]}${rotStep > 0 ? `, rotasi ${o.rotation}°` : ''}, ${o.dots} titik)`
+    ) as [string, string, string, string, string];
+
+    pushAlignedQ(
       'Pola Visual',
-      'Sulit',
-      `Pada pola baris ke-3 sebuah matriks 3×3 yang mewajibkan tiap baris berisi ${shapeIndo[sh1]}, ${shapeIndo[sh2]}, dan ${shapeIndo[sh3]} dengan tiga corak berbeda (putih, penuh, bergaris), sel pertama berisi ${shapeIndo[sh1]} putih dan sel kedua berisi ${shapeIndo[sh2]} ${fillIndo[otherFill]}. Sel ketiga yang tepat adalah...`,
-      correctLabel,
-      wrongLabels,
-      `Dalam baris ke-3, bentuk yang belum muncul adalah ${shapeIndo[targetShape]}, sedangkan corak yang belum muncul adalah ${fillIndo[targetFill]}.`,
+      i < 4 ? 'Mudah' : i < 12 ? 'Menengah' : 'Sulit',
+      `Pada baris ke-3 sebuah matriks 3×3 yang mewajibkan tiap baris berisi tepat satu ${shapeIndo[sh1]}, ${shapeIndo[sh2]}, dan ${shapeIndo[sh3]} dengan tiga corak berbeda (${fillIndo[f1]}, ${fillIndo[f2]}, ${fillIndo[targetFill]}): sel ke-1 berisi ${shapeIndo[sh1]} (${fillIndo[f1]}, ${d1} titik) dan sel ke-2 berisi ${shapeIndo[sh2]} (${fillIndo[f2]}, ${d2} titik)${rotStep > 0 ? ` dengan rotasi bertambah +${rotStep}° tiap kolom` : ''}. Sel ke-3 yang tepat untuk melengkapi tanda (?) adalah...`,
+      options,
+      correctIdx,
+      `Bentuk yang belum muncul pada baris ke-3 adalah ${shapeIndo[sh3]}, corak yang belum muncul adalah ${fillIndo[targetFill]}, dan ${dotStep > 0 ? `jumlah titik bertambah +1 menjadi ${targetDots}` : `jumlah titik tetap ${targetDots}`}${rotStep > 0 ? ` dengan rotasi ${targetRot}°` : ''}. Jawaban tepat adalah ${String.fromCharCode(65 + correctIdx)}.`,
       'Figural: Pola Visual & Matriks Gambar',
-      'Gunakan metode eliminasi baris/kolom layaknya Sudoku untuk menemukan bentuk dan corak yang hilang.',
-      i + 1550,
+      'Gunakan eliminasi baris/kolom layaknya Sudoku untuk menemukan bentuk dan corak yang hilang.',
       {
         type: 'analogy',
         promptShapes: [
-          { shape: sh1, rotation: 0, fill: 'outline', dots: 1, inner: 'none' },
-          { shape: sh2, rotation: 0, fill: otherFill, dots: 1, inner: 'none' },
-          { shape: targetShape, rotation: 0, fill: targetFill, dots: 1, inner: 'none' },
+          { shape: sh1, rotation: rot1, fill: f1, dots: d1, inner },
+          { shape: sh2, rotation: rot2, fill: f2, dots: d2, inner },
         ],
         optionShapes,
       }
     );
   }
 
-  // Ensure exact 500 TIU questions with distinct mathematical/verbal variants
+  // Safety guard: should already be exact 500
   let extraSeed = 1;
   while (result.length < 500) {
     const a = 15 + extraSeed * 3;

@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { ArrowRight, BookOpen, CheckCircle2, Play, Target, TrendingUp } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, BookOpen, CheckCircle2, Play, RefreshCw, Target, TrendingUp, X } from 'lucide-react';
 import { ALL_MATERIALS } from '../data/materials';
 import { ALL_QUESTIONS } from '../data/questions';
 import type {
@@ -24,6 +24,38 @@ interface DashboardViewProps {
   onOpenMaterial: (moduleId: string) => void;
   onStartPracticeCategory: (cat: Category) => void;
 }
+
+const ENCOURAGING_MESSAGES = [
+  'Satu sesi kali ini lebih dekat selangkah menuju NIP 2027.',
+  'Atur strategimu untuk menjawab soal mana yang waktunya efisien',
+  'Berdoa, Belajar, dan Percaya Diri',
+  'Hilangkan Gugupmu dengan Berdoa',
+  'Langkah kecil setiap hari lebih kuat daripada belajar semalam suntuk.',
+  'Tenangkan hati, baca soal dengan teliti, dan percayai latihanmu.',
+  'Jangan biarkan satu soal sulit mencuri waktu sepuluh soal mudah.',
+  'Konsisten 30 menit hari ini lebih berarti daripada menunda hingga besok.',
+  'Doa orang tua dan usahamu hari ini sedang berjalan beriringan.',
+  'Salah saat latihan adalah guru terbaik agar benar saat ujian resmi.',
+  'Kendalikan waktumu, maka kamu bisa mengendalikan ujian CAT.',
+  'Bangga pada progresmu hari ini, sekecil apa pun itu.',
+  'Passing grade bukan untuk ditakuti, melainkan dilampaui dengan strategi.',
+  'Istirahatkan mata sejenak bila lelah, lalu lanjutkan dengan pikiran jernih.',
+  'Semakin sering latihan simulasi, semakin tenang mentalmu di ruang CAT.',
+  'Fokus pada soal di hadapanmu sekarang, bukan kekhawatiran nanti.',
+  'Setiap soal yang dipahami hari ini memperbesar peluang lolos SKD.',
+  'Awali dengan niat baik dan doa, lalu kerjakan dengan usaha terbaik.',
+  'Kecepatan penting, tetapi ketelitian membaca inti soal jauh lebih menentukan.',
+  'Kamu tidak harus sempurna hari ini, cukup lebih siap dari kemarin.',
+  'Jangan bandingkan prosesmu dengan orang lain; jaga ritme belajarmu sendiri.',
+  'Skor TKP tinggi lahir dari hati yang jujur melayani dan pikiran tenang.',
+  'Kalau buntu di satu soal, tandai ragu-ragu dan amankan poin lain dulu.',
+  'Ujian terberat adalah menjaga fokus dan ketenangan hingga menit terakhir.',
+  'Niatkan ikhtiarmu untuk memberi pengabdian terbaik bagi negeri.',
+  'Lelah itu wajar, berhenti jangan—tarik napas sejenak lalu lanjutkan lagi.',
+  'Evaluasi kesalahan hari ini supaya tidak terulang di hari tes nanti.',
+  'Percaya pada proses belajarmu, dan serahkan hasil terbaik pada Tuhan.',
+  'Semangat pejuang NIP 2027—latihan hari ini adalah bekal masa depanmu!',
+] as const;
 
 export const DashboardView: React.FC<DashboardViewProps> = ({
   settings,
@@ -113,6 +145,19 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       ? 'Selamat Sore'
       : 'Selamat Malam';
 
+  const [bubbleOpen, setBubbleOpen] = useState(true);
+  const [messageIdx, setMessageIdx] = useState(() =>
+    greetingHour < 11 ? 0 : Math.floor(Math.random() * ENCOURAGING_MESSAGES.length)
+  );
+
+  const cycleMessage = () => {
+    if (!bubbleOpen) {
+      setBubbleOpen(true);
+      return;
+    }
+    setMessageIdx((prev) => (prev + 1) % ENCOURAGING_MESSAGES.length);
+  };
+
   return (
     <div className="space-y-6">
       {/* Resume interrupted simulation banner if any */}
@@ -143,8 +188,8 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Bento Hero Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
         <div className="lg:col-span-8 neu-card p-6 sm:p-7 flex flex-col justify-between gap-6">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-2">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+            <div className="space-y-2 min-w-0">
               <BrandLogo variant="horizontal" mood="happy" size="sm" />
               <h1 className="text-2xl sm:text-3xl font-extrabold text-balance text-[var(--neu-text)] pt-1">
                 {greetingText}, {settings.userName}!
@@ -153,7 +198,61 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 Siapkan diri menghadapi SKD CPNS 2027 secara terukur dengan {ALL_MATERIALS.length} modul materi dan {ALL_QUESTIONS.length.toLocaleString('id-ID')} bank soal offline.
               </p>
             </div>
-            <OwlMascot mood={dailyPct >= 100 ? 'proud' : 'happy'} size={104} className="self-center sm:self-auto" />
+            <div className="relative flex flex-col items-center self-center sm:self-end shrink-0 sm:w-[232px]">
+              {bubbleOpen && (
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={cycleMessage}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      cycleMessage();
+                    }
+                  }}
+                  title="Klik untuk ganti pesan penyemangat"
+                  className="relative mb-3 w-full max-w-[260px] sm:max-w-[232px] neu-card-sm border border-[#269B63]/25 dark:border-[#7CE0AD]/25 px-3.5 py-2.5 text-center cursor-pointer select-none transition-transform duration-150 hover:-translate-y-0.5"
+                >
+                  <button
+                    type="button"
+                    aria-label="Tutup pesan penyemangat"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setBubbleOpen(false);
+                    }}
+                    className="absolute top-1.5 right-1.5 p-0.5 rounded-md text-[var(--neu-text-muted)] hover:text-[var(--neu-text)] transition-colors cursor-pointer"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                  <p className="text-xs font-semibold leading-snug text-[var(--neu-text)] pr-4">
+                    “{ENCOURAGING_MESSAGES[messageIdx]}”
+                  </p>
+                  <div className="mt-1.5 flex items-center justify-center gap-1.5 text-[10px] font-semibold text-[#176B45] dark:text-[#7CE0AD]">
+                    <RefreshCw className="w-2.5 h-2.5" />
+                    <span className="font-mono-num">
+                      {messageIdx + 1}/{ENCOURAGING_MESSAGES.length}
+                    </span>
+                  </div>
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-1/2 -bottom-1.5 -translate-x-1/2 w-3 h-3 rotate-45 bg-[var(--neu-surface)] border-r border-b border-[#269B63]/25 dark:border-[#7CE0AD]/25"
+                  />
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={cycleMessage}
+                aria-label="Tampilkan atau ganti pesan penyemangat"
+                title={
+                  bubbleOpen
+                    ? 'Klik untuk ganti pesan penyemangat'
+                    : 'Klik untuk menampilkan pesan penyemangat'
+                }
+                className="rounded-full p-1 transition-transform duration-150 hover:scale-105 active:scale-95 cursor-pointer"
+              >
+                <OwlMascot mood={dailyPct >= 100 ? 'proud' : 'happy'} size={104} />
+              </button>
+            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">

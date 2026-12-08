@@ -26,14 +26,14 @@ export const EXAM_RULE_PRESETS: Array<{
     id: 'kepmenpanrb-2024',
     label: 'Acuan SKD Sebelumnya (110 Soal · 100 Menit)',
     description:
-      'Mengacu pada ketentuan ambang batas SKD periode sebelumnya (TWK 30 soal PG 65, TIU 35 soal PG 80, TKP 45 soal PG 166). Dapat berubah mengikuti aturan resmi CPNS 2027.',
+      'Mengacu pada ketentuan ambang batas SKD periode sebelumnya: TWK 30 soal (Skor Min. PG 65), TIU 35 soal (Skor Min. PG 80), TKP 45 soal (Skor Min. PG 166). Dapat berubah mengikuti aturan resmi CPNS 2027.',
     config: DEFAULT_EXAM_CONFIG,
   },
   {
     id: 'latihan-ringkas',
     label: 'Simulasi Ringkas (55 Soal · 50 Menit)',
     description:
-      'Setengah porsi SKD untuk latihan cepat harian dengan proporsi seimbang (TWK 15, TIU 18, TKP 22).',
+      'Setengah porsi SKD untuk latihan cepat harian: TWK 15 soal (Skor Min. PG 35), TIU 18 soal (Skor Min. PG 45), TKP 22 soal (Skor Min. PG 82).',
     config: {
       mode: 'SKD',
       twkCount: 15,
@@ -52,7 +52,7 @@ export const EXAM_RULE_PRESETS: Array<{
     id: 'sprint-20',
     label: 'Uji Cepat 20 Soal (20 Soal · 20 Menit)',
     description:
-      'Format pemanasan cepat untuk melatih manajemen waktu CAT sebelum simulasi penuh.',
+      'Format pemanasan cepat manajemen waktu CAT: TWK 6 soal (Skor Min. PG 15), TIU 7 soal (Skor Min. PG 20), TKP 7 soal (Skor Min. PG 28).',
     config: {
       mode: 'SKD',
       twkCount: 6,

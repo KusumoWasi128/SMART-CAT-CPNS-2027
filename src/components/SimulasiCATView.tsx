@@ -9,7 +9,7 @@ import {
   RotateCcw,
   Sliders,
 } from 'lucide-react';
-import { EXAM_RULE_PRESETS, OFFICIAL_DISCLAIMER } from '../data/config';
+import { DEFAULT_EXAM_CONFIG, EXAM_RULE_PRESETS, OFFICIAL_DISCLAIMER } from '../data/config';
 import { QUESTION_MAP, TKP_QUESTIONS, TIU_QUESTIONS, TWK_QUESTIONS } from '../data/questions';
 import { soundFX } from '../lib/sound';
 import type {
@@ -161,6 +161,11 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
         durationLimitSeconds,
         passedPassingGrade: passTWK && passTIU && passTKP,
         passingBreakdown: { twk: passTWK, tiu: passTIU, tkp: passTKP },
+        passingTargets: {
+          twk: session.config.passingGradeTWK,
+          tiu: session.config.passingGradeTIU,
+          tkp: session.config.passingGradeTKP,
+        },
         questionIds: session.questionIds,
         answers: session.answers,
       };
@@ -311,57 +316,113 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
           </div>
 
           {/* Score Breakdown */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {finishedResult.twkTotal > 0 && (
-              <div className="neu-card-sm p-4 space-y-1">
-                <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Nilai TWK</p>
-                <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
-                  {finishedResult.twkScore}
-                </p>
-                <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
-                  Benar {finishedResult.twkCorrect} · Salah {finishedResult.twkWrong} ·{' '}
-                  {finishedResult.passingBreakdown.twk ? 'Memenuhi PG' : 'Di bawah PG'}
-                </p>
-              </div>
-            )}
+          {(() => {
+            const matchedPreset = EXAM_RULE_PRESETS.find(
+              (p) => p.config.ruleLabel === finishedResult.ruleLabel
+            )?.config;
+            const pgTargets = finishedResult.passingTargets ?? {
+              twk: matchedPreset?.passingGradeTWK ?? DEFAULT_EXAM_CONFIG.passingGradeTWK,
+              tiu: matchedPreset?.passingGradeTIU ?? DEFAULT_EXAM_CONFIG.passingGradeTIU,
+              tkp: matchedPreset?.passingGradeTKP ?? DEFAULT_EXAM_CONFIG.passingGradeTKP,
+            };
 
-            {finishedResult.tiuTotal > 0 && (
-              <div className="neu-card-sm p-4 space-y-1">
-                <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Nilai TIU</p>
-                <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
-                  {finishedResult.tiuScore}
-                </p>
-                <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
-                  Benar {finishedResult.tiuCorrect} · Salah {finishedResult.tiuWrong} ·{' '}
-                  {finishedResult.passingBreakdown.tiu ? 'Memenuhi PG' : 'Di bawah PG'}
-                </p>
-              </div>
-            )}
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                {finishedResult.twkTotal > 0 && (
+                  <div className="neu-card-sm p-4 space-y-1.5">
+                    <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Nilai TWK</p>
+                    <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
+                      {finishedResult.twkScore}
+                    </p>
+                    <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
+                      Benar {finishedResult.twkCorrect} · Salah {finishedResult.twkWrong}
+                    </p>
+                    <p className="text-xs font-mono-num">
+                      <span className="text-[var(--neu-text-muted)]">
+                        Skor Min. PG: <strong className="text-[var(--neu-text)]">{pgTargets.twk}</strong> ·{' '}
+                      </span>
+                      <span
+                        className={`font-bold ${
+                          finishedResult.passingBreakdown.twk
+                            ? 'text-[#176B45] dark:text-[#7CE0AD]'
+                            : 'text-[#C8641E] dark:text-[#F4A261]'
+                        }`}
+                      >
+                        {finishedResult.passingBreakdown.twk ? 'Memenuhi PG' : 'Di bawah PG'}
+                      </span>
+                    </p>
+                  </div>
+                )}
 
-            {finishedResult.tkpTotal > 0 && (
-              <div className="neu-card-sm p-4 space-y-1">
-                <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Nilai TKP (Bobot 1–5)</p>
-                <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
-                  {finishedResult.tkpScore}
-                </p>
-                <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
-                  Maks {finishedResult.tkpMaxScore} ·{' '}
-                  {finishedResult.passingBreakdown.tkp ? 'Memenuhi PG' : 'Di bawah PG'}
-                </p>
-              </div>
-            )}
+                {finishedResult.tiuTotal > 0 && (
+                  <div className="neu-card-sm p-4 space-y-1.5">
+                    <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Nilai TIU</p>
+                    <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
+                      {finishedResult.tiuScore}
+                    </p>
+                    <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
+                      Benar {finishedResult.tiuCorrect} · Salah {finishedResult.tiuWrong}
+                    </p>
+                    <p className="text-xs font-mono-num">
+                      <span className="text-[var(--neu-text-muted)]">
+                        Skor Min. PG: <strong className="text-[var(--neu-text)]">{pgTargets.tiu}</strong> ·{' '}
+                      </span>
+                      <span
+                        className={`font-bold ${
+                          finishedResult.passingBreakdown.tiu
+                            ? 'text-[#176B45] dark:text-[#7CE0AD]'
+                            : 'text-[#C8641E] dark:text-[#F4A261]'
+                        }`}
+                      >
+                        {finishedResult.passingBreakdown.tiu ? 'Memenuhi PG' : 'Di bawah PG'}
+                      </span>
+                    </p>
+                  </div>
+                )}
 
-            <div className="neu-card-sm p-4 space-y-1">
-              <p className="text-xs font-semibold text-[var(--neu-text-muted)]">Ringkasan Pengerjaan</p>
-              <p className="font-mono-num text-2xl font-extrabold text-[#269B63]">
-                {finishedResult.accuracyPercent}%
-              </p>
-              <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
-                Dijawab {finishedResult.answeredCount}/{finishedResult.totalQuestions} · Kosong{' '}
-                {finishedResult.unansweredCount}
-              </p>
-            </div>
-          </div>
+                {finishedResult.tkpTotal > 0 && (
+                  <div className="neu-card-sm p-4 space-y-1.5">
+                    <p className="text-xs font-semibold text-[var(--neu-text-muted)]">
+                      Nilai TKP (Bobot 1–5)
+                    </p>
+                    <p className="font-mono-num text-2xl font-extrabold text-[var(--neu-text)]">
+                      {finishedResult.tkpScore}
+                    </p>
+                    <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
+                      Maks {finishedResult.tkpMaxScore} dari {finishedResult.tkpTotal} soal
+                    </p>
+                    <p className="text-xs font-mono-num">
+                      <span className="text-[var(--neu-text-muted)]">
+                        Skor Min. PG: <strong className="text-[var(--neu-text)]">{pgTargets.tkp}</strong> ·{' '}
+                      </span>
+                      <span
+                        className={`font-bold ${
+                          finishedResult.passingBreakdown.tkp
+                            ? 'text-[#176B45] dark:text-[#7CE0AD]'
+                            : 'text-[#C8641E] dark:text-[#F4A261]'
+                        }`}
+                      >
+                        {finishedResult.passingBreakdown.tkp ? 'Memenuhi PG' : 'Di bawah PG'}
+                      </span>
+                    </p>
+                  </div>
+                )}
+
+                <div className="neu-card-sm p-4 space-y-1.5">
+                  <p className="text-xs font-semibold text-[var(--neu-text-muted)]">
+                    Ringkasan Pengerjaan
+                  </p>
+                  <p className="font-mono-num text-2xl font-extrabold text-[#269B63]">
+                    {finishedResult.accuracyPercent}%
+                  </p>
+                  <p className="text-xs text-[var(--neu-text-muted)] font-mono-num">
+                    Dijawab {finishedResult.answeredCount}/{finishedResult.totalQuestions} · Kosong{' '}
+                    {finishedResult.unansweredCount}
+                  </p>
+                </div>
+              </div>
+            );
+          })()}
 
           <div className="neu-inset p-4 rounded-xl text-xs text-[var(--neu-text-muted)] leading-relaxed">
             <strong className="text-[var(--neu-text)]">Catatan Penting:</strong> Skor di atas adalah
@@ -840,6 +901,9 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
             <p className="text-xs text-[var(--neu-text-muted)]">
               {config.twkCount} TWK + {config.tiuCount} TIU + {config.tkpCount} TKP · {config.durationMinutes} menit
             </p>
+            <p className="text-[11px] font-mono-num font-semibold text-[#176B45] dark:text-[#7CE0AD]">
+              Skor Min. PG: TWK {config.passingGradeTWK} · TIU {config.passingGradeTIU} · TKP {config.passingGradeTKP}
+            </p>
           </div>
           <button
             type="button"
@@ -856,6 +920,9 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
             <h2 className="text-lg font-extrabold text-[var(--neu-text)]">Simulasi TWK</h2>
             <p className="text-xs text-[var(--neu-text-muted)]">
               {config.twkCount} soal wawasan kebangsaan & konstitusi
+            </p>
+            <p className="text-[11px] font-mono-num font-semibold text-[#176B45] dark:text-[#7CE0AD]">
+              Skor Min. PG TWK: {config.passingGradeTWK} (Maks {config.twkCount * config.twkCorrectPoints})
             </p>
           </div>
           <button
@@ -874,6 +941,9 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
             <p className="text-xs text-[var(--neu-text-muted)]">
               {config.tiuCount} soal verbal, numerik & figural
             </p>
+            <p className="text-[11px] font-mono-num font-semibold text-[#176B45] dark:text-[#7CE0AD]">
+              Skor Min. PG TIU: {config.passingGradeTIU} (Maks {config.tiuCount * config.tiuCorrectPoints})
+            </p>
           </div>
           <button
             type="button"
@@ -890,6 +960,9 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
             <h2 className="text-lg font-extrabold text-[var(--neu-text)]">Simulasi TKP</h2>
             <p className="text-xs text-[var(--neu-text-muted)]">
               {config.tkpCount} soal karakteristik pribadi (bobot 1–5)
+            </p>
+            <p className="text-[11px] font-mono-num font-semibold text-[#176B45] dark:text-[#7CE0AD]">
+              Skor Min. PG TKP: {config.passingGradeTKP} (Maks {config.tkpCount * 5})
             </p>
           </div>
           <button
@@ -1015,7 +1088,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
               />
             </label>
             <label className="space-y-1 text-xs font-semibold text-[var(--neu-text-muted)]">
-              <span>PG TWK</span>
+              <span>Skor Min. PG TWK</span>
               <input
                 type="number"
                 min={0}
@@ -1028,7 +1101,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
               />
             </label>
             <label className="space-y-1 text-xs font-semibold text-[var(--neu-text-muted)]">
-              <span>PG TIU</span>
+              <span>Skor Min. PG TIU</span>
               <input
                 type="number"
                 min={0}
@@ -1041,7 +1114,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
               />
             </label>
             <label className="space-y-1 text-xs font-semibold text-[var(--neu-text-muted)]">
-              <span>PG TKP</span>
+              <span>Skor Min. PG TKP</span>
               <input
                 type="number"
                 min={0}

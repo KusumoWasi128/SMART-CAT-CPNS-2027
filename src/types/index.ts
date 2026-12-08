@@ -151,6 +151,11 @@ export interface SimulationHistoryItem {
     tiu: boolean;
     tkp: boolean;
   };
+  passingTargets?: {
+    twk: number;
+    tiu: number;
+    tkp: number;
+  };
   questionIds: string[];
   answers: Record<string, number>;
 }

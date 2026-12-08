@@ -602,7 +602,7 @@ function generateAllTwkQuestions(): Question[] {
   // 1. Curated facts
   curatedTwkFacts.forEach((f, i) => pushUnique(f, i + 7));
 
-  // 2. UUD 1945 Pasal matching (30 x 2 framing variants = 60 questions)
+  // 2. UUD 1945 Pasal matching (30 x 2 framing variants = 60 questions: 18 Mudah, 19 Menengah, 23 Sulit)
   pasalList.forEach(([pasal, isi, tema], i) => {
     const otherPasals = pasalList
       .filter(([p]) => p !== pasal)
@@ -615,7 +615,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'UUD 1945',
-        difficulty: i % 3 === 0 ? 'Mudah' : i % 3 === 1 ? 'Menengah' : 'Sulit',
+        difficulty: i < 12 ? 'Mudah' : i < 21 ? 'Menengah' : 'Sulit',
         question: `Ketentuan konstitusional yang berbunyi "${isi}" tercantum secara resmi dalam UUD NRI Tahun 1945 pada...`,
         correct: `${pasal} UUD 1945`,
         distractors: [`${d1} UUD 1945`, `${d2} UUD 1945`, `${d3} UUD 1945`, `${d4} UUD 1945`],
@@ -630,7 +630,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'UUD 1945',
-        difficulty: i % 2 === 0 ? 'Menengah' : 'Sulit',
+        difficulty: i < 6 ? 'Mudah' : i < 16 ? 'Menengah' : 'Sulit',
         question: `Pokok pengaturan utama yang ditegaskan dalam ${pasal} UUD NRI Tahun 1945 berkaitan dengan...`,
         correct: tema,
         distractors: [
@@ -647,7 +647,7 @@ function generateAllTwkQuestions(): Question[] {
     );
   });
 
-  // 3. Pancasila sila & kasus penerapan (15 x 3 contexts = 45 questions)
+  // 3. Pancasila sila & kasus penerapan (15 x 2 = 30 questions: 9 Mudah, 10 Menengah, 11 Sulit)
   const silaNames = [
     'Sila ke-1 (Ketuhanan Yang Maha Esa)',
     'Sila ke-2 (Kemanusiaan yang Adil dan Beradab)',
@@ -664,7 +664,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'Pancasila',
-        difficulty: i % 3 === 0 ? 'Mudah' : 'Menengah',
+        difficulty: i < 6 ? 'Mudah' : i < 10 ? 'Menengah' : 'Sulit',
         question: `Perilaku ${ctx} berupa tindakan "${behavior.toLowerCase()}" merupakan pengamalan nilai utama Pancasila pada...`,
         correct: correctSila,
         distractors: wrongSilas,
@@ -678,7 +678,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'Pilar Kebangsaan',
-        difficulty: 'Menengah',
+        difficulty: i < 3 ? 'Mudah' : i < 9 ? 'Menengah' : 'Sulit',
         question: `Nilai luhur "${principle}" dalam kehidupan bernegara bersumber dari ${silaTitle} yang paling tepat diwujudkan melalui tindakan...`,
         correct: behavior,
         distractors: [
@@ -695,13 +695,13 @@ function generateAllTwkQuestions(): Question[] {
     );
   });
 
-  // 4. Sejarah Perjuangan Bangsa (20 milestones x 2 angles = 40 questions)
+  // 4. Sejarah Perjuangan Bangsa (20 milestones x 2 angles = 40 questions: 10 Mudah, 14 Menengah, 16 Sulit)
   historyMilestones.forEach(([date, event, theme, desc], i) => {
     const others = historyMilestones.filter(([d]) => d !== date);
     pushUnique(
       {
         subcategory: 'Sejarah Perjuangan Bangsa',
-        difficulty: i % 3 === 0 ? 'Mudah' : 'Menengah',
+        difficulty: i < 8 ? 'Mudah' : i < 15 ? 'Menengah' : 'Sulit',
         question: `Peristiwa penting pada ${date} yang menandai babak ${theme.toLowerCase()} dalam sejarah Indonesia adalah...`,
         correct: event,
         distractors: [
@@ -720,7 +720,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'Sejarah Perjuangan Bangsa',
-        difficulty: i % 2 === 0 ? 'Menengah' : 'Sulit',
+        difficulty: i < 2 ? 'Mudah' : i < 9 ? 'Menengah' : 'Sulit',
         question: `Manakah pernyataan historis yang paling tepat menggambarkan makna "${event}" bagi kedaulatan Indonesia?`,
         correct: desc,
         distractors: [
@@ -737,18 +737,58 @@ function generateAllTwkQuestions(): Question[] {
     );
   });
 
-  // 5. EYD V & Kata Baku (Wawasan Kebangsaan - 35 pairs x 2 formats = 70 questions)
+  // 5. EYD V & Kata Baku (Wawasan Kebangsaan - 35 unique contexts: 14 Mudah, 12 Menengah, 9 Sulit)
+  const docContexts = [
+    'surat dinas kepegawaian',
+    'nota dinas pimpinan',
+    'laporan pertanggungjawaban kegiatan',
+    'siaran pers instansi resmi',
+    'pedoman teknis layanan publik',
+    'berita acara pemeriksaan berkas',
+    'dokumen perencanaan anggaran daerah',
+    'naskah perjanjian kerja sama',
+    'surat edaran kedisiplinan aparatur',
+    'modul pelatihan dasar pegawai',
+    'pengumuman seleksi terbuka jabatan',
+    'ringkasan eksekutif kebijakan publik',
+    'dokumen evaluasi kinerja tahunan',
+    'risalah rapat koordinasi lintas unit',
+    'panduan standar pelayanan minimal',
+    'surat tugas perjalanan dinas',
+    'laporan hasil pengawasan internal',
+    'naskah akademik rancangan peraturan',
+    'formulir layanan terpadu satu pintu',
+    'buku saku orientasi pegawai baru',
+    'dokumen tata kelola administrasi',
+    'makalah inovasi pelayanan masyarakat',
+    'laporan pemantauan program harian',
+    'rencana kerja operasional bulanan',
+    'pedoman etika komunikasi perkantoran',
+    'arsip korespondensi antarlembaga',
+    'daftar periksa mutu layanan digital',
+    'kajian pengembangan kompetensi staf',
+    'prosedur operasional baku unit kerja',
+    'laporan tindak lanjut aduan warga',
+    'panduan pelaksanaan kegiatan lapangan',
+    'catatan resmi rapat pimpinan daerah',
+    'dokumen verifikasi keabsahan data',
+    'petunjuk teknis pengelolaan arsip',
+    'standar penulisan dokumen pemerintah',
+  ];
+
   eydPairs.forEach(([baku, tidakBaku, note], i) => {
     const otherBakus = eydPairs.filter(([b]) => b !== baku);
     const nb1 = otherBakus[(i * 2) % otherBakus.length][1];
     const nb2 = otherBakus[(i * 2 + 5) % otherBakus.length][1];
     const nb3 = otherBakus[(i * 2 + 9) % otherBakus.length][1];
+    const diff: Difficulty =
+      i < 10 ? 'Mudah' : i < 16 ? 'Menengah' : i < 20 ? 'Sulit' : i < 24 ? 'Mudah' : i < 30 ? 'Menengah' : 'Sulit';
 
     pushUnique(
       {
         subcategory: 'Wawasan Kebangsaan',
-        difficulty: i % 3 === 0 ? 'Mudah' : 'Menengah',
-        question: `Dalam penulisan naskah dinas pemerintahan sesuai EYD V dan KBBI VI, manakah kata yang ditulis secara BAKU?`,
+        difficulty: diff,
+        question: `Dalam penyusunan ${docContexts[i]} sesuai EYD V dan KBBI VI, manakah kata yang ditulis secara BAKU?`,
         correct: baku,
         distractors: [tidakBaku, nb1, nb2, nb3],
         explanation: `${note} Oleh karena itu bentuk baku adalah "${baku}", sedangkan "${tidakBaku}" dan bentuk lainnya tidak baku.`,
@@ -757,34 +797,15 @@ function generateAllTwkQuestions(): Question[] {
       },
       i + 181
     );
-
-    pushUnique(
-      {
-        subcategory: 'Wawasan Kebangsaan',
-        difficulty: 'Menengah',
-        question: `Kalimat berikut yang seluruh unsurnya menggunakan kata baku sesuai pedoman Bahasa Indonesia adalah...`,
-        correct: `Tim evaluator melakukan ${baku} berkas secara cermat sebelum penetapan hasil.`,
-        distractors: [
-          `Tim evaluator melakukan ${tidakBaku} berkas secara cermat sebelum penetapan hasil.`,
-          `Panitia mencatat adanya ${nb1} teknis dalam penyusunan jadwal kegiatan.`,
-          `Dokumen perencanaan disusun berdasarkan ${nb2} kerja instansi daerah.`,
-          `Seluruh bagian diminta memprioritaskan ${nb3} pelayanan kepada masyarakat.`,
-        ],
-        explanation: `Kata baku yang tepat dalam kalimat pertama adalah "${baku}". ${note}`,
-        materialRef: 'Wawasan Kebangsaan & Bahasa Persatuan',
-        tip: 'Bandingkan kata kunci yang berbeda di antara kelima kalimat untuk mempercepat identifikasi.',
-      },
-      i + 211
-    );
   });
 
-  // 6. Lembaga Negara (10 institutions x 3 question formats = 30 questions)
+  // 6. Lembaga Negara (10 institutions x 2 formats = 20 questions: 7 Mudah, 6 Menengah, 7 Sulit)
   stateInstitutions.forEach(([inst, role, pasal], i) => {
     const others = stateInstitutions.filter(([name]) => name !== inst);
     pushUnique(
       {
         subcategory: 'Lembaga Negara',
-        difficulty: i % 2 === 0 ? 'Mudah' : 'Menengah',
+        difficulty: i < 5 ? 'Mudah' : i < 8 ? 'Menengah' : 'Sulit',
         question: `Berdasarkan ${pasal}, lembaga negara yang menjalankan kewenangan utama berupa "${role.toLowerCase()}" adalah...`,
         correct: inst,
         distractors: [
@@ -803,7 +824,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'Sistem Ketatanegaraan Indonesia',
-        difficulty: 'Menengah',
+        difficulty: i < 2 ? 'Mudah' : i < 5 ? 'Menengah' : 'Sulit',
         question: `Tugas dan wewenang konstitusional ${inst} dalam sistem ketatanegaraan Indonesia setelah amandemen UUD 1945 adalah...`,
         correct: role,
         distractors: [
@@ -820,7 +841,7 @@ function generateAllTwkQuestions(): Question[] {
     );
   });
 
-  // 7. Scenario-based TWK (Integritas, Nasionalisme, Bela Negara, Bhinneka, NKRI, Pilar) across multiple realistic workplaces
+  // 7. Scenario-based TWK (10 x 10 = 100 questions: 30 Mudah, 30 Menengah, 40 Sulit)
   const officeContexts = [
     'dinas kependudukan dan pencatatan sipil',
     'unit layanan terpadu satu pintu kecamatan',
@@ -836,8 +857,8 @@ function generateAllTwkQuestions(): Question[] {
 
   integrityScenarios.forEach((sc, sIdx) => {
     officeContexts.forEach((office, oIdx) => {
-      if (result.length >= 470) return;
-      const diff: Difficulty = (sIdx + oIdx) % 3 === 0 ? 'Mudah' : (sIdx + oIdx) % 3 === 1 ? 'Menengah' : 'Sulit';
+      const k = sIdx * 10 + oIdx;
+      const diff: Difficulty = k < 30 ? 'Mudah' : k < 60 ? 'Menengah' : 'Sulit';
       pushUnique(
         {
           subcategory: sc.subcategory,
@@ -1035,13 +1056,28 @@ function generateAllTwkQuestions(): Question[] {
     ['Pegawai yang berprestasi memperoleh penghargaan tahunan dari instansi.', 'Bagi pegawai yang berprestasi memperoleh penghargaan tahunan dari instansi.', 'Kata depan "bagi" di awal kalimat menghilangkan kejelasan subjek.'],
   ];
 
+  const effectiveContexts = [
+    'pembukaan upacara resmi instansi',
+    'notula rapat koordinasi daerah',
+    'tata tertib kedisiplinan pegawai',
+    'prosedur percepatan layanan warga',
+    'laporan layanan kependudukan desa',
+    'redaksi surat tugas lapangan',
+    'ketentuan pengelolaan arsip kantor',
+    'berita acara verifikasi berkas',
+    'pengumuman tata tertib peserta seleksi',
+    'kronologi operasional loket layanan',
+    'kata pengantar buku panduan aparatur',
+    'piagam penghargaan pegawai berprestasi',
+  ];
+
   effectiveSentences.forEach(([efektif, tidakEfektif, reason], i) => {
     const others = effectiveSentences.filter(([e]) => e !== efektif);
     pushUnique(
       {
         subcategory: 'Wawasan Kebangsaan',
-        difficulty: i % 2 === 0 ? 'Mudah' : 'Menengah',
-        question: `Sesuai kaidah kalimat efektif Bahasa Indonesia (EYD V), manakah kalimat resmi yang paling tepat strukturnya?`,
+        difficulty: i < 4 ? 'Mudah' : i < 8 ? 'Menengah' : 'Sulit',
+        question: `Pada penulisan ${effectiveContexts[i]} sesuai kaidah kalimat efektif Bahasa Indonesia (EYD V), manakah kalimat resmi yang paling tepat strukturnya?`,
         correct: efektif,
         distractors: [
           tidakEfektif,
@@ -1057,7 +1093,7 @@ function generateAllTwkQuestions(): Question[] {
     );
   });
 
-  // Additional Pancasila & UUD & Lembaga checks to guarantee exact 500
+  // Additional Pancasila & UUD & Lembaga checks (10 questions: 3 Mudah, 3 Menengah, 4 Sulit)
   const citizenshipRights: Array<[string, string, string]> = [
     ['Setiap warga negara berhak mendapatkan perlindungan hukum yang adil', 'Pasal 28D ayat (1) UUD 1945', 'Jaminan kepastian hukum yang adil'],
     ['Setiap warga negara wajib membayar pajak dan pungutan resmi lain untuk keperluan negara', 'Pasal 23A UUD 1945', 'Kewajiban perpajakan berdasarkan undang-undang'],
@@ -1076,7 +1112,7 @@ function generateAllTwkQuestions(): Question[] {
     pushUnique(
       {
         subcategory: 'UUD 1945',
-        difficulty: 'Menengah',
+        difficulty: i < 3 ? 'Mudah' : i < 6 ? 'Menengah' : 'Sulit',
         question: `Pernyataan konstitusional "${stmt}" merupakan amanat UUD NRI Tahun 1945 yang tertuang pada...`,
         correct: pasal,
         distractors: [
@@ -1134,9 +1170,9 @@ function generateAllTwkQuestions(): Question[] {
     'keterlambatan penyerahan laporan pertanggungjawaban kegiatan',
   ];
 
-  // Expand cleanly with distinct issue contexts until exact 500
+  // Expand cleanly with distinct issue contexts until exact 500 (remaining 165: 42 Mudah, 43 Menengah, 80 Sulit)
   let pIdx = 0;
-  while (result.length < 500 && pIdx < 300) {
+  while (result.length < 500 && pIdx < 240) {
     const issue = publicIssues[pIdx % publicIssues.length];
     const subList = [
       'Pancasila',
@@ -1152,7 +1188,7 @@ function generateAllTwkQuestions(): Question[] {
     const sub = subList[pIdx % subList.length];
     const pillar = nationalPillarsPairs[pIdx % nationalPillarsPairs.length];
     const round = Math.floor(pIdx / publicIssues.length) + 1;
-    const diff: Difficulty = pIdx % 3 === 0 ? 'Mudah' : pIdx % 3 === 1 ? 'Menengah' : 'Sulit';
+    const diff: Difficulty = pIdx < 42 ? 'Mudah' : pIdx < 85 ? 'Menengah' : 'Sulit';
 
     if (round === 1) {
       pushUnique(
@@ -1230,12 +1266,12 @@ function generateAllTwkQuestions(): Question[] {
         },
         pIdx + 1000
       );
-    } else {
+    } else if (round === 5) {
       pushUnique(
         {
           subcategory: sub,
           difficulty: diff,
-          question: `Dalam konteks penguatan ${pillar[0]} (${round}), langkah kolaboratif yang paling efektif untuk meminimalkan "${issue}" adalah...`,
+          question: `Dalam konteks penguatan ${pillar[0]} melalui aksi nyata daerah, langkah kolaboratif yang paling efektif untuk meminimalkan "${issue}" adalah...`,
           correct: `Membangun sinergi antarinstansi dan tokoh masyarakat melalui edukasi berkelanjutan serta kanal pelaporan yang akuntabel`,
           distractors: [
             'Membatasi akses informasi publik agar isu tidak diketahui masyarakat luas',
@@ -1248,6 +1284,25 @@ function generateAllTwkQuestions(): Question[] {
           tip: 'Pilih sinergi lintas pihak yang akuntabel dan taat regulasi.',
         },
         pIdx + 1100
+      );
+    } else {
+      pushUnique(
+        {
+          subcategory: sub,
+          difficulty: diff,
+          question: `Strategi evaluasi berkelanjutan agar persoalan "${issue}" tidak terulang kembali dan tetap selaras dengan nilai ${sub} adalah...`,
+          correct: `Melakukan audit kinerja berkala, memperbaiki celah regulasi, dan melibatkan pengawasan publik secara transparan`,
+          distractors: [
+            'Menghapus pencatatan aduan masyarakat agar laporan tahunan terlihat bersih',
+            'Memindahkan penanggung jawab tanpa memperbaiki sistem kerja yang bermasalah',
+            'Menghentikan seluruh layanan terkait sampai ada perintah khusus dari luar instansi',
+            'Membatasi akses evaluasi hanya untuk pejabat tertentu tanpa tindak lanjut tertulis',
+          ],
+          explanation: `Evaluasi berkelanjutan berbasis audit berkala dan pengawasan publik mencegah pengulangan ${issue} sekaligus menjaga nilai ${sub}.`,
+          materialRef: sub === 'NKRI' ? 'Negara Kesatuan Republik Indonesia (NKRI)' : sub,
+          tip: 'Utamakan perbaikan sistemik, audit berkala, dan keterlibatan publik.',
+        },
+        pIdx + 1200
       );
     }
     pIdx++;

@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { Award, BarChart3, CheckCircle2, Trophy } from 'lucide-react';
+import { DEFAULT_EXAM_CONFIG, EXAM_RULE_PRESETS } from '../data/config';
 import { ALL_MATERIALS } from '../data/materials';
 import type { Category, QuestionAttempt, SimulationHistoryItem } from '../types';
 import { BrandLogo, OwlMascot } from './OwlMascot';
@@ -338,27 +339,54 @@ export const StatistikView: React.FC<StatistikViewProps> = ({
             </p>
           ) : (
             <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
-              {simulations.map((sim) => (
-                <div key={sim.id} className="neu-inset p-4 rounded-2xl flex items-center justify-between gap-3">
-                  <div className="space-y-0.5 min-w-0">
-                    <p className="text-sm font-bold text-[var(--neu-text)]">
-                      Simulasi {sim.mode} · {sim.totalQuestions} Soal
-                    </p>
-                    <p className="text-xs text-[var(--neu-text-muted)] truncate">
-                      {new Date(sim.completedAt).toLocaleString('id-ID')} ·{' '}
-                      {sim.passedPassingGrade ? 'Memenuhi PG' : 'Belum Memenuhi PG'}
-                    </p>
+              {simulations.map((sim) => {
+                const matchedPreset = EXAM_RULE_PRESETS.find(
+                  (p) => p.config.ruleLabel === sim.ruleLabel
+                )?.config;
+                const pg = sim.passingTargets ?? {
+                  twk: matchedPreset?.passingGradeTWK ?? DEFAULT_EXAM_CONFIG.passingGradeTWK,
+                  tiu: matchedPreset?.passingGradeTIU ?? DEFAULT_EXAM_CONFIG.passingGradeTIU,
+                  tkp: matchedPreset?.passingGradeTKP ?? DEFAULT_EXAM_CONFIG.passingGradeTKP,
+                };
+                return (
+                  <div key={sim.id} className="neu-inset p-4 rounded-2xl flex items-center justify-between gap-3">
+                    <div className="space-y-1 min-w-0">
+                      <p className="text-sm font-bold text-[var(--neu-text)]">
+                        Simulasi {sim.mode} · {sim.totalQuestions} Soal
+                      </p>
+                      <p className="text-xs text-[var(--neu-text-muted)] truncate">
+                        {new Date(sim.completedAt).toLocaleString('id-ID')} ·{' '}
+                        {sim.passedPassingGrade ? 'Memenuhi PG' : 'Belum Memenuhi PG'}
+                      </p>
+                      <p className="text-[11px] font-mono-num text-[var(--neu-text-muted)] flex flex-wrap gap-x-2.5 gap-y-0.5">
+                        {sim.twkTotal > 0 && (
+                          <span>
+                            TWK {sim.twkScore} (Min. PG {pg.twk})
+                          </span>
+                        )}
+                        {sim.tiuTotal > 0 && (
+                          <span>
+                            TIU {sim.tiuScore} (Min. PG {pg.tiu})
+                          </span>
+                        )}
+                        {sim.tkpTotal > 0 && (
+                          <span>
+                            TKP {sim.tkpScore} (Min. PG {pg.tkp})
+                          </span>
+                        )}
+                      </p>
+                    </div>
+                    <div className="text-right shrink-0">
+                      <p className="font-mono-num text-lg font-extrabold text-[#176B45] dark:text-[#7CE0AD]">
+                        {sim.totalScore}
+                      </p>
+                      <p className="font-mono-num text-[11px] text-[var(--neu-text-muted)]">
+                        Ketepatan {sim.accuracyPercent}%
+                      </p>
+                    </div>
                   </div>
-                  <div className="text-right shrink-0">
-                    <p className="font-mono-num text-lg font-extrabold text-[#176B45] dark:text-[#7CE0AD]">
-                      {sim.totalScore}
-                    </p>
-                    <p className="font-mono-num text-[11px] text-[var(--neu-text-muted)]">
-                      Ketepatan {sim.accuracyPercent}%
-                    </p>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>

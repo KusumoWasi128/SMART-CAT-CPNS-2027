@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 220" fill="none">
+  <defs>
+    <linearGradient id="logoBg" x1="0" y1="0" x2="680" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E8F0EB"/>
+      <stop offset="100%" stop-color="#DCE8E0"/>
+    </linearGradient>
+    <radialGradient id="owlBodyL" cx="0.45" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#33B577"/>
+      <stop offset="65%" stop-color="#269B63"/>
+      <stop offset="100%" stop-color="#176B45"/>
+    </radialGradient>
+    <linearGradient id="goldL" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8D86C"/>
+      <stop offset="100%" stop-color="#D99B26"/>
+    </linearGradient>
+  </defs>
+  <rect width="680" height="220" rx="32" fill="url(#logoBg)"/>
+  <!-- Mascot Left -->
+  <g transform="translate(22, 14) scale(0.375)">
+    <ellipse cx="206" cy="434" rx="28" ry="13" fill="url(#goldL)"/>
+    <ellipse cx="306" cy="434" rx="28" ry="13" fill="url(#goldL)"/>
+    <path d="M128 262C96 286 90 344 120 380C140 404 166 392 174 360L166 266Z" fill="#1B7D4F"/>
+    <path d="M138 176C122 132 162 114 198 144C224 134 288 134 314 144C350 114 390 132 374 176C396 212 404 260 398 310C390 388 334 432 256 432C178 432 122 388 114 310C108 260 116 212 138 176Z" fill="url(#owlBodyL)"/>
+    <path d="M168 296C168 250 206 232 256 232C306 232 344 250 344 296C344 366 306 414 256 414C206 414 168 366 168 296Z" fill="#FFFFFF"/>
+    <circle cx="204" cy="232" r="56" fill="#FFFFFF"/>
+    <circle cx="308" cy="232" r="56" fill="#FFFFFF"/>
+    <circle cx="204" cy="234" r="30" fill="#176B45"/>
+    <circle cx="308" cy="234" r="30" fill="#176B45"/>
+    <circle cx="204" cy="234" r="19" fill="#13221A"/>
+    <circle cx="308" cy="234" r="19" fill="#13221A"/>
+    <circle cx="215" cy="222" r="8" fill="#FFFFFF"/>
+    <circle cx="319" cy="222" r="8" fill="#FFFFFF"/>
+    <path d="M240 256L256 286L272 256C262 250 250 250 240 256Z" fill="url(#goldL)"/>
+    <path d="M192 132V158C192 170 220 180 256 180C292 180 320 170 320 158V132H192Z" fill="#145A38"/>
+    <path d="M256 64L384 110L256 156L128 110L256 64Z" fill="#176B45"/>
+    <path d="M256 108L354 128V186" stroke="url(#goldL)" stroke-width="6" stroke-linecap="round"/>
+    <g transform="translate(306, 266)">
+      <rect x="0" y="10" width="96" height="122" rx="16" fill="#FFFFFF" stroke="#269B63" stroke-width="6"/>
+      <rect x="26" y="0" width="44" height="20" rx="8" fill="url(#goldL)"/>
+      <circle cx="26" cy="48" r="10" fill="#DFF4E7"/>
+      <path d="M21 48L25 52L32 44" stroke="#269B63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="78" r="10" fill="#DFF4E7"/>
+      <path d="M21 78L25 82L32 74" stroke="#269B63" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <!-- Typography -->
+  <text x="236" y="96" fill="#176B45" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="44" font-weight="800" letter-spacing="-0.5">SMART CAT</text>
+  <text x="236" y="146" fill="#269B63" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="38" font-weight="800" letter-spacing="1">CPNS 2027</text>
+  <text x="238" y="178" fill="#516158" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="15" font-weight="600">Materi SKD • Bank Soal 1.500 Butir • Simulasi Offline</text>
+</svg>

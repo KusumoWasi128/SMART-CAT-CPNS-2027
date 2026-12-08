@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2F8F4"/>
+      <stop offset="100%" stop-color="#DCE8E0"/>
+    </linearGradient>
+    <radialGradient id="bodyGrad" cx="0.45" cy="0.35" r="0.65">
+      <stop offset="0%" stop-color="#33B577"/>
+      <stop offset="65%" stop-color="#269B63"/>
+      <stop offset="100%" stop-color="#176B45"/>
+    </radialGradient>
+    <radialGradient id="bellyGrad" cx="0.5" cy="0.3" r="0.7">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFF4E7"/>
+    </radialGradient>
+    <linearGradient id="capGrad" x1="150" y1="60" x2="360" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#207F52"/>
+      <stop offset="100%" stop-color="#114E32"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F8D86C"/>
+      <stop offset="100%" stop-color="#D99B26"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#176B45" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+
+  <g filter="url(#softShadow)">
+    <!-- Feet -->
+    <ellipse cx="206" cy="434" rx="28" ry="13" fill="url(#goldGrad)"/>
+    <ellipse cx="306" cy="434" rx="28" ry="13" fill="url(#goldGrad)"/>
+
+    <!-- Left Wing -->
+    <path d="M128 262C96 286 90 344 120 380C140 404 166 392 174 360L166 266Z" fill="#1B7D4F"/>
+
+    <!-- Owl Body -->
+    <path d="M138 176C122 132 162 114 198 144C224 134 288 134 314 144C350 114 390 132 374 176C396 212 404 260 398 310C390 388 334 432 256 432C178 432 122 388 114 310C108 260 116 212 138 176Z" fill="url(#bodyGrad)"/>
+
+    <!-- Belly -->
+    <path d="M168 296C168 250 206 232 256 232C306 232 344 250 344 296C344 366 306 414 256 414C206 414 168 366 168 296Z" fill="url(#bellyGrad)"/>
+    <!-- Subtle Feather Chevrons -->
+    <path d="M226 322C236 330 246 330 256 322C266 330 276 330 286 322" stroke="#269B63" stroke-opacity="0.28" stroke-width="6" stroke-linecap="round"/>
+    <path d="M236 352C244 358 250 358 256 352C262 358 268 358 276 352" stroke="#269B63" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round"/>
+
+    <!-- Face Discs -->
+    <circle cx="204" cy="232" r="56" fill="#FFFFFF"/>
+    <circle cx="308" cy="232" r="56" fill="#FFFFFF"/>
+    <circle cx="204" cy="232" r="49" fill="#F4FAF6"/>
+    <circle cx="308" cy="232" r="49" fill="#F4FAF6"/>
+
+    <!-- Eyes -->
+    <circle cx="204" cy="234" r="30" fill="#176B45"/>
+    <circle cx="308" cy="234" r="30" fill="#176B45"/>
+    <circle cx="204" cy="234" r="19" fill="#13221A"/>
+    <circle cx="308" cy="234" r="19" fill="#13221A"/>
+    <circle cx="215" cy="222" r="8" fill="#FFFFFF"/>
+    <circle cx="319" cy="222" r="8" fill="#FFFFFF"/>
+    <circle cx="194" cy="244" r="3.5" fill="#FFFFFF" fill-opacity="0.7"/>
+    <circle cx="298" cy="244" r="3.5" fill="#FFFFFF" fill-opacity="0.7"/>
+
+    <!-- Friendly Eyebrows -->
+    <path d="M164 188C184 176 212 178 230 192" stroke="#135737" stroke-width="7" stroke-linecap="round"/>
+    <path d="M348 188C328 176 300 178 282 192" stroke="#135737" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Beak -->
+    <path d="M240 256L256 286L272 256C262 250 250 250 240 256Z" fill="url(#goldGrad)"/>
+
+    <!-- Graduation Cap -->
+    <path d="M192 132V158C192 170 220 180 256 180C292 180 320 170 320 158V132H192Z" fill="#145A38"/>
+    <path d="M256 64L384 110L256 156L128 110L256 64Z" fill="url(#capGrad)"/>
+    <circle cx="256" cy="108" r="7" fill="url(#goldGrad)"/>
+    <path d="M256 108L354 128V186" stroke="url(#goldGrad)" stroke-width="6" stroke-linecap="round"/>
+    <path d="M346 186H362L366 214H342L346 186Z" fill="url(#goldGrad)"/>
+
+    <!-- Right Wing & Checklist Clipboard -->
+    <g transform="translate(306, 266)">
+      <rect x="0" y="10" width="96" height="122" rx="16" fill="#FFFFFF" stroke="#269B63" stroke-width="6"/>
+      <rect x="26" y="0" width="44" height="20" rx="8" fill="url(#goldGrad)"/>
+      <circle cx="48" cy="10" r="3" fill="#FFFFFF"/>
+      <!-- Checklist rows -->
+      <circle cx="26" cy="48" r="10" fill="#DFF4E7"/>
+      <path d="M21 48L25 52L32 44" stroke="#269B63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="44" y="44" width="34" height="8" rx="4" fill="#CBE5D5"/>
+
+      <circle cx="26" cy="78" r="10" fill="#DFF4E7"/>
+      <path d="M21 78L25 82L32 74" stroke="#269B63" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="44" y="74" width="34" height="8" rx="4" fill="#CBE5D5"/>
+
+      <circle cx="26" cy="108" r="10" fill="#269B63"/>
+      <path d="M21 108L25 112L32 104" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="44" y="104" width="28" height="8" rx="4" fill="#269B63" fill-opacity="0.35"/>
+    </g>
+    <!-- Right Wing clasping clipboard -->
+    <path d="M378 274C396 292 404 332 390 360C380 378 358 378 348 360C340 344 348 308 378 274Z" fill="#1F8A57"/>
+  </g>
+</svg>

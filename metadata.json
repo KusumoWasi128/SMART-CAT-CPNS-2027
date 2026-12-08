@@ -1,0 +1,8 @@
+{
+  "name": "SMART CAT CPNS 2027",
+  "description": "Aplikasi pembelajaran, bank soal 1.500 butir, dan simulasi Computer Assisted Test (CAT) SKD CPNS berbasis Neumorphism UI yang gratis dan dapat digunakan offline.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

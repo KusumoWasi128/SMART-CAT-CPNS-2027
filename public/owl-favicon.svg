@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#269B63"/>
+  <!-- Owl Ears & Head -->
+  <path d="M16 20C14 14 19 12 24 16H40C45 12 50 14 48 20C51 24 52 30 51 36C49 47 41 53 32 53C23 53 15 47 13 36C12 30 13 24 16 20Z" fill="#176B45"/>
+  <!-- Graduation Cap -->
+  <path d="M32 6L52 13L32 20L12 13L32 6Z" fill="#114F33"/>
+  <path d="M22 16V21C22 23 26.5 25 32 25C37.5 25 42 23 42 21V16L32 19.5L22 16Z" fill="#1D7A4E"/>
+  <path d="M48 14.5V24" stroke="#F2C94C" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="48" cy="25.5" r="2.2" fill="#F2C94C"/>
+  <!-- Face Disc -->
+  <circle cx="24.5" cy="32" r="9.5" fill="#F8FBF9"/>
+  <circle cx="39.5" cy="32" r="9.5" fill="#F8FBF9"/>
+  <!-- Eyes -->
+  <circle cx="24.5" cy="32" r="5.2" fill="#176B45"/>
+  <circle cx="39.5" cy="32" r="5.2" fill="#176B45"/>
+  <circle cx="24.5" cy="32" r="3" fill="#14221B"/>
+  <circle cx="39.5" cy="32" r="3" fill="#14221B"/>
+  <circle cx="26.2" cy="30.2" r="1.4" fill="#FFFFFF"/>
+  <circle cx="41.2" cy="30.2" r="1.4" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <path d="M29 36.5L32 42L35 36.5C33.2 35.8 30.8 35.8 29 36.5Z" fill="#F2C94C"/>
+  <!-- Checkmark Badge -->
+  <circle cx="48" cy="48" r="9" fill="#DFF4E7" stroke="#269B63" stroke-width="2"/>
+  <path d="M44 48L46.8 50.8L52.2 45.2" stroke="#176B45" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

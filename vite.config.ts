@@ -39,19 +39,19 @@ export default defineConfig(() => {
           categories: ['education', 'productivity'],
           icons: [
             {
-              src: '/owl-icon-192.png',
+              src: 'owl-icon-192.png',
               sizes: '192x192',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/owl-icon-512.png',
+              src: 'owl-icon-512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'any',
             },
             {
-              src: '/pwa-maskable-512x512.png',
+              src: 'pwa-maskable-512x512.png',
               sizes: '512x512',
               type: 'image/png',
               purpose: 'maskable',

@@ -4,8 +4,9 @@ import { usePWAInstall } from '../hooks/usePWAInstall';
 import { useOnlineStatus } from '../hooks/useOnlineStatus';
 
 export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = false }) => {
-  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const { isInstallable, isInstalled, isIOS, isEmbeddedFrame, install } = usePWAInstall();
   const [showIOSGuide, setShowIOSGuide] = useState(false);
+  const [showManualGuide, setShowManualGuide] = useState(false);
 
   if (isInstalled) {
     return null;
@@ -82,7 +83,77 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
     );
   }
 
-  return null;
+  if (compact) {
+    return null;
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setShowManualGuide(true)}
+        className="neu-btn-primary inline-flex items-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 min-h-[40px]"
+      >
+        <Download className="w-4 h-4 shrink-0" />
+        <span>Instal Aplikasi</span>
+      </button>
+
+      {showManualGuide && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-xs p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="manual-install-title"
+        >
+          <div className="neu-card w-full max-w-md p-6">
+            <div className="flex items-start justify-between gap-3">
+              <h3 id="manual-install-title" className="text-lg font-bold text-[var(--neu-text)]">
+                Instalasi Aplikasi (PWA)
+              </h3>
+              <button
+                type="button"
+                onClick={() => setShowManualGuide(false)}
+                aria-label="Tutup panduan instalasi"
+                className="neu-btn p-2 min-w-[40px] min-h-[40px] flex items-center justify-center"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="mt-4 space-y-3 text-sm text-[var(--neu-text-muted)] leading-relaxed">
+              {isEmbeddedFrame ? (
+                <p>
+                  Browser membatasi tombol instal otomatis saat aplikasi dibuka di dalam{' '}
+                  <strong className="text-[var(--neu-text)]">pratinjau frame</strong>. Buka tautan aplikasi langsung di{' '}
+                  <strong className="text-[var(--neu-text)]">tab browser baru</strong> (Chrome, Edge, atau Android) agar tombol instal otomatis aktif.
+                </p>
+              ) : (
+                <p>
+                  Jika pop-up instal otomatis belum muncul, Anda tetap dapat memasangnya langsung lewat menu browser:
+                </p>
+              )}
+              <ol className="space-y-2 list-decimal pl-5">
+                <li>
+                  Di <strong className="text-[var(--neu-text)]">Chrome / Edge Desktop</strong>, klik ikon layar bertanda panah di sisi kanan bilah alamat URL, atau buka menu titik tiga lalu pilih{' '}
+                  <strong className="text-[var(--neu-text)]">Instal SMART CAT CPNS 2027</strong>.
+                </li>
+                <li>
+                  Di <strong className="text-[var(--neu-text)]">Android (Chrome)</strong>, ketuk menu titik tiga kanan atas lalu pilih{' '}
+                  <strong className="text-[var(--neu-text)]">Tambahkan ke layar utama / Instal aplikasi</strong>.
+                </li>
+              </ol>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowManualGuide(false)}
+              className="neu-btn-primary mt-5 w-full py-2.5 text-sm font-semibold"
+            >
+              Mengerti
+            </button>
+          </div>
+        </div>
+      )}
+    </>
+  );
 };
 
 export const OfflineBanner: React.FC = () => {

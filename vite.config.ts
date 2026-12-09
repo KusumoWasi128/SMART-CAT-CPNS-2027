@@ -6,8 +6,13 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const isGitHubPages =
+    process.env.GITHUB_ACTIONS === 'true' || process.env.DEPLOY_TARGET === 'gh-pages';
+  const rawBase = process.env.VITE_BASE_PATH || (isGitHubPages ? '/SMART-CAT-CPNS-2027/' : '/');
+  const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+
   return {
-    base: '/SMART-CAT-CPNS-2027/',
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -24,7 +29,7 @@ export default defineConfig(() => {
           'offline.html',
         ],
         manifest: {
-          id: '/SMART-CAT-CPNS-2027/',
+          id: base,
           name: 'SMART CAT CPNS 2027',
           short_name: 'CAT CPNS 27',
           description:
@@ -33,8 +38,8 @@ export default defineConfig(() => {
           background_color: '#E8F0EB',
           display: 'standalone',
           orientation: 'any',
-          start_url: '/SMART-CAT-CPNS-2027/',
-          scope: '/SMART-CAT-CPNS-2027/',
+          start_url: base,
+          scope: base,
           lang: 'id',
           categories: ['education', 'productivity'],
           icons: [
@@ -62,7 +67,7 @@ export default defineConfig(() => {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2,json}'],
           cleanupOutdatedCaches: true,
           maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-          navigateFallback: '/SMART-CAT-CPNS-2027/index.html',
+          navigateFallback: `${base}index.html`,
           runtimeCaching: [
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,

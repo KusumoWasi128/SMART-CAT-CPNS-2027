@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ALL_QUESTIONS } from '../data/questions';
 import type { Category, Difficulty, OwlMood, Question, QuestionAttempt } from '../types';
+import { ExplanationDiagram } from './ExplanationDiagram';
 import { FiguralDiagram } from './FiguralDiagram';
 import { OwlMascot } from './OwlMascot';
 
@@ -445,6 +446,14 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
                     </p>
                   </div>
                 </div>
+
+                {activeQuestion.explanationVisual && (
+                  <ExplanationDiagram
+                    visual={activeQuestion.explanationVisual}
+                    figural={activeQuestion.figural}
+                    correctIndex={activeQuestion.correctIndex}
+                  />
+                )}
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[var(--neu-border)] text-xs">
                   <p className="text-[var(--neu-text-muted)]">

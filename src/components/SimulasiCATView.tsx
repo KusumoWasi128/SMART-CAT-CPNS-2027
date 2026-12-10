@@ -18,6 +18,7 @@ import type {
   SimulationConfig,
   SimulationHistoryItem,
 } from '../types';
+import { ExplanationDiagram } from './ExplanationDiagram';
 import { FiguralDiagram } from './FiguralDiagram';
 import { BrandLogo, OwlMascot } from './OwlMascot';
 
@@ -565,9 +566,16 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
                 })}
               </div>
 
-              <div className="neu-inset p-4 rounded-xl text-sm text-[var(--neu-text)] space-y-1">
+              <div className="neu-inset p-4 rounded-xl text-sm text-[var(--neu-text)] space-y-1.5">
                 <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">Pembahasan:</p>
                 <p>{reviewQ.explanation}</p>
+                {reviewQ.explanationVisual && (
+                  <ExplanationDiagram
+                    visual={reviewQ.explanationVisual}
+                    figural={reviewQ.figural}
+                    correctIndex={reviewQ.correctIndex}
+                  />
+                )}
               </div>
             </div>
           </div>

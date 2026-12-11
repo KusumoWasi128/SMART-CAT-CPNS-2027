@@ -206,3 +206,88 @@ body {
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Adaptive Navigation Visibility Across Portrait, Phone Landscape, Tablet, and Desktop */
+.app-sidebar {
+  display: none;
+}
+.app-mobile-header {
+  display: flex;
+}
+.app-mobile-bottom-nav {
+  display: block;
+}
+.app-landscape-topbar {
+  display: none;
+}
+.app-main-content {
+  padding-bottom: 6rem;
+}
+.app-toast-pos {
+  bottom: 5rem;
+}
+
+/* Tablet & Desktop (width >= 768px and height > 540px): Scrollable Left Sidebar */
+@media (min-width: 768px) and (min-height: 541px) {
+  .app-sidebar {
+    display: flex;
+  }
+  .app-mobile-header,
+  .app-mobile-bottom-nav,
+  .app-landscape-topbar {
+    display: none;
+  }
+  .app-main-content {
+    padding-bottom: 2rem;
+  }
+  .app-toast-pos {
+    bottom: 1.5rem;
+  }
+}
+
+/* Phone Landscape (short height <= 540px, width >= 600px, e.g. Samsung A07 landscape):
+   Unified slim top navigation exposing all 6 features cleanly without sidebar clipping */
+@media (orientation: landscape) and (max-height: 540px) and (min-width: 600px) {
+  .app-sidebar,
+  .app-mobile-header,
+  .app-mobile-bottom-nav {
+    display: none;
+  }
+  .app-landscape-topbar {
+    display: flex;
+  }
+  .app-main-content {
+    padding-top: 0.875rem;
+    padding-bottom: 1.5rem;
+  }
+  .app-toast-pos {
+    bottom: 1rem;
+  }
+}
+
+/* Ultra-narrow phone landscape (< 600px wide, short height): keep slim header + compact 6-col bottom bar */
+@media (orientation: landscape) and (max-height: 540px) and (max-width: 599px) {
+  .app-mobile-header {
+    height: 2.75rem;
+  }
+  .app-mobile-bottom-nav button {
+    min-height: 40px;
+    flex-direction: row;
+    gap: 0.25rem;
+  }
+  .app-mobile-bottom-nav button span {
+    margin-top: 0;
+  }
+  .app-main-content {
+    padding-bottom: 4rem;
+  }
+}
+

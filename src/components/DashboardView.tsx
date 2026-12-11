@@ -397,7 +397,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
           </div>
 
           {/* Quick Category Launchers */}
-          <div className="grid grid-cols-3 gap-3 pt-1">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
             {(['TWK', 'TIU', 'TKP'] as const).map((cat) => (
               <button
                 key={cat}

@@ -148,7 +148,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
             />
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-[var(--neu-text)]">Mode Tema</p>
               <p className="text-xs text-[var(--neu-text-muted)]">
@@ -179,7 +179,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-[var(--neu-text)]">Ukuran Teks</p>
               <p className="text-xs text-[var(--neu-text-muted)]">
@@ -208,7 +208,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-[var(--neu-text)]">Suara & Efek Interaksi</p>
               <p className="text-xs text-[var(--neu-text-muted)]">
@@ -301,7 +301,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
             />
           </div>
 
-          <div className="border-t border-[var(--neu-border)] pt-4 flex items-center justify-between gap-4">
+          <div className="border-t border-[var(--neu-border)] pt-4 flex flex-wrap items-center justify-between gap-3">
             <div>
               <p className="text-sm font-bold text-[#D9534F]">Reset Data Aplikasi</p>
               <p className="text-xs text-[var(--neu-text-muted)]">
@@ -357,7 +357,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
           role="dialog"
           aria-modal="true"
         >
-          <div className="neu-card w-full max-w-md p-6 space-y-4">
+          <div className="neu-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
             <div className="flex items-start gap-3">
               <AlertTriangle className="w-6 h-6 text-[#D9534F] shrink-0 mt-0.5" />
               <div className="space-y-1">
@@ -367,7 +367,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
                 </p>
               </div>
             </div>
-            <div className="flex items-center justify-end gap-3">
+            <div className="flex flex-wrap items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setConfirmReset(false)}

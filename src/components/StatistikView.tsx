@@ -265,7 +265,7 @@ export const StatistikView: React.FC<StatistikViewProps> = ({
               <Award className="w-4 h-4 text-[#E6A23C]" />
               <span>Pencapaian Belajar</span>
             </h3>
-            <div className="grid grid-cols-2 gap-2.5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               {achievements.map((ach, idx) => (
                 <div
                   key={idx}

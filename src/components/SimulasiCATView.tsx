@@ -793,7 +793,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
                 </span>
               </div>
 
-              <div className="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-2 max-h-[380px] overflow-y-auto p-1">
+              <div className="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[260px] lg:max-h-[420px] overflow-y-auto p-1">
                 {activeSession.questionIds.map((id, idx) => {
                   const isCurrent = idx === activeSession.currentIndex;
                   const isAns = activeSession.answers[id] !== undefined;
@@ -835,7 +835,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
             role="dialog"
             aria-modal="true"
           >
-            <div className="neu-card w-full max-w-md p-6 space-y-4">
+            <div className="neu-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-5 sm:p-6 space-y-4">
               <div className="flex items-start gap-3">
                 <AlertTriangle className="w-6 h-6 text-[#E6A23C] shrink-0 mt-0.5" />
                 <div className="space-y-1">
@@ -852,7 +852,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
                   </p>
                 </div>
               </div>
-              <div className="flex items-center justify-end gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-end gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => setConfirmFinishModal(false)}

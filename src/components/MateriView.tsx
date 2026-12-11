@@ -183,7 +183,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
           </div>
 
           <section className="neu-card-sm p-5 sm:p-6 space-y-4">
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-[var(--neu-text)]">
                 Uji Pemahaman Singkat
               </h2>
@@ -261,7 +261,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
           </div>
         </div>
 
-        <div className="min-w-[220px] space-y-1.5">
+        <div className="w-full lg:w-auto lg:min-w-[240px] space-y-1.5">
           <div className="flex items-center justify-between text-xs font-semibold">
             <span className="text-[var(--neu-text-muted)]">Progres Baca</span>
             <span className="font-mono-num text-[#176B45] dark:text-[#7CE0AD]">

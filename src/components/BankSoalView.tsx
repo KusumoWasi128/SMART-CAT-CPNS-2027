@@ -176,7 +176,7 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
         </div>
 
         {/* Filter Bar */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-5 gap-3">
           <div>
             <label htmlFor="filter-cat" className="block text-xs font-semibold text-[var(--neu-text-muted)] mb-1">
               Kategori

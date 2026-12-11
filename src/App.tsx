@@ -13,7 +13,7 @@ import { useRegisterSW } from 'virtual:pwa-register/react';
 import { BankSoalView } from './components/BankSoalView';
 import { DashboardView } from './components/DashboardView';
 import { MateriView } from './components/MateriView';
-import { BrandLogo } from './components/OwlMascot';
+import { BrandLogo, OwlMascot } from './components/OwlMascot';
 import { PengaturanView } from './components/PengaturanView';
 import { OfflineBanner, PWAInstallButton, UpdatePromptToast } from './components/PWAInstallButton';
 import { SimulasiCATView } from './components/SimulasiCATView';
@@ -306,15 +306,15 @@ export default function App() {
         onDismiss={() => setNeedRefresh(false)}
       />
 
-      {/* Desktop & Tablet Sidebar Navigation */}
-      <aside className="hidden md:flex md:flex-col md:w-64 lg:w-72 shrink-0 p-5 gap-6 md:sticky md:top-0 md:h-screen">
-        <div className="neu-card p-5 flex flex-col justify-between h-full gap-5">
-          <div className="space-y-6">
-            <div className="pb-4 border-b border-[var(--neu-border)]">
+      {/* Desktop & Tablet Sidebar Navigation (Scrollable when height is constrained) */}
+      <aside className="app-sidebar flex-col w-60 lg:w-64 xl:w-72 shrink-0 p-3.5 lg:p-5 gap-4 sticky top-0 h-dvh">
+        <div className="neu-card p-4 lg:p-5 flex flex-col justify-between h-full min-h-0 overflow-y-auto overscroll-contain gap-4">
+          <div className="space-y-4">
+            <div className="pb-3 border-b border-[var(--neu-border)]">
               <BrandLogo variant="horizontal" mood="happy" size="sm" />
             </div>
 
-            <nav aria-label="Menu Utama" className="space-y-2">
+            <nav aria-label="Menu Utama" className="space-y-1.5">
               {NAV_ITEMS.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
@@ -326,7 +326,7 @@ export default function App() {
                       if (item.id !== 'materi') setSelectedMaterialId(null);
                       navigateTo(item.id);
                     }}
-                    className={`w-full flex items-center gap-3 px-4 py-3 text-sm font-bold rounded-2xl transition ${
+                    className={`w-full flex items-center gap-3 px-3.5 py-2.5 text-sm font-bold rounded-2xl transition ${
                       active
                         ? 'neu-btn-primary'
                         : 'neu-btn text-[var(--neu-text)] hover:text-[#176B45] dark:hover:text-[#7CE0AD]'
@@ -340,7 +340,7 @@ export default function App() {
             </nav>
           </div>
 
-          <div className="space-y-3 pt-4 border-t border-[var(--neu-border)]">
+          <div className="space-y-3 pt-3 border-t border-[var(--neu-border)] shrink-0">
             <div className="flex items-center justify-between gap-2">
               <span className="text-xs font-semibold text-[var(--neu-text-muted)]">Tema</span>
               <button
@@ -372,8 +372,64 @@ export default function App() {
         </div>
       </aside>
 
-      {/* Mobile Compact Header */}
-      <header className="md:hidden sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md px-4 h-14 flex items-center justify-between border-b border-[var(--neu-border)]">
+      {/* Phone Landscape Unified Top Bar (All 6 menus + theme + install in one slim row) */}
+      <header className="app-landscape-topbar sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md px-3 min-h-[52px] py-1.5 items-center justify-between gap-2 border-b border-[var(--neu-border)]">
+        <div className="flex items-center gap-2 shrink-0">
+          <OwlMascot mood="happy" size={28} />
+          <span className="hidden lg:inline text-xs font-extrabold tracking-tight text-[#176B45] dark:text-[#7CE0AD]">
+            CAT 2027
+          </span>
+        </div>
+
+        <nav aria-label="Menu Utama Landscape" className="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+          {NAV_ITEMS.map((item) => {
+            const Icon = item.icon;
+            const active = activeTab === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => {
+                  if (item.id !== 'materi') setSelectedMaterialId(null);
+                  navigateTo(item.id);
+                }}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition ${
+                  active
+                    ? 'neu-btn-primary'
+                    : 'neu-btn text-[var(--neu-text)] hover:text-[#176B45] dark:hover:text-[#7CE0AD]'
+                }`}
+              >
+                <Icon className="w-3.5 h-3.5 shrink-0" />
+                <span>{item.mobileLabel}</span>
+              </button>
+            );
+          })}
+        </nav>
+
+        <div className="flex items-center gap-1.5 shrink-0">
+          <PWAInstallButton compact />
+          <button
+            type="button"
+            onClick={() =>
+              handleUpdateSettings({
+                ...settings,
+                theme: settings.theme === 'dark' ? 'light' : 'dark',
+              })
+            }
+            aria-label="Ganti tema"
+            className="neu-btn p-2 min-w-[38px] min-h-[38px] flex items-center justify-center"
+          >
+            {settings.theme === 'dark' ? (
+              <Sun className="w-4 h-4 text-[#E6A23C]" />
+            ) : (
+              <Moon className="w-4 h-4 text-[#176B45]" />
+            )}
+          </button>
+        </div>
+      </header>
+
+      {/* Mobile Portrait Compact Header */}
+      <header className="app-mobile-header sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md px-4 h-14 items-center justify-between border-b border-[var(--neu-border)]">
         <BrandLogo variant="horizontal" mood="happy" size="sm" />
         <div className="flex items-center gap-2">
           <PWAInstallButton compact />
@@ -398,7 +454,7 @@ export default function App() {
       </header>
 
       {/* Main Content Area */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 pb-24 md:pb-8 max-w-6xl w-full mx-auto">
+      <main className="app-main-content flex-1 min-w-0 p-4 sm:p-5 lg:p-8 max-w-6xl w-full mx-auto">
         {activeTab === 'dashboard' && (
           <DashboardView
             settings={settings}
@@ -489,7 +545,7 @@ export default function App() {
       {/* Mobile Bottom Navigation */}
       <nav
         aria-label="Navigasi Bawah"
-        className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[var(--neu-bg)]/95 backdrop-blur-md border-t border-[var(--neu-border)] px-2 pt-1.5 pb-safe"
+        className="app-mobile-bottom-nav fixed bottom-0 left-0 right-0 z-40 bg-[var(--neu-bg)]/95 backdrop-blur-md border-t border-[var(--neu-border)] px-2 pt-1.5 pb-safe"
       >
         <div className="grid grid-cols-6 gap-1">
           {NAV_ITEMS.map((item) => {

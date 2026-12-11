@@ -44,7 +44,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
             aria-modal="true"
             aria-labelledby="ios-install-title"
           >
-            <div className="neu-card w-full max-w-sm p-6">
+            <div className="neu-card w-full max-w-sm max-h-[90dvh] overflow-y-auto p-5 sm:p-6">
               <div className="flex items-start justify-between gap-3">
                 <h3 id="ios-install-title" className="text-lg font-bold text-[var(--neu-text)]">
                   Instal di iPhone / iPad
@@ -105,7 +105,7 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
           aria-modal="true"
           aria-labelledby="manual-install-title"
         >
-          <div className="neu-card w-full max-w-md p-6">
+          <div className="neu-card w-full max-w-md max-h-[90dvh] overflow-y-auto p-5 sm:p-6">
             <div className="flex items-start justify-between gap-3">
               <h3 id="manual-install-title" className="text-lg font-bold text-[var(--neu-text)]">
                 Instalasi Aplikasi (PWA)
@@ -163,7 +163,7 @@ export const OfflineBanner: React.FC = () => {
   return (
     <div
       role="status"
-      className="fixed top-16 right-4 z-40 neu-card-sm px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-[#9B6310] dark:text-[#F6C873] bg-[#FFF6E5] dark:bg-[#2F2514]"
+      className="fixed top-14 sm:top-16 right-4 z-40 max-w-[calc(100vw-2rem)] neu-card-sm px-3.5 py-2 flex items-center gap-2 text-xs font-semibold text-[#9B6310] dark:text-[#F6C873] bg-[#FFF6E5] dark:bg-[#2F2514]"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Mode Offline Aktif — Data tersimpan lokal</span>
@@ -179,7 +179,7 @@ export const UpdatePromptToast: React.FC<{
   if (!needRefresh) return null;
 
   return (
-    <div className="fixed bottom-20 md:bottom-6 right-4 z-50 neu-card p-4 max-w-xs flex flex-col gap-3">
+    <div className="app-toast-pos fixed right-4 z-50 neu-card p-4 max-w-xs flex flex-col gap-3">
       <div className="flex items-start gap-3">
         <RefreshCw className="w-5 h-5 text-[#269B63] shrink-0 mt-0.5" />
         <div>

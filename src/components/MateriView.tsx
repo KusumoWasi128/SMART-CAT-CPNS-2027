@@ -39,7 +39,8 @@ export const MateriView: React.FC<MateriViewProps> = ({
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(initialModuleId || null);
-  const [sampleSelection, setSampleSelection] = useState<number | null>(null);
+  const [sampleSelections, setSampleSelections] = useState<Record<number, number>>({});
+  const [sampleQuizIdx, setSampleQuizIdx] = useState(0);
   const [showReferences, setShowReferences] = useState(false);
 
   const selectedModule: StudyModule | undefined = useMemo(
@@ -65,6 +66,13 @@ export const MateriView: React.FC<MateriViewProps> = ({
   if (selectedModule) {
     const isCompleted = completedModules.includes(selectedModule.id);
     const isBookmarked = bookmarkedModules.includes(selectedModule.id);
+    const quizList = [
+      selectedModule.sampleQuestion,
+      ...(selectedModule.extraSampleQuestions || []),
+    ];
+    const activeQuizIdx = Math.min(sampleQuizIdx, quizList.length - 1);
+    const activeQuiz = quizList[activeQuizIdx];
+    const activeChoice = sampleSelections[activeQuizIdx];
 
     return (
       <div className="space-y-6">
@@ -73,7 +81,8 @@ export const MateriView: React.FC<MateriViewProps> = ({
             type="button"
             onClick={() => {
               setSelectedId(null);
-              setSampleSelection(null);
+              setSampleSelections({});
+              setSampleQuizIdx(0);
             }}
             className="neu-btn inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold min-h-[42px]"
           >
@@ -143,7 +152,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
             </ul>
           </section>
 
-          <section className="space-y-2.5">
+          <section className="space-y-3">
             <h2 className="text-base font-bold text-[#176B45] dark:text-[#7CE0AD]">
               02. Penjelasan Konsep Inti
             </h2>
@@ -152,6 +161,22 @@ export const MateriView: React.FC<MateriViewProps> = ({
                 <p key={idx}>{c}</p>
               ))}
             </div>
+            {selectedModule.conceptVisuals && selectedModule.conceptVisuals.length > 0 && (
+              <div className="grid grid-cols-1 gap-3 pt-1">
+                {selectedModule.conceptVisuals.map((cv, idx) => (
+                  <div key={idx} className="neu-inset p-4 rounded-2xl space-y-1.5">
+                    <p className="text-xs sm:text-sm font-semibold text-[var(--neu-text)]">
+                      {cv.caption}
+                    </p>
+                    <ExplanationDiagram
+                      visual={cv.visual}
+                      figural={cv.figural}
+                      correctIndex={cv.correctIndex}
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
           </section>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -188,30 +213,63 @@ export const MateriView: React.FC<MateriViewProps> = ({
           <section className="neu-card-sm p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <h2 className="text-base font-bold text-[var(--neu-text)]">
-                Uji Pemahaman Singkat
+                Uji Pemahaman Singkat{quizList.length > 1 ? ` (${activeQuizIdx + 1}/${quizList.length})` : ''}
               </h2>
               <span className="text-xs font-medium text-[var(--neu-text-muted)]">
                 Pilih satu opsi untuk melihat pembahasan
               </span>
             </div>
+
+            {quizList.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2">
+                {quizList.map((qItem, qIdx) => {
+                  const answered = sampleSelections[qIdx] !== undefined;
+                  const isActive = qIdx === activeQuizIdx;
+                  const isCorrectChoice =
+                    answered &&
+                    (qItem.tkpWeights
+                      ? qItem.tkpWeights[sampleSelections[qIdx]] === 5
+                      : sampleSelections[qIdx] === qItem.correctIndex);
+                  return (
+                    <button
+                      key={qIdx}
+                      type="button"
+                      onClick={() => setSampleQuizIdx(qIdx)}
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+                        isActive ? 'neu-btn-primary' : 'neu-btn'
+                      }`}
+                    >
+                      <span>Soal {qIdx + 1}</span>
+                      {answered && (
+                        <span
+                          className={`w-2 h-2 rounded-full ${
+                            isCorrectChoice ? 'bg-[#7CE0AD]' : 'bg-[#F4B860]'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
             <p className="text-sm sm:text-base font-medium text-[var(--neu-text)]">
-              {selectedModule.sampleQuestion.question}
+              {activeQuiz.question}
             </p>
-            {selectedModule.sampleQuestion.figural && (
-              <FiguralDiagram figural={selectedModule.sampleQuestion.figural} />
+            {activeQuiz.figural && (
+              <FiguralDiagram figural={activeQuiz.figural} />
             )}
             <div className="space-y-2.5">
-              {selectedModule.sampleQuestion.options.map((opt, idx) => {
-                const chosen = sampleSelection === idx;
-                const revealed = sampleSelection !== null;
-                const sq = selectedModule.sampleQuestion;
-                const isTkp = Boolean(sq.tkpWeights);
+              {activeQuiz.options.map((opt, idx) => {
+                const chosen = activeChoice === idx;
+                const revealed = activeChoice !== undefined;
+                const isTkp = Boolean(activeQuiz.tkpWeights);
                 const isCorrectOpt = isTkp
-                  ? sq.tkpWeights?.[idx] === 5
-                  : sq.correctIndex === idx;
+                  ? activeQuiz.tkpWeights?.[idx] === 5
+                  : activeQuiz.correctIndex === idx;
 
                 let btnClass = 'neu-btn';
-                if (revealed && (isTkp || sq.correctIndex !== undefined)) {
+                if (revealed && (isTkp || activeQuiz.correctIndex !== undefined)) {
                   if (isCorrectOpt) {
                     btnClass =
                       'neu-btn-active ring-2 ring-[#279B65] font-semibold text-[#176B45] dark:text-[#7CE0AD]';
@@ -228,19 +286,21 @@ export const MateriView: React.FC<MateriViewProps> = ({
                   <button
                     key={idx}
                     type="button"
-                    onClick={() => setSampleSelection(idx)}
+                    onClick={() =>
+                      setSampleSelections((prev) => ({ ...prev, [activeQuizIdx]: idx }))
+                    }
                     className={`w-full text-left px-4 py-3 text-sm rounded-xl transition flex items-start justify-between gap-3 ${btnClass}`}
                   >
                     <span className="flex-1 leading-snug">{opt}</span>
-                    {revealed && isTkp && sq.tkpWeights && (
+                    {revealed && isTkp && activeQuiz.tkpWeights && (
                       <span className="font-mono-num text-xs font-bold shrink-0 text-[#269B63]">
-                        Skor {sq.tkpWeights[idx]}
+                        Skor {activeQuiz.tkpWeights[idx]}
                       </span>
                     )}
-                    {revealed && !isTkp && sq.correctIndex !== undefined && isCorrectOpt && (
+                    {revealed && !isTkp && activeQuiz.correctIndex !== undefined && isCorrectOpt && (
                       <CheckCircle2 className="w-4 h-4 text-[#279B65] shrink-0 mt-0.5" />
                     )}
-                    {revealed && !isTkp && sq.correctIndex !== undefined && chosen && !isCorrectOpt && (
+                    {revealed && !isTkp && activeQuiz.correctIndex !== undefined && chosen && !isCorrectOpt && (
                       <XCircle className="w-4 h-4 text-[#D9534F] shrink-0 mt-0.5" />
                     )}
                   </button>
@@ -248,39 +308,50 @@ export const MateriView: React.FC<MateriViewProps> = ({
               })}
             </div>
 
-            {sampleSelection !== null && (
+            {activeChoice !== undefined && (
               <div className="neu-inset p-4 rounded-xl space-y-2 text-sm">
-                {selectedModule.sampleQuestion.tkpWeights ? (
+                {activeQuiz.tkpWeights ? (
                   <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">
-                    Pilihan Anda ({String.fromCharCode(65 + sampleSelection)}) meraih Skor{' '}
-                    {selectedModule.sampleQuestion.tkpWeights[sampleSelection]} · Pembobotan:{' '}
-                    {selectedModule.sampleQuestion.answerLabel}
+                    Pilihan Anda ({String.fromCharCode(65 + activeChoice)}) meraih Skor{' '}
+                    {activeQuiz.tkpWeights[activeChoice]} · Pembobotan:{' '}
+                    {activeQuiz.answerLabel}
                   </p>
-                ) : selectedModule.sampleQuestion.correctIndex !== undefined ? (
-                  sampleSelection === selectedModule.sampleQuestion.correctIndex ? (
+                ) : activeQuiz.correctIndex !== undefined ? (
+                  activeChoice === activeQuiz.correctIndex ? (
                     <p className="font-bold text-[#279B65]">
-                      Tepat sekali! Kunci: {selectedModule.sampleQuestion.answerLabel}
+                      Tepat sekali! Kunci: {activeQuiz.answerLabel}
                     </p>
                   ) : (
                     <p className="font-bold text-[#D9534F]">
-                      Belum tepat (pilihan Anda {String.fromCharCode(65 + sampleSelection)}). Kunci:{' '}
-                      {selectedModule.sampleQuestion.answerLabel}
+                      Belum tepat (pilihan Anda {String.fromCharCode(65 + activeChoice)}). Kunci:{' '}
+                      {activeQuiz.answerLabel}
                     </p>
                   )
                 ) : (
                   <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">
-                    Kunci / Pembobotan: {selectedModule.sampleQuestion.answerLabel}
+                    Kunci / Pembobotan: {activeQuiz.answerLabel}
                   </p>
                 )}
                 <p className="text-[var(--neu-text)] leading-relaxed">
-                  {selectedModule.sampleQuestion.explanation}
+                  {activeQuiz.explanation}
                 </p>
-                {selectedModule.sampleQuestion.explanationVisual && (
+                {activeQuiz.explanationVisual && (
                   <ExplanationDiagram
-                    visual={selectedModule.sampleQuestion.explanationVisual}
-                    figural={selectedModule.sampleQuestion.figural}
-                    correctIndex={selectedModule.sampleQuestion.correctIndex}
+                    visual={activeQuiz.explanationVisual}
+                    figural={activeQuiz.figural}
+                    correctIndex={activeQuiz.correctIndex}
                   />
+                )}
+                {quizList.length > 1 && activeQuizIdx < quizList.length - 1 && (
+                  <div className="pt-1 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setSampleQuizIdx(activeQuizIdx + 1)}
+                      className="neu-btn px-3.5 py-1.5 text-xs font-bold text-[#176B45] dark:text-[#7CE0AD]"
+                    >
+                      Lanjut ke Soal {activeQuizIdx + 2} →
+                    </button>
+                  </div>
                 )}
               </div>
             )}
@@ -292,10 +363,12 @@ export const MateriView: React.FC<MateriViewProps> = ({
             </p>
             <button
               type="button"
-              onClick={() => onStartPracticeFromMaterial(selectedModule.category)}
+              onClick={() =>
+                onStartPracticeFromMaterial(selectedModule.category, selectedModule.subcategory)
+              }
               className="neu-btn-primary px-5 py-2.5 text-sm font-semibold whitespace-nowrap shrink-0"
             >
-              Latihan Soal {selectedModule.category}
+              Latihan Soal {selectedModule.subcategory || selectedModule.category}
             </button>
           </footer>
         </article>
@@ -486,7 +559,8 @@ export const MateriView: React.FC<MateriViewProps> = ({
                     type="button"
                     onClick={() => {
                       setSelectedId(mod.id);
-                      setSampleSelection(null);
+                      setSampleSelections({});
+                      setSampleQuizIdx(0);
                     }}
                     className="neu-btn inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-[#176B45] dark:text-[#7CE0AD]"
                   >

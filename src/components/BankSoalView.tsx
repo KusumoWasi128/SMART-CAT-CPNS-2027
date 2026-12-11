@@ -24,6 +24,7 @@ interface BankSoalViewProps {
   onAnswerQuestion: (question: Question, selectedOption: number) => void;
   onToggleBookmark: (question: Question) => void;
   initialCategory?: 'ALL' | Category;
+  initialSubcategory?: string;
   onOpenMaterialRef: (category: Category, materialTitle: string) => void;
 }
 
@@ -36,10 +37,11 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
   onAnswerQuestion,
   onToggleBookmark,
   initialCategory = 'ALL',
+  initialSubcategory = 'ALL',
   onOpenMaterialRef,
 }) => {
   const [category, setCategory] = useState<'ALL' | Category>(initialCategory);
-  const [subcategory, setSubcategory] = useState<string>('ALL');
+  const [subcategory, setSubcategory] = useState<string>(initialSubcategory || 'ALL');
   const [difficulty, setDifficulty] = useState<'ALL' | Difficulty>('ALL');
   const [mode, setMode] = useState<PracticeMode>('all');
   const [searchQuery, setSearchQuery] = useState('');

@@ -4,6 +4,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-pancasila',
     category: 'TWK',
+    subcategory: 'Pancasila',
     title: 'Pancasila sebagai Ideologi dan Dasar Negara',
     group: 'Ideologi & Pilar',
     estimatedMinutes: 16,
@@ -58,6 +59,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-uud-1945',
     category: 'TWK',
+    subcategory: 'UUD 1945',
     title: 'Undang-Undang Dasar NRI Tahun 1945',
     group: 'Konstitusi',
     estimatedMinutes: 18,
@@ -113,6 +115,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-bhinneka-tunggal-ika',
     category: 'TWK',
+    subcategory: 'Bhinneka Tunggal Ika',
     title: 'Bhinneka Tunggal Ika',
     group: 'Ideologi & Pilar',
     estimatedMinutes: 13,
@@ -161,6 +164,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-nkri',
     category: 'TWK',
+    subcategory: 'NKRI',
     title: 'Negara Kesatuan Republik Indonesia (NKRI)',
     group: 'Ideologi & Pilar',
     estimatedMinutes: 15,
@@ -222,6 +226,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-nasionalisme',
     category: 'TWK',
+    subcategory: 'Nasionalisme',
     title: 'Nasionalisme dan Cinta Tanah Air',
     group: 'Karakter Kebangsaan',
     estimatedMinutes: 14,
@@ -272,6 +277,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-integritas',
     category: 'TWK',
+    subcategory: 'Integritas',
     title: 'Integritas dan Antikorupsi',
     group: 'Karakter Kebangsaan',
     estimatedMinutes: 16,
@@ -325,6 +331,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-bela-negara',
     category: 'TWK',
+    subcategory: 'Bela Negara',
     title: 'Bela Negara dan Ketahanan Nasional',
     group: 'Karakter Kebangsaan',
     estimatedMinutes: 15,
@@ -376,6 +383,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-pilar-kebangsaan',
     category: 'TWK',
+    subcategory: 'Pilar Kebangsaan',
     title: 'Empat Pilar Kebangsaan',
     group: 'Ideologi & Pilar',
     estimatedMinutes: 13,
@@ -424,6 +432,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-sejarah-bangsa',
     category: 'TWK',
+    subcategory: 'Sejarah Perjuangan Bangsa',
     title: 'Sejarah Perjuangan Bangsa Indonesia',
     group: 'Sejarah',
     estimatedMinutes: 17,
@@ -475,6 +484,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-sistem-ketatanegaraan',
     category: 'TWK',
+    subcategory: 'Sistem Ketatanegaraan Indonesia',
     title: 'Sistem Ketatanegaraan Indonesia',
     group: 'Konstitusi',
     estimatedMinutes: 16,
@@ -541,6 +551,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-lembaga-negara',
     category: 'TWK',
+    subcategory: 'Lembaga Negara',
     title: 'Lembaga-Lembaga Negara RI',
     group: 'Konstitusi',
     estimatedMinutes: 16,
@@ -600,6 +611,7 @@ export const twkMaterials: StudyModule[] = [
   {
     id: 'twk-wawasan-kebangsaan',
     category: 'TWK',
+    subcategory: 'Wawasan Kebangsaan',
     title: 'Wawasan Kebangsaan & Bahasa Persatuan',
     group: 'Karakter Kebangsaan',
     estimatedMinutes: 16,

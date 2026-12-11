@@ -70,6 +70,7 @@ export default function App() {
   const [activeSession, setActiveSession] = useState<ActiveSimulationSession | null>(null);
 
   const [practiceInitialCat, setPracticeInitialCat] = useState<'ALL' | Category>('ALL');
+  const [practiceInitialSub, setPracticeInitialSub] = useState<string>('ALL');
   const [selectedMaterialId, setSelectedMaterialId] = useState<string | null>(null);
 
   const {
@@ -470,6 +471,7 @@ export default function App() {
             }}
             onStartPracticeCategory={(cat) => {
               setPracticeInitialCat(cat);
+              setPracticeInitialSub('ALL');
               navigateTo('bank-soal');
             }}
           />
@@ -482,8 +484,9 @@ export default function App() {
             bookmarkedModules={bookmarkedModules}
             onToggleComplete={handleToggleModuleComplete}
             onToggleBookmark={handleToggleModuleBookmark}
-            onStartPracticeFromMaterial={(cat) => {
+            onStartPracticeFromMaterial={(cat, sub) => {
               setPracticeInitialCat(cat);
+              setPracticeInitialSub(sub || 'ALL');
               navigateTo('bank-soal');
             }}
             initialModuleId={selectedMaterialId}
@@ -492,7 +495,7 @@ export default function App() {
 
         {activeTab === 'bank-soal' && (
           <BankSoalView
-            key={practiceInitialCat}
+            key={`${practiceInitialCat}-${practiceInitialSub}`}
             attemptsMap={attemptsMap}
             instantExplanation={settings.instantExplanation}
             onToggleInstantExplanation={() =>
@@ -504,6 +507,7 @@ export default function App() {
             onAnswerQuestion={handleAnswerQuestion}
             onToggleBookmark={handleToggleQuestionBookmark}
             initialCategory={practiceInitialCat}
+            initialSubcategory={practiceInitialSub}
             onOpenMaterialRef={openMaterialByRef}
           />
         )}
@@ -526,6 +530,7 @@ export default function App() {
             completedModules={completedModules}
             onStartPracticeCategory={(cat) => {
               setPracticeInitialCat(cat);
+              setPracticeInitialSub('ALL');
               navigateTo('bank-soal');
             }}
             onStartSimulation={() => navigateTo('simulasi')}

@@ -4,6 +4,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-pelayanan-publik',
     category: 'TKP',
+    subcategory: 'Pelayanan Publik',
     group: 'Layanan & Core Values',
     title: 'Pelayanan Publik',
     estimatedMinutes: 13,
@@ -57,6 +58,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-jejaring-kerja',
     category: 'TKP',
+    subcategory: 'Jejaring Kerja',
     group: 'Kolaborasi',
     title: 'Jejaring Kerja (Networking)',
     estimatedMinutes: 12,
@@ -110,6 +112,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-sosial-budaya',
     category: 'TKP',
+    subcategory: 'Sosial Budaya',
     group: 'Kebinekaan & Sosial',
     title: 'Sosial Budaya',
     estimatedMinutes: 12,
@@ -163,6 +166,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-tik',
     category: 'TKP',
+    subcategory: 'Teknologi Informasi dan Komunikasi',
     group: 'Transformasi Digital',
     title: 'Teknologi Informasi dan Komunikasi (TIK)',
     estimatedMinutes: 12,
@@ -216,6 +220,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-profesionalisme',
     category: 'TKP',
+    subcategory: 'Profesionalisme',
     group: 'Layanan & Core Values',
     title: 'Profesionalisme Kerja',
     estimatedMinutes: 12,
@@ -269,6 +274,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-anti-radikalisme',
     category: 'TKP',
+    subcategory: 'Anti-Radikalisme',
     group: 'Kebinekaan & Sosial',
     title: 'Anti-Radikalisme',
     estimatedMinutes: 13,
@@ -322,6 +328,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-integritas',
     category: 'TKP',
+    subcategory: 'Integritas',
     group: 'Layanan & Core Values',
     title: 'Integritas dan Kejujuran Kerja',
     estimatedMinutes: 12,
@@ -375,6 +382,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-orientasi-pelayanan',
     category: 'TKP',
+    subcategory: 'Orientasi Pelayanan',
     group: 'Layanan & Core Values',
     title: 'Orientasi pada Pelayanan dan Kualitas Hasil',
     estimatedMinutes: 12,
@@ -427,6 +435,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-kerja-sama',
     category: 'TKP',
+    subcategory: 'Kerja Sama',
     group: 'Kolaborasi',
     title: 'Kemampuan Bekerja Sama dalam Tim',
     estimatedMinutes: 12,
@@ -480,6 +489,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-adaptasi',
     category: 'TKP',
+    subcategory: 'Adaptasi',
     group: 'Transformasi Digital',
     title: 'Kemampuan Beradaptasi dengan Perubahan',
     estimatedMinutes: 12,
@@ -532,6 +542,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-pengambilan-keputusan',
     category: 'TKP',
+    subcategory: 'Pengambilan Keputusan',
     group: 'Integritas & Kepemimpinan',
     title: 'Pengambilan Keputusan Efektif',
     estimatedMinutes: 13,
@@ -585,6 +596,7 @@ export const tkpMaterials: StudyModule[] = [
   {
     id: 'tkp-pengendalian-diri',
     category: 'TKP',
+    subcategory: 'Pengendalian Diri',
     group: 'Integritas & Kepemimpinan',
     title: 'Pengendalian Diri dan Kecerdasan Emosi',
     estimatedMinutes: 12,

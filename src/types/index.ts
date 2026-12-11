@@ -177,19 +177,29 @@ export interface StudyExample {
   explanationVisual?: ExplanationVisual;
 }
 
+export interface ConceptVisualItem {
+  caption: string;
+  visual: ExplanationVisual;
+  figural?: FiguralVisual;
+  correctIndex?: number;
+}
+
 export interface StudyModule {
   id: string;
   category: Category;
+  subcategory?: string;
   title: string;
   group?: string; // e.g., Verbal, Numerik, Figural for TIU
   isTechnicalRule?: boolean;
   summary: string;
   objectives: string[];
   concepts: string[];
+  conceptVisuals?: ConceptVisualItem[];
   keyPoints: string[];
   formulasOrStrategies?: string[];
   examples: string[];
   sampleQuestion: StudyExample;
+  extraSampleQuestions?: StudyExample[];
   referenceSource: string;
   estimatedMinutes: number;
 }

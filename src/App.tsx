@@ -297,7 +297,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--neu-bg)] text-[var(--neu-text)] flex flex-col md:flex-row">
+    <div className="app-shell bg-[var(--neu-bg)] text-[var(--neu-text)]">
       <SplashScreen visible={booting} />
       <OfflineBanner />
       <UpdatePromptToast
@@ -373,15 +373,15 @@ export default function App() {
       </aside>
 
       {/* Phone Landscape Unified Top Bar (All 6 menus + theme + install in one slim row) */}
-      <header className="app-landscape-topbar sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md px-3 min-h-[52px] py-1.5 items-center justify-between gap-2 border-b border-[var(--neu-border)]">
-        <div className="flex items-center gap-2 shrink-0">
+      <header className="app-landscape-topbar sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md min-h-[52px] py-1.5 items-center justify-between gap-2 border-b border-[var(--neu-border)]">
+        <div className="flex items-center gap-1.5 shrink-0">
           <OwlMascot mood="happy" size={28} />
           <span className="hidden lg:inline text-xs font-extrabold tracking-tight text-[#176B45] dark:text-[#7CE0AD]">
             CAT 2027
           </span>
         </div>
 
-        <nav aria-label="Menu Utama Landscape" className="flex items-center gap-1 overflow-x-auto no-scrollbar py-1">
+        <nav aria-label="Menu Utama Landscape" className="flex items-center gap-1 overflow-x-auto no-scrollbar">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -393,10 +393,10 @@ export default function App() {
                   if (item.id !== 'materi') setSelectedMaterialId(null);
                   navigateTo(item.id);
                 }}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[38px] rounded-xl text-xs font-bold whitespace-nowrap shrink-0 transition cursor-pointer ${
                   active
-                    ? 'neu-btn-primary'
-                    : 'neu-btn text-[var(--neu-text)] hover:text-[#176B45] dark:hover:text-[#7CE0AD]'
+                    ? 'bg-[#269B63] text-white'
+                    : 'text-[var(--neu-text)] hover:bg-[var(--neu-surface-alt)] hover:text-[#176B45] dark:hover:text-[#7CE0AD]'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -429,7 +429,7 @@ export default function App() {
       </header>
 
       {/* Mobile Portrait Compact Header */}
-      <header className="app-mobile-header sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md px-4 h-14 items-center justify-between border-b border-[var(--neu-border)]">
+      <header className="app-mobile-header sticky top-0 z-30 bg-[var(--neu-bg)]/95 backdrop-blur-md h-14 items-center justify-between border-b border-[var(--neu-border)]">
         <BrandLogo variant="horizontal" mood="happy" size="sm" />
         <div className="flex items-center gap-2">
           <PWAInstallButton compact />
@@ -454,7 +454,7 @@ export default function App() {
       </header>
 
       {/* Main Content Area */}
-      <main className="app-main-content flex-1 min-w-0 p-4 sm:p-5 lg:p-8 max-w-6xl w-full mx-auto">
+      <main className="app-main-content flex-1 min-w-0 py-4 sm:py-5 lg:p-8 max-w-6xl w-full mx-auto">
         {activeTab === 'dashboard' && (
           <DashboardView
             settings={settings}

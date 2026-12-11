@@ -48,6 +48,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Hubungan hierarkis-piramidal di mana pertumbuhan ekonomi (Sila 5) tetap dibatasi oleh martabat kemanusiaan (Sila 2) dan musyawarah berkeadilan (Sila 4)',
+      correctIndex: 0,
       explanation:
         'Sila-sila Pancasila bersifat hierarkis-piramidal dan saling mengikat. Pencapaian kesejahteraan ekonomi (Sila 5) tidak sah apabila mengorbankan hak hidup dan kemanusiaan warga (Sila 2) maupun mengabaikan musyawarah yang adil (Sila 4).',
     },
@@ -102,6 +103,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Hak absolut yang tidak dapat dikurangi dalam keadaan apa pun (non-derogable rights)',
+      correctIndex: 0,
       explanation:
         'Pasal 28I ayat (1) UUD 1945 melindungi tujuh hak non-derogable, di antaranya hak tidak disiksa dan hak tidak dituntut atas dasar hukum yang berlaku surut. Sementara kebebasan bergerak masih dapat dibatasi secara proporsional oleh UU berdasarkan Pasal 28J ayat (2).',
     },
@@ -149,6 +151,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Konvergen dan inklusif dengan membangun ruang perjumpaan serta dialog setara mencari titik temu',
+      correctIndex: 0,
       explanation:
         'Bhinneka Tunggal Ika mendorong integrasi melalui perjumpaan, solidaritas lintas identitas, dan kesetaraan hukum tanpa menghapus identitas kultural warga.',
     },
@@ -201,8 +204,17 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Wilayah laut NKRI merupakan satu kesatuan kedaulatan dan otonomi daerah tidak boleh menciptakan diskriminasi terhadap sesama warga negara',
+      correctIndex: 0,
       explanation:
         'Otonomi pengelolaan kelautan provinsi (0–12 mil) tetap berada di bawah kedaulatan tunggal NKRI dan dilarang mendiskriminasi warga negara Indonesia lintas provinsi.',
+      explanationVisual: {
+        kind: 'civics-diagram',
+        title: 'Batas Zona Laut NKRI & Kedaulatan Provinsi (0–12 mil)',
+        variant: 'maritime-zones',
+        highlight: 'Teritorial',
+        conclusion:
+          'Laut teritorial 0–12 mil merupakan kedaulatan penuh NKRI; kewenangan pengelolaan pesisir provinsi tidak boleh mendiskriminasi WNI provinsi lain.',
+      },
     },
     referenceSource:
       'Pasal 1, 18, 18A, 18B, 25A UUD 1945; UU No. 23 Tahun 2014; UNCLOS 1982',
@@ -250,6 +262,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Memprioritaskan produk dalam negeri bersertifikat TKDN sesuai ketentuan P3DN untuk memperkuat kemandirian industri nasional',
+      correctIndex: 0,
       explanation:
         'Kebijakan P3DN/TKDN mendorong penggunaan produk dalam negeri yang memenuhi kualifikasi teknis sebagai wujud nyata nasionalisme ekonomi dan pemberdayaan industri serta UMKM nasional.',
     },
@@ -302,6 +315,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Mendokumentasikan barang tersebut, menyalurkan makanan mudah rusak ke lembaga sosial dengan berita acara, serta melaporkan penerimaan gratifikasi ke UPG/KPK maksimal 30 hari kerja',
+      correctIndex: 0,
       explanation:
         'Pemberian pasca-layanan terkait jabatan tetap berisiko dikualifikasikan sebagai gratifikasi (Pasal 12B/12C UU 20/2001). Pelaporan resmi dalam <= 30 hari kerja dan penyaluran barang mudah rusak berberita acara ke panti/lembaga sosial adalah prosedur resmi KPK.',
     },
@@ -352,6 +366,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Komponen Pendukung yang meningkatkan kekuatan dan kemampuan Komponen Utama serta Komponen Cadangan',
+      correctIndex: 0,
       explanation:
         'Dalam UU No. 23 Tahun 2019, Komponen Utama adalah TNI, Komponen Cadangan adalah sumber daya nasional yang disiapkan untuk memperbesar kekuatan utama melalui latihan dasar kemiliteran sukarela (dimobilisasi Presiden + DPR), sedangkan profesi warga/ASN dan sarana pendukung sipil merupakan Komponen Pendukung.',
     },
@@ -399,6 +414,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Karena Pancasila berkedudukan sebagai dasar negara dan sumber segala sumber hukum yang secara hierarkis lebih tinggi dari UUD 1945 maupun aturan di bawahnya',
+      correctIndex: 0,
       explanation:
         'Secara hierarkis filosofis dan yuridis (Pasal 2 UU 12/2011), Pancasila adalah dasar negara (sumber segala sumber hukum), sehingga berada di atas konstitusi dan bukan sekadar salah satu pilar yang setara.',
     },
@@ -449,6 +465,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Karena mandat pembentukan Pemerintahan Darurat Republik Indonesia (PDRI) di Bukittinggi di bawah Sjafruddin Prawiranegara memastikan eksistensi pemerintahan sah tetap berjalan bersama perlawanan gerilya',
+      correctIndex: 0,
       explanation:
         'Sebelum ditawan, Soekarno-Hatta mengirim kawat mandat kepada Mr. Sjafruddin Prawiranegara membentuk PDRI di Sumatra sehingga secara de facto dan ketatanegaraan pemerintah RI tetap ada dan terus berjuang hingga Perjanjian Roem-Royen.',
     },
@@ -501,8 +518,22 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Sah menjadi undang-undang secara otomatis dan wajib segera diundangkan dalam Lembaran Negara',
+      correctIndex: 0,
       explanation:
         'Pasal 20 ayat (5) UUD NRI Tahun 1945 menetapkan tenggat 30 hari bagi pengesahan Presiden setelah RUU disetujui bersama DPR dan Presiden; lewat 30 hari RUU tersebut sah menjadi UU dan wajib diundangkan.',
+      explanationVisual: {
+        kind: 'civics-diagram',
+        title: 'Batas Waktu Pengesahan RUU (Pasal 20 ayat 5 UUD 1945)',
+        variant: 'flow-steps',
+        steps: [
+          { label: 'Persetujuan Bersama', detail: 'DPR & Presiden (Hari ke-0)' },
+          { label: 'Tenggat Pengesahan', detail: 'Maksimal 30 hari di Presiden' },
+          { label: 'Lewat 30 Hari (Hari ke-35)', detail: 'Otomatis sah menjadi UU' },
+          { label: 'Wajib Diundangkan', detail: 'Dimuat dalam Lembaran Negara' },
+        ],
+        conclusion:
+          'Meskipun belum ditandatangani Presiden hingga hari ke-35, RUU yang telah disetujui bersama otomatis sah menjadi UU setelah melewati batas 30 hari.',
+      },
     },
     referenceSource:
       'UUD NRI Tahun 1945, UU No. 12 Tahun 2011 jo. UU No. 13 Tahun 2022 & Putusan MK 138/2009',
@@ -552,8 +583,16 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Mahkamah Agung untuk Peraturan Pemerintah dan Mahkamah Konstitusi untuk Undang-Undang',
+      correctIndex: 0,
       explanation:
         'Sesuai Pasal 24A dan Pasal 24C UUD 1945, MA berwenang menguji peraturan di bawah UU terhadap UU, sedangkan MK berwenang final menguji UU terhadap UUD 1945.',
+      explanationVisual: {
+        kind: 'civics-diagram',
+        title: 'Pembagian Saluran Uji Materi: MA vs MK',
+        variant: 'judicial-review',
+        conclusion:
+          'Peraturan Pemerintah berada di bawah UU sehingga diuji ke Mahkamah Agung (Pasal 24A), sedangkan Undang-Undang diuji terhadap UUD 1945 ke Mahkamah Konstitusi (Pasal 24C).',
+      },
     },
     referenceSource:
       'Pasal 2 sampai Pasal 24C UUD NRI Tahun 1945 & UU Kekuasaan Kehakiman',
@@ -603,6 +642,7 @@ export const twkMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A. Menghapus kata "namun" (karena sudah ada konjungsi "kendati") serta mengganti frasa "tidak bergeming" dengan "tetap teguh/tidak pernah surut" agar sesuai makna leksikal',
+      correctIndex: 0,
       explanation:
         'Satu kalimat majemuk bertingkat cukup memakai satu kata penghubung konsesif ("Kendati ...," tanpa diikuti "namun"); selain itu "semangat tetap teguh/tidak pernah surut" lebih tepat secara kolokasi daripada penggunaan berulang dengan makna "bergeming" (diam fisik).',
     },

@@ -9,11 +9,14 @@ import {
   Info,
   Search,
   Sparkles,
+  XCircle,
 } from 'lucide-react';
 import { ALL_MATERIALS } from '../data/materials';
 import { OFFICIAL_DISCLAIMER, VERIFIED_REFERENCES } from '../data/config';
 import type { Category, StudyModule } from '../types';
 import { OwlMascot } from './OwlMascot';
+import { FiguralDiagram } from './FiguralDiagram';
+import { ExplanationDiagram } from './ExplanationDiagram';
 
 interface MateriViewProps {
   completedModules: string[];
@@ -194,34 +197,91 @@ export const MateriView: React.FC<MateriViewProps> = ({
             <p className="text-sm sm:text-base font-medium text-[var(--neu-text)]">
               {selectedModule.sampleQuestion.question}
             </p>
+            {selectedModule.sampleQuestion.figural && (
+              <FiguralDiagram figural={selectedModule.sampleQuestion.figural} />
+            )}
             <div className="space-y-2.5">
               {selectedModule.sampleQuestion.options.map((opt, idx) => {
                 const chosen = sampleSelection === idx;
+                const revealed = sampleSelection !== null;
+                const sq = selectedModule.sampleQuestion;
+                const isTkp = Boolean(sq.tkpWeights);
+                const isCorrectOpt = isTkp
+                  ? sq.tkpWeights?.[idx] === 5
+                  : sq.correctIndex === idx;
+
+                let btnClass = 'neu-btn';
+                if (revealed && (isTkp || sq.correctIndex !== undefined)) {
+                  if (isCorrectOpt) {
+                    btnClass =
+                      'neu-btn-active ring-2 ring-[#279B65] font-semibold text-[#176B45] dark:text-[#7CE0AD]';
+                  } else if (chosen) {
+                    btnClass = isTkp
+                      ? 'neu-btn-active ring-2 ring-[#269B63] font-semibold'
+                      : 'neu-btn-active ring-2 ring-[#D9534F] text-[#B8322E] dark:text-[#F48B88]';
+                  }
+                } else if (chosen) {
+                  btnClass = 'neu-btn-active font-semibold text-[#176B45] dark:text-[#7CE0AD]';
+                }
+
                 return (
                   <button
                     key={idx}
                     type="button"
                     onClick={() => setSampleSelection(idx)}
-                    className={`w-full text-left px-4 py-3 text-sm rounded-xl transition ${
-                      chosen
-                        ? 'neu-btn-active font-semibold text-[#176B45] dark:text-[#7CE0AD]'
-                        : 'neu-btn'
-                    }`}
+                    className={`w-full text-left px-4 py-3 text-sm rounded-xl transition flex items-start justify-between gap-3 ${btnClass}`}
                   >
-                    {opt}
+                    <span className="flex-1 leading-snug">{opt}</span>
+                    {revealed && isTkp && sq.tkpWeights && (
+                      <span className="font-mono-num text-xs font-bold shrink-0 text-[#269B63]">
+                        Skor {sq.tkpWeights[idx]}
+                      </span>
+                    )}
+                    {revealed && !isTkp && sq.correctIndex !== undefined && isCorrectOpt && (
+                      <CheckCircle2 className="w-4 h-4 text-[#279B65] shrink-0 mt-0.5" />
+                    )}
+                    {revealed && !isTkp && sq.correctIndex !== undefined && chosen && !isCorrectOpt && (
+                      <XCircle className="w-4 h-4 text-[#D9534F] shrink-0 mt-0.5" />
+                    )}
                   </button>
                 );
               })}
             </div>
 
             {sampleSelection !== null && (
-              <div className="neu-inset p-4 rounded-xl space-y-1.5 text-sm">
-                <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">
-                  Kunci / Pembobotan: {selectedModule.sampleQuestion.answerLabel}
-                </p>
+              <div className="neu-inset p-4 rounded-xl space-y-2 text-sm">
+                {selectedModule.sampleQuestion.tkpWeights ? (
+                  <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">
+                    Pilihan Anda ({String.fromCharCode(65 + sampleSelection)}) meraih Skor{' '}
+                    {selectedModule.sampleQuestion.tkpWeights[sampleSelection]} · Pembobotan:{' '}
+                    {selectedModule.sampleQuestion.answerLabel}
+                  </p>
+                ) : selectedModule.sampleQuestion.correctIndex !== undefined ? (
+                  sampleSelection === selectedModule.sampleQuestion.correctIndex ? (
+                    <p className="font-bold text-[#279B65]">
+                      Tepat sekali! Kunci: {selectedModule.sampleQuestion.answerLabel}
+                    </p>
+                  ) : (
+                    <p className="font-bold text-[#D9534F]">
+                      Belum tepat (pilihan Anda {String.fromCharCode(65 + sampleSelection)}). Kunci:{' '}
+                      {selectedModule.sampleQuestion.answerLabel}
+                    </p>
+                  )
+                ) : (
+                  <p className="font-bold text-[#176B45] dark:text-[#7CE0AD]">
+                    Kunci / Pembobotan: {selectedModule.sampleQuestion.answerLabel}
+                  </p>
+                )}
                 <p className="text-[var(--neu-text)] leading-relaxed">
                   {selectedModule.sampleQuestion.explanation}
                 </p>
+                {selectedModule.sampleQuestion.explanationVisual && (
+                  <ExplanationDiagram
+                    visual={selectedModule.sampleQuestion.explanationVisual}
+                    figural={selectedModule.sampleQuestion.figural}
+                    correctIndex={selectedModule.sampleQuestion.correctIndex}
+                  />
+                )}
               </div>
             )}
           </section>

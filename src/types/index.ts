@@ -171,6 +171,10 @@ export interface StudyExample {
   options: string[];
   answerLabel: string;
   explanation: string;
+  correctIndex?: number;
+  tkpWeights?: [number, number, number, number, number];
+  figural?: FiguralVisual;
+  explanationVisual?: ExplanationVisual;
 }
 
 export interface StudyModule {

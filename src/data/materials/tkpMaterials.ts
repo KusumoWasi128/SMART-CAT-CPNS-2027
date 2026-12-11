@@ -47,6 +47,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'B (Skor 5) · A (Skor 4) · D (Skor 3) · E (Skor 2) · C (Skor 1)',
+      tkpWeights: [4, 5, 1, 3, 2],
       explanation:
         'B (Skor 5) memadukan empati, kepastian verifikasi yang sudah dilakukan, dan solusi alternatif resmi sesuai SOP. A (Skor 4) sopan dan patuh aturan, tetapi kurang memberi kemudahan lanjutan. D (Skor 3) membiarkan warga terburu-buru tanpa kepastian layanan. E (Skor 2) kaku dan birokratis. C (Skor 1) melanggar integritas verifikasi administrasi.',
     },
@@ -99,6 +100,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'C (Skor 5) · E (Skor 4) · A (Skor 3) · B (Skor 2) · D (Skor 1)',
+      tkpWeights: [3, 2, 5, 1, 4],
       explanation:
         'C (Skor 5) proaktif membangun sistem jejaring kerja kolaboratif, solutif, dan tetap berada dalam koridor otoritas resmi. E (Skor 4) tertib administrasi tetapi kurang membangun komunikasi dua arah yang efektif. A (Skor 3) cenderung eskalatif sebelum berdialog. B (Skor 2) pasif dan berisiko menyajikan data kedaluwarsa. D (Skor 1) mengandalkan jalur pribadi yang tidak akuntabel.',
     },
@@ -151,6 +153,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A (Skor 5) · B (Skor 4) · C (Skor 3) · D (Skor 2) · E (Skor 1)',
+      tkpWeights: [5, 4, 3, 2, 1],
       explanation:
         'A (Skor 5) menunjukkan kepekaan sosial budaya, penghargaan terhadap musyawarah lokal, dan solusi komunikasi inklusif bagi lansia. B (Skor 4) tertib aturan tetapi kurang menjangkau warga lansia. C (Skor 3) melepas peran kepemimpinan aktif. D (Skor 2) menunda layanan kesehatan masyarakat. E (Skor 1) bersikap eksklusif terhadap kelompok lansia.',
     },
@@ -203,6 +206,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'B (Skor 5) · D (Skor 4) · C (Skor 3) · A (Skor 2) · E (Skor 1)',
+      tkpWeights: [2, 5, 3, 4, 1],
       explanation:
         'B (Skor 5) menjaga kepatuhan keamanan siber dan akuntabilitas TTE sekaligus membangun kapabilitas rekan secara nyata. D (Skor 4) patuh aturan keamanan namun kurang memberikan pendampingan langsung. C (Skor 3) menunda penyelesaian surat dinas hari ini. A (Skor 2) mengaburkan kewenangan pengirim dokumen. E (Skor 1) mundur dari kebijakan digitalisasi.',
     },
@@ -255,6 +259,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A (Skor 5) · C (Skor 4) · E (Skor 3) · B (Skor 2) · D (Skor 1)',
+      tkpWeights: [5, 2, 4, 1, 3],
       explanation:
         'A (Skor 5) menunjukkan akuntabilitas, kecepatan koreksi, dan transparansi profesional. C (Skor 4) berniat memperbaiki tetapi menunda koreksi resmi sehingga data keliru sempat beredar. E (Skor 3) memperbaiki namun tidak transparan dalam pelaporan berjenjang. B (Skor 2) pasif membiarkan risiko kesalahan. D (Skor 1) melempar tanggung jawab.',
     },
@@ -307,6 +312,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A (Skor 5) · E (Skor 4) · B (Skor 3) · C (Skor 2) · D (Skor 1)',
+      tkpWeights: [5, 3, 2, 1, 4],
       explanation:
         'A (Skor 5) memadukan pendekatan persuasif-santun, komitmen ideologi ASN, dan mekanisme pembinaan resmi berbasis bukti. E (Skor 4) menjaga integritas pribadi tetapi membiarkan ajakan boikot terus menyasar pegawai lain. B (Skor 3) permisif terhadap pelanggaran kewajiban ASN. C (Skor 2) memicu kegaduhan terbuka. D (Skor 1) mengucilkan secara emosional tanpa solusi pembinaan.',
     },
@@ -359,6 +365,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'A (Skor 5) · D (Skor 4) · C (Skor 3) · E (Skor 2) · B (Skor 1)',
+      tkpWeights: [5, 1, 3, 4, 2],
       explanation:
         'A (Skor 5) mengikuti prosedur resmi pengendalian gratifikasi ketika pemberian tidak dapat ditolak langsung di tempat. D (Skor 4) memberi peringatan lisan tetapi tidak mengembalikan atau melaporkannya secara resmi. C (Skor 3) tetap menguasai/menyalurkan barang terkait jabatan secara pribadi. E (Skor 2) mengalihkan aset tanpa dasar kewenangan. B (Skor 1) membuka celah konflik kepentingan.',
     },
@@ -410,6 +417,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'B (Skor 5) · A (Skor 4) · D (Skor 3) · C (Skor 2) · E (Skor 1)',
+      tkpWeights: [4, 5, 2, 3, 1],
       explanation:
         'B (Skor 5) menyentuh akar masalah dengan perbaikan informasi preventif di hulu sebelum warga mengantre. A (Skor 4) tetap membantu namun bersifat reaktif saat warga sudah terlanjur datang ke loket. D (Skor 3) hanya mengurangi dampak teknis kecil. C (Skor 2) menunda perbaikan terlalu lama. E (Skor 1) kaku dan tidak solutif.',
     },
@@ -462,6 +470,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'C (Skor 5) · B (Skor 4) · E (Skor 3) · D (Skor 2) · A (Skor 1)',
+      tkpWeights: [1, 4, 5, 2, 3],
       explanation:
         'C (Skor 5) berperan konstruktif sebagai jembatan komunikasi berbasis data dan sasaran tim. B (Skor 4) mempercepat keputusan tetapi berisiko meninggalkan ketidakpuasan tanpa klarifikasi objektif. E (Skor 3) menunda penyelesaian kerja. D (Skor 2) memihak berdasar senioritas bukan substansi. A (Skor 1) pasif membiarkan rapat gagal menghasilkan solusi.',
     },
@@ -513,6 +522,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'C (Skor 5) · E (Skor 4) · D (Skor 3) · B (Skor 2) · A (Skor 1)',
+      tkpWeights: [1, 2, 5, 3, 4],
       explanation:
         'C (Skor 5) paling adaptif, sistematis mengonversi pekerjaan yang sudah berjalan, dan ikut membantu tim melewati masa transisi. E (Skor 4) mau beradaptasi secara individu namun kurang membangun daya adaptasi tim. D (Skor 3) tidak konsisten dengan standar baru. B (Skor 2) mencari pengecualian yang menghambat keseragaman data. A (Skor 1) menyebarkan keluhan negatif.',
     },
@@ -565,6 +575,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'C (Skor 5) · A (Skor 4) · D (Skor 3) · B (Skor 2) · E (Skor 1)',
+      tkpWeights: [4, 2, 5, 3, 1],
       explanation:
         'C (Skor 5) menunjukkan ketangkasan mengambil keputusan operasional berbasis prioritas risiko, tetap memakai kanal resmi instansi, terdokumentasi, dan akuntabel kepada pimpinan. A (Skor 4) berhati-hati pada prosedur namun kehilangan tenggat nasional tanpa ikhtiar cadangan. D (Skor 3) pasif menunggu tanpa mitigasi. B (Skor 2) sepihak dan tidak transparan. E (Skor 1) membahayakan keamanan data lewat akun pribadi.',
     },
@@ -616,6 +627,7 @@ export const tkpMaterials: StudyModule[] = [
       ],
       answerLabel:
         'C (Skor 5) · E (Skor 4) · B (Skor 3) · D (Skor 2) · A (Skor 1)',
+      tkpWeights: [1, 3, 5, 2, 4],
       explanation:
         'C (Skor 5) menunjukkan kecerdasan emosi tinggi: tidak reaktif, mampu menyaring substansi perbaikan dari cara penyampaian yang keras, dan meluruskan fakta secara profesional. E (Skor 4) tetap sopan namun agak defensif dan belum mengurai fakta substantifnya. B (Skor 3) pasif di forum resmi lalu mengeluh di belakang. D (Skor 2) menghindar dari forum kerja. A (Skor 1) memperburuk konflik terbuka.',
     },

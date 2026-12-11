@@ -363,7 +363,7 @@ export const PengaturanView: React.FC<PengaturanViewProps> = ({
               <div className="space-y-1">
                 <h3 className="text-lg font-bold text-[var(--neu-text)]">Konfirmasi Reset Data</h3>
                 <p className="text-sm text-[var(--neu-text-muted)]">
-                  Seluruh riwayat latihan 1.500 soal, skor simulasi CAT, dan bookmark materi akan dihapus permanen dari perangkat ini. Pastikan Anda sudah mengekspor backup JSON jika masih diperlukan.
+                  Seluruh riwayat latihan 1.700 soal, skor simulasi CAT, dan bookmark materi akan dihapus permanen dari perangkat ini. Pastikan Anda sudah mengekspor backup JSON jika masih diperlukan.
                 </p>
               </div>
             </div>

@@ -16,6 +16,7 @@ import type { Category, Difficulty, OwlMood, Question, QuestionAttempt } from '.
 import { ExplanationDiagram } from './ExplanationDiagram';
 import { FiguralDiagram } from './FiguralDiagram';
 import { OwlMascot } from './OwlMascot';
+import { QuestionTable } from './QuestionTable';
 
 interface BankSoalViewProps {
   attemptsMap: Record<string, QuestionAttempt>;
@@ -50,6 +51,14 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
   const [localRevealed, setLocalRevealed] = useState<Record<string, boolean>>({});
   const [localSelected, setLocalSelected] = useState<Record<string, number>>({});
   const [sessionKeepIds, setSessionKeepIds] = useState<Record<string, boolean>>({});
+
+  const catCounts = useMemo(() => {
+    const counts = { ALL: ALL_QUESTIONS.length, TWK: 0, TIU: 0, TKP: 0 };
+    ALL_QUESTIONS.forEach((q) => {
+      counts[q.category] += 1;
+    });
+    return counts;
+  }, []);
 
   const subcategories = useMemo(() => {
     const set = new Set<string>();
@@ -143,10 +152,10 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
             <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--neu-text)]">
-              Bank Soal & Mode Latihan (1.500 Butir)
+              Bank Soal & Mode Latihan ({catCounts.ALL.toLocaleString('id-ID')} Butir)
             </h1>
             <p className="text-xs sm:text-sm text-[var(--neu-text-muted)]">
-              500 TWK · 500 TIU · 500 TKP — Tersimpan otomatis di perangkat Anda.
+              {catCounts.TWK} TWK · {catCounts.TIU} TIU · {catCounts.TKP} TKP — Tersimpan otomatis di perangkat Anda.
             </p>
           </div>
 
@@ -194,10 +203,10 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
               }}
               className="neu-input w-full px-3 py-2 text-sm"
             >
-              <option value="ALL">Semua (1.500)</option>
-              <option value="TWK">TWK (500)</option>
-              <option value="TIU">TIU (500)</option>
-              <option value="TKP">TKP (500)</option>
+              <option value="ALL">Semua ({catCounts.ALL.toLocaleString('id-ID')})</option>
+              <option value="TWK">TWK ({catCounts.TWK})</option>
+              <option value="TIU">TIU ({catCounts.TIU})</option>
+              <option value="TKP">TKP ({catCounts.TKP})</option>
             </select>
           </div>
 
@@ -314,7 +323,7 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
             }}
             className="neu-btn-primary px-5 py-2.5 text-sm font-semibold"
           >
-            Tampilkan Semua 1.500 Soal
+            Tampilkan Semua {catCounts.ALL.toLocaleString('id-ID')} Soal
           </button>
         </div>
       ) : (
@@ -359,6 +368,7 @@ export const BankSoalView: React.FC<BankSoalViewProps> = ({
               {activeQuestion.question}
             </p>
 
+            {activeQuestion.tablePrompt && <QuestionTable data={activeQuestion.tablePrompt} />}
             {activeQuestion.figural && <FiguralDiagram figural={activeQuestion.figural} />}
 
             {/* Options */}

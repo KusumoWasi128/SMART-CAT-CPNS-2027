@@ -21,6 +21,7 @@ import type {
 import { ExplanationDiagram } from './ExplanationDiagram';
 import { FiguralDiagram } from './FiguralDiagram';
 import { BrandLogo, OwlMascot } from './OwlMascot';
+import { QuestionTable } from './QuestionTable';
 
 interface SimulasiCATViewProps {
   defaultConfig: SimulationConfig;
@@ -529,6 +530,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
                 {reviewQ.id} · {reviewQ.category} · {reviewQ.subcategory}
               </p>
               <p className="text-sm sm:text-base font-medium text-[var(--neu-text)]">{reviewQ.question}</p>
+              {reviewQ.tablePrompt && <QuestionTable data={reviewQ.tablePrompt} />}
               {reviewQ.figural && <FiguralDiagram figural={reviewQ.figural} />}
 
               <div className="space-y-2">
@@ -701,6 +703,7 @@ export const SimulasiCATView: React.FC<SimulasiCATViewProps> = ({
                 {currentQ.question}
               </p>
 
+              {currentQ.tablePrompt && <QuestionTable data={currentQ.tablePrompt} />}
               {currentQ.figural && <FiguralDiagram figural={currentQ.figural} />}
 
               <div className="space-y-3">

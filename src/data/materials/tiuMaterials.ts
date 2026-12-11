@@ -513,6 +513,242 @@ export const tiuMaterials: StudyModule[] = [
     ],
     referenceSource: 'Pedoman Literasi Membaca & EYD V (Badan Bahasa)',
   },
+  {
+    id: 'tiu-argumen',
+    category: 'TIU',
+    subcategory: 'Memperkuat dan Memperlemah Argumen',
+    group: 'Verbal',
+    title: 'Memperkuat & Memperlemah Argumen serta Asumsi Kritis',
+    estimatedMinutes: 16,
+    summary:
+      'Membedah anatomi argumen (premis, asumsi tersembunyi, dan simpulan klaim) untuk menentukan bukti empiris yang paling memperkuat, paling melemahkan, atau menjadi prasyarat mutlak berlakunya simpulan.',
+    objectives: [
+      'Memisahkan kalimat premis/fakta dari kalimat simpulan/klaim dalam satu paragraf argumentasi.',
+      'Mengidentifikasi jembatan asumsi tersembunyi (hidden assumption) yang menghubungkan bukti dengan kesimpulan.',
+      'Menilai secara objektif opsi yang memperkuat (menutup celah kausal/menyingkirkan faktor pengganggu) atau melemahkan (menunjukkan sebab alternatif, korelasi palsu, atau kondisi pembalik).',
+    ],
+    concepts: [
+      'Anatomi Argumen CAT BKN: Setiap argumen terdiri atas tiga unsur: (1) Premis/Bukti (fakta yang diakui benar dalam soal); (2) Asumsi Tersembunyi (jembatan logika tak tertulis yang dianggap benar oleh penulis); dan (3) Klaim/Simpulan (pendapat atau rekomendasi akhir yang disimpulkan dari premis).',
+      'Kunci Memperkuat Argumen (Strengthen): Jangan memilih opsi yang sekadar mengulang kata-kata premis atau terlalu lemah cakupannya. Bukti yang paling memperkuat argumen adalah fakta baru yang: (a) Menutup celah antara premis dan simpulan; (b) Menyingkirkan faktor pengganggu (confounding variable); atau (c) Membuktikan kelompok pembanding yang tidak menerima perlakuan memang tidak mengalami dampak serupa.',
+      'Kunci Memperlemah Argumen (Weaken): Untuk meruntuhkan argumen, serang jembatan kausal antara premis dan simpulan—bukan memperdebatkan kebenaran data premisnya. Tiga teknik melemahkan paling ampuh: (a) Menunjukkan sebab alternatif lain yang sebenarnya memicu akibat tersebut; (b) Membuktikan hubungan sebab-akibat terbalik (reverse causality); atau (c) Menunjukkan bahwa pada kondisi pembanding tanpa kebijakan X, hasil serupa tetap terjadi.',
+      'Mengidentifikasi Asumsi Tersembunyi (Assumption): Asumsi adalah premis tak tertulis yang WAJIB benar agar simpulan bertahan. Gunakan Tes Negasi: ingkarkan kandidat opsi—jika pengingkaran opsi tersebut langsung membuat simpulan runtuh berkeping-keping, maka itulah asumsi kuncinya.',
+    ],
+    conceptVisuals: [
+      {
+        caption: 'Struktur Serangan Logis: Peta Premis, Jembatan Asumsi, dan Titik Memperkuat vs Memperlemah:',
+        visual: {
+          kind: 'logic-flow',
+          title: 'Anatomi Penguatan & Pelemahan Argumen Kausal',
+          steps: [
+            { label: 'Premis / Fakta', sub: 'Kebijakan X diterapkan di Kota A → Angka Y turun 30%' },
+            { label: 'Jembatan Asumsi', sub: 'Tidak ada faktor lain yang menurunkan Y selain X' },
+            { label: 'Klaim / Simpulan', sub: 'Jadi, Kebijakan X efektif menurunkan Y secara nasional' },
+          ],
+          contrapositive: [
+            { label: 'Memperkuat (+)', sub: 'Di Kota B tanpa X (kondisi mirip), Y tetap naik' },
+            { label: 'Memperlemah (−)', sub: 'Penurunan Y di Kota A dipicu proyek infrastruktur baru (faktor lain)' },
+          ],
+          conclusion:
+            'Argumen terkuat selalu membandingkan dampak faktor utama vs variabel pembanding/pengganggu.',
+        },
+      },
+    ],
+    keyPoints: [
+      'Bedakan opini luar lingkup (out of scope) dari opsi penguat/pelemah sejati: isu biaya, etika, atau topik baru yang tidak memengaruhi kebenaran klaim utama adalah pengecoh.',
+      'Korelasi ≠ Kausalitas: dua kejadian yang berlangsung bersamaan belum tentu saling menyebabkan sebelum faktor ketiga disingkirkan.',
+      'Pada soal "paling memperlemah", cari bukti bahwa akibat terjadi TANPA sebab yang diklaim, atau sebab terjadi TANPA menghasilkan akibat tersebut.',
+    ],
+    formulasOrStrategies: [
+      'Langkah 1 (Tandai Simpulan): Cari kata penanda simpulan ("oleh karena itu", "artinya", "sehingga", "dapat disimpulkan bahwa").',
+      'Langkah 2 (Rumuskan Celah Logika): Tanyakan "Dari premis ke simpulan, lompatan asumsi apa yang diambil penulis tanpa bukti?"',
+      'Langkah 3 (Uji Dampak Opsi): Opsi tepat harus langsung menguatkan atau mematahkan lompatan asumsi tersebut, bukan sekadar relevan topiknya.',
+    ],
+    examples: [
+      'Contoh Memperlemah: Klaim "Pembatasan ganjil-genap menurunkan kemacetan karena volume kendaraan pagi hari turun." Pelemah terkuat: "Pada bulan yang sama, kebijakan kerja dari rumah (WFH) diterapkan secara luas di sektor perkantoran." (Sebab alternatif).',
+      'Contoh Memperkuat: Klaim "Suplemen Z meningkatkan daya ingat siswa." Penguat terkuat: "Siswa kelompok kontrol yang menerima plasebo dengan jadwal belajar identik tidak mengalami kenaikan skor memori." (Menyingkirkan faktor luar).',
+    ],
+    sampleQuestion: {
+      question:
+        'Pemerintah Kota M mencatat bahwa enam bulan setelah jalur khusus sepeda dibangun di sepanjang jalan protokol, volume emisi karbon di kawasan tersebut turun 18%. Kepala Dinas menyimpulkan bahwa peralihan warga ke sepeda adalah faktor utama penurunan emisi tersebut. Manakah pernyataan berikut yang PALING MEMPERLEMAH simpulan Kepala Dinas?',
+      options: [
+        'A. Biaya pembangunan jalur sepeda di Kota M lebih rendah dibandingkan pembangunan jembatan penyeberangan baru.',
+        'B. Sebagian pengendara sepeda mengeluhkan kurangnya tempat parkir sepeda di area pusat perbelanjaan.',
+        'C. Selama enam bulan tersebut, dua pembangkit listrik berbahan bakar batu bara di pinggiran Kota M resmi dipindahkan ke luar wilayah.',
+        'D. Jalur khusus sepeda di Kota M telah sesuai dengan standar keselamatan lalu lintas yang berlaku.',
+        'E. Jumlah toko penjual perlengkapan sepeda di Kota M meningkat dua kali lipat dalam setahun terakhir.',
+      ],
+      answerLabel:
+        'C. Selama enam bulan tersebut, dua pembangkit listrik berbahan bakar batu bara di pinggiran Kota M resmi dipindahkan ke luar wilayah.',
+      correctIndex: 2,
+      explanation:
+        'Klaim Kepala Dinas menyatakan peralihan warga ke sepeda sebagai faktor utama penurunan emisi 18%. Opsi C menghadirkan sebab alternatif lain yang sangat besar pengaruhnya pada periode yang persis sama (pemindahan dua pembangkit batu bara), sehingga meruntuhkan klaim bahwa jalur sepeda adalah penyebab utama. Opsi A, B, D, dan E tidak menyentuh penyebab penurunan emisi.',
+      explanationVisual: {
+        kind: 'logic-flow',
+        title: 'Analisis Pelemahan Sebab Alternatif (Kunci C)',
+        steps: [
+          { label: 'Fakta', sub: 'Jalur sepeda dibangun → Emisi turun 18%' },
+          { label: 'Klaim Dinas', sub: 'Penurunan 18% disebabkan utama oleh sepeda' },
+        ],
+        contrapositive: [
+          { label: 'Fakta C (Sebab Alternatif)', sub: '2 PLTU batu bara dipindahkan pada periode sama' },
+        ],
+        conclusion: 'Karena ada penyumbang emisi masif yang keluar, peran utama jalur sepeda terbantahkan.',
+      },
+    },
+    extraSampleQuestions: [
+      {
+        question:
+          'Sebuah rumah sakit daerah mengganti sistem antrean manual dengan aplikasi pendaftaran daring dan menemukan bahwa rata-rata waktu tunggu pasien di lobi berkurang dari 75 menit menjadi 25 menit. Direktur menyimpulkan aplikasi daring membuat pelayanan medis dokter menjadi jauh lebih cepat. Manakah pernyataan yang PALING MEMPERKUAT efektivitas aplikasi tersebut terhadap penurunan waktu tunggu lobi?',
+        options: [
+          'A. Rumah sakit tidak menambah jumlah loket pendaftaran maupun jumlah dokter jaga selama periode penerapan aplikasi.',
+          'B. Aplikasi pendaftaran daring mendapat ulasan bintang lima di toko aplikasi ponsel.',
+          'C. Pasien yang datang tanpa ponsel pintar masih dibantu oleh petugas keamanan lobi.',
+          'D. Biaya pemeliharaan server aplikasi pendaftaran tergolong sangat terjangkau.',
+          'E. Beberapa rumah sakit swasta di kota lain juga sedang berencana membeli aplikasi serupa.',
+        ],
+        answerLabel:
+          'A. Rumah sakit tidak menambah jumlah loket pendaftaran maupun jumlah dokter jaga selama periode penerapan aplikasi.',
+        correctIndex: 0,
+        explanation:
+          'Opsi A menutup kemungkinan faktor pengganggu lain (seperti penambahan dokter atau loket fisik) yang dapat menurunkan waktu tunggu. Dengan membuktikan kapasitas layanan lain tetap konstan, penurunan waktu tunggu dari 75 menit menjadi 25 menit makin kuat terhubung langsung dengan aplikasi daring.',
+      },
+      {
+        question:
+          'Manajer toko buku menyatakan: "Penjualan buku fiksi tercetak turun 22% tahun ini. Hal ini membuktikan bahwa minat baca masyarakat terhadap karya fiksi sedang merosot tajam." Asumsi manakah yang HARUS BENAR agar kesimpulan manajer dapat dipertahankan?',
+        options: [
+          'A. Harga kertas cetak buku mengalami kenaikan akibat biaya impor bahan baku.',
+          'B. Masyarakat tidak sekadar berpindah membaca karya fiksi melalui format buku elektronik (e-book) atau langganan digital.',
+          'C. Toko buku pesaing juga menjual alat tulis kantor untuk menambah pemasukan.',
+          'D. Jumlah penulis novel fiksi baru pada tahun ini lebih sedikit dibandingkan tahun lalu.',
+          'E. Pembeli buku nonfiksi di toko tersebut sebagian besar adalah pelajar dan mahasiswa.',
+        ],
+        answerLabel:
+          'B. Masyarakat tidak sekadar berpindah membaca karya fiksi melalui format buku elektronik (e-book) atau langganan digital.',
+        correctIndex: 1,
+        explanation:
+          'Gunakan Tes Negasi: jika masyarakat sebenarnya berpindah membaca fiksi dalam format e-book atau platform digital (negasi opsi B), maka penurunan penjualan buku fiksi cetak sama sekali TIDAK membuktikan minat baca fiksi merosot—melainkan hanya perpindahan medium. Jadi asumsi B wajib benar agar argumen manajer bertahan.',
+      },
+    ],
+    referenceSource: 'Modul Penalaran Kritis & Evaluasi Argumen CAT BKN',
+  },
+  {
+    id: 'tiu-penalaran-induktif',
+    category: 'TIU',
+    subcategory: 'Penalaran Induktif',
+    group: 'Verbal',
+    title: 'Penalaran Induktif (Generalisasi, Analogi, & Kausalitas Empiris)',
+    estimatedMinutes: 15,
+    summary:
+      'Menarik kesimpulan probabilistik yang paling didukung oleh serangkaian fakta empiris menggunakan generalisasi representatif, analogi fungsional, dan Metode Mill tanpa terjebak overgeneralisasi.',
+    objectives: [
+      'Membedakan karakter penalaran deduktif (kepastian mutlak dari aturan umum) dengan penalaran induktif (generalisasi probabilistik dari kasus khusus/observasi).',
+      'Menguji keabsahan generalisasi dan analogi induktif berdasarkan kecukupan ukuran sampel dan keterwakilan sifat relevan.',
+      'Menerapkan Metode Persamaan, Metode Perbedaan, dan Variasi Seiring untuk menyimpulkan hubungan kausal paling akurat.',
+    ],
+    concepts: [
+      'Hakikat Penalaran Induktif: Penalaran induktif bergerak dari fakta-fakta khusus/empiris di lapangan menuju simpulan umum atau prediksi probabilistik. Berbeda dari silogisme deduktif yang harus 100% pasti mutlak, pada soal penalaran induktif Anda mencari simpulan yang PALING DIDUKUNG atau PALING WAJAR berdasarkan bukti yang tersedia.',
+      'Tiga Pola Utama Penalaran Induktif di CAT BKN: (1) Generalisasi Induktif — mengamati sejumlah anggota sampel yang representatif lalu menyimpulkan kecenderungan populasinya; (2) Analogi Induktif — karena sistem A dan B memiliki kesamaan ciri-ciri relevan yang kuat, hasil/perilaku pada A diperkirakan terjadi pula pada B; (3) Kausalitas Induktif (Metode Mill) — mengidentifikasi faktor pembeda yang selalu hadir saat akibat muncul dan selalu hilang saat akibat lenyap.',
+      'Metode Perbedaan & Variasi Seiring (Mill): Jika kasus 1 memiliki faktor (P, Q, R) dan memicu akibat Y, sedangkan kasus 2 memiliki faktor (P, Q, tanpa R) dan tidak memicu akibat Y, maka faktor R adalah kandidat terkuat penyebab Y. Sementara jika kenaikan intensitas R selalu diikuti kenaikan tingkat Y secara sebanding, berlaku variasi seiring.',
+      'Jebakan Khas Penalaran Induktif: (a) Generalisasi Tergesa-gesa (hasty generalization) dari sampel sangat kecil atau bias seleksi; (b) Mengubah kata kunci probabilistik ("cenderung", "sebagian besar") menjadi mutlak absolut ("selalu", "seluruhnya tanpa kecuali"); (c) Analogi palsu yang menyamakan hal secara permukaan padahal mekanisme kausalnya berbeda.',
+    ],
+    conceptVisuals: [
+      {
+        caption: 'Perbandingan Penarikan Simpulan Induktif vs Jebakan Mutlak & Bias Sampel:',
+        visual: {
+          kind: 'logic-flow',
+          title: 'Validasi Simpulan Induktif Berdasarkan Bukti Empiris',
+          steps: [
+            { label: 'Observasi Berulang', sub: 'Sampel acak 1.200 UMKM di 10 kota menunjukkan QRIS menaikkan omzet 18%' },
+            { label: 'Filter Kualitas Bukti', sub: 'Sampel cukup besar + beragam daerah + tidak bias satu sektor' },
+            { label: 'Simpulan Induktif Sahih', sub: 'Penggunaan QRIS cenderung berkontribusi positif terhadap omzet UMKM' },
+          ],
+          contrapositive: [
+            { label: 'Jebakan Overclaim', sub: '"Semua UMKM di Indonesia pasti bangkrut jika tidak memakai QRIS"' },
+          ],
+          conclusion:
+            'Induksi yang akurat selalu menjaga takaran kepastian ("cenderung/berpotensi"), bukan klaim mutlak.',
+        },
+      },
+    ],
+    keyPoints: [
+      'Hindari opsi dengan kata absolut ("semua", "pasti", "tidak mungkin ada") ketika bukti soal hanya berupa survei atau pengamatan beberapa kasus.',
+      'Kualitas generalisasi ditentukan oleh dua syarat: ukuran sampel memadai dan sampel dipilih secara representatif (tidak bias lokasi/kelompok).',
+      'Dalam Metode Perbedaan Mill, cari tepat satu faktor yang berubah bersamaan dengan berubahnya hasil pengamatan.',
+    ],
+    formulasOrStrategies: [
+      'Cek Takaran Bahasa: Cocokkan kekuatan kata simpulan ("sebagian besar", "cenderung", "berpotensi") dengan cakupan bukti di teks.',
+      'Uji Bias Sampel: Tanyakan "Apakah sampel pengamatan sudah mewakili keseluruhan kelompok yang disimpulkan, atau hanya kelompok tertentu?"',
+      'Bila data berbentuk beberapa percobaan berpasangan, tandai faktor yang tetap sama vs faktor yang berubah.',
+    ],
+    examples: [
+      'Contoh Metode Perbedaan: Tanaman di Pot A (tanah subur + air cukup + pupuk X → tumbuh cepat) vs Pot B (tanah subur + air cukup + tanpa pupuk X → tumbuh lambat). Simpulan induktif: pupuk X berperan mempercepat pertumbuhan pada kondisi percobaan tersebut.',
+      'Contoh Bias Sampel: Survei di loket bandara internasional menyimpulkan "90% warga Indonesia bepergian dengan pesawat minimal 3 kali setahun." Tidak sah secara induktif karena lokasi survei sudah menyaring hanya pengguna pesawat.',
+    ],
+    sampleQuestion: {
+      question:
+        'Peneliti pertanian mengamati empat petak sawah dengan jenis bibit dan curah hujan yang sama. Petak 1 dan 2 diberi pupuk organik cair serta panen rata-rata 7,4 ton/hektare. Petak 3 dan 4 tidak diberi pupuk organik cair dan hanya panen 5,1 ton/hektare. Berdasarkan prinsip penalaran induktif Metode Perbedaan, simpulan yang PALING DIDUKUNG oleh data tersebut adalah ...',
+      options: [
+        'A. Semua petani di seluruh provinsi wajib mengganti pupuk kimia dengan pupuk organik cair agar tidak gagal panen.',
+        'B. Curah hujan merupakan satu-satunya faktor penentu tingginya hasil panen padi di keempat petak tersebut.',
+        'C. Pemberian pupuk organik cair berkorelasi kuat dengan peningkatan hasil panen padi pada kondisi bibit dan curah hujan yang setara.',
+        'D. Petak 3 dan 4 pasti mengalami serangan hama berat akibat tidak menggunakan pupuk organik cair.',
+        'E. Penggunaan pupuk organik cair menjamin hasil panen di semua jenis tanah selalu melampaui 7,4 ton/hektare.',
+      ],
+      answerLabel:
+        'C. Pemberian pupuk organik cair berkorelasi kuat dengan peningkatan hasil panen padi pada kondisi bibit dan curah hujan yang setara.',
+      correctIndex: 2,
+      explanation:
+        'Keempat petak dikendalikan pada bibit dan curah hujan yang sama; satu-satunya pembeda yang muncul adalah pemberian pupuk organik cair yang diikuti selisih panen 7,4 vs 5,1 ton/hektare. Simpulan induktif yang tepat menjaga batasan cakupan kondisi ("pada kondisi bibit dan curah hujan yang setara") tanpa mengklaim secara mutlak ke seluruh jenis tanah atau mewajibkan kebijakan (A, D, E).',
+      explanationVisual: {
+        kind: 'selection-matrix',
+        title: 'Aplikasi Metode Perbedaan Mill (Kunci C)',
+        candidates: [
+          { name: 'Petak 1 & 2 (+ Pupuk Organik)', status: 'yes', reason: 'Panen 7,4 ton/ha' },
+          { name: 'Petak 3 & 4 (Tanpa Pupuk)', status: 'no', reason: 'Panen 5,1 ton/ha' },
+        ],
+        rules: [
+          'Jenis bibit dan curah hujan dibuat identik pada keempat petak',
+          'Hanya perlakuan pupuk organik cair yang membedakan kedua kelompok',
+        ],
+        conclusion: 'Perbedaan hasil panen secara induktif menunjuk pada kontribusi pupuk organik cair.',
+      },
+    },
+    extraSampleQuestions: [
+      {
+        question:
+          'Untuk mengetahui minat olahraga warga kota, panitia menyebarkan kuesioner hanya kepada 400 anggota yang keluar dari pusat kebugaran komersial di kawasan bisnis, lalu menyimpulkan bahwa 94% warga kota rutin berolahraga lima kali seminggu. Mengapa simpulan induktif panitia tersebut cacat secara metodologis?',
+        options: [
+          'A. Jumlah responden sebanyak 400 orang terlalu sedikit untuk dianalisis secara statistik.',
+          'B. Sampel mengalami bias seleksi karena diambil secara eksklusif dari pengunjung pusat kebugaran yang memang aktif berolahraga.',
+          'C. Olahraga lima kali seminggu dinilai terlalu berat bagi pekerja kantoran di kawasan bisnis.',
+          'D. Kuesioner seharusnya hanya diisi oleh warga yang memiliki sertifikat pelatih olahraga.',
+          'E. Pengambilan data dilakukan tanpa membandingkan harga keanggotaan antar pusat kebugaran.',
+        ],
+        answerLabel:
+          'B. Sampel mengalami bias seleksi karena diambil secara eksklusif dari pengunjung pusat kebugaran yang memang aktif berolahraga.',
+        correctIndex: 1,
+        explanation:
+          'Generalisasi induktif hanya sah jika sampel representatif terhadap populasi target ("warga kota"). Mengambil sampel hanya dari pengunjung pusat kebugaran jelas menyebabkan bias seleksi ekstrem sehingga persentase rutin berolahraga terdistorsi jauh lebih tinggi daripada kondisi populasi umum.',
+      },
+      {
+        question:
+          'Data lima kota metropolitan menunjukkan bahwa setiap kenaikan cakupan angkutan umum massal sebesar 10% diikuti penurunan rata-rata waktu tempuh komuter sebesar 8% hingga 11%. Kota S memiliki struktur jaringan jalan dan kepadatan komuter serupa dengan kelima kota tersebut dan baru saja memperluas cakupan bus rapid transit sebesar 20%. Prediksi induktif yang PALING WAJAR untuk Kota S adalah ...',
+        options: [
+          'A. Kemacetan di Kota S akan lenyap seratus persen dalam waktu kurang dari satu bulan.',
+          'B. Seluruh pemilik kendaraan pribadi di Kota S pasti menjual mobil mereka karena tarif bus lebih murah.',
+          'C. Rata-rata waktu tempuh komuter di Kota S berpotensi menurun secara signifikan seiring perluasan layanan angkutan massal tersebut.',
+          'D. Kota S tidak perlu lagi membangun trotoar bagi pejalan kaki karena semua warga naik bus.',
+          'E. Tingkat polusi udara di Kota S akan meningkat akibat bertambahnya jumlah armada bus.',
+        ],
+        answerLabel:
+          'C. Rata-rata waktu tempuh komuter di Kota S berpotensi menurun secara signifikan seiring perluasan layanan angkutan massal tersebut.',
+        correctIndex: 2,
+        explanation:
+          'Analogi induktif dan variasi seiring dari 5 kota dengan karakteristik struktur lalu lintas serupa mendukung prediksi probabilistik bahwa perluasan cakupan angkutan massal di Kota S berpotensi menurunkan waktu tempuh komuter secara berarti (Opsi C). Opsi A dan B mengandung klaim absolut yang melampaui bukti.',
+      },
+    ],
+    referenceSource: 'Logika Ilmiah, Metode Mill, & Penalaran Induktif CAT BKN',
+  },
 
   // NUMERIK
   {
@@ -1416,6 +1652,394 @@ export const tiuMaterials: StudyModule[] = [
       },
     ],
     referenceSource: 'Matematika Kuantitatif HOTS & Analisis Pertidaksamaan BKN',
+  },
+  {
+    id: 'tiu-deret-tabel',
+    category: 'TIU',
+    subcategory: 'Deret Tabel',
+    group: 'Numerik',
+    title: 'Deret Tabel & Matriks Pola Bilangan Terstruktur',
+    estimatedMinutes: 16,
+    summary:
+      'Mengungkap aturan operasi aritmetika antarbaris, antarkolom, diagonal, penjumlahan digit, maupun deret huruf-angka dalam tabel matriks 2D untuk menentukan nilai sel ?, X, dan Y.',
+    objectives: [
+      'Membedakan arah pembacaan pola dalam tabel: horizontal per baris, vertikal per kolom, hubungan dua kolom menjadi kolom ketiga, dan pola keliling/diagonal.',
+      'Mendeteksi operasi tersembunyi seperti perkalian lalu pengurangan (A×B − C), kuadrat/akar selisih, invarian jumlah baris/kolom, hingga penjumlahan digit.',
+      'Menyelesaikan variasi HOTS mencari nilai kombinasi dua sel kosong seperti X + Y atau 2X − Y dengan presisi tinggi.',
+    ],
+    concepts: [
+      'Apa Itu Deret Tabel CAT BKN?: Jika deret angka biasa tersusun satu dimensi memanjang ke kanan, Deret Tabel menyusun angka (atau huruf-angka) ke dalam kotak matriks 2D berukuran 3×3, 3×4, 4×3, atau 2×5. Anda harus menemukan aturan matematis konsisten yang berlaku pada baris/kolom lengkap untuk mengisi sel bertanda ?, X, atau Y.',
+      'Empat Arah Pola Tercepat yang Harus Diuji Berurutan: (1) Hubungan Kolom dalam Satu Baris — misalnya K₃ = K₁×K₂ + k atau K₃ = (K₁ + K₂) × 2; (2) Deret Vertikal Tiap Kolom — setiap kolom merupakan deret aritmetika, geometri, atau bertingkat secara independen; (3) Hukum Invarian Jumlah/Hasil Kali — total setiap baris (atau total setiap kolom) selalu konstan sama; (4) Operasi Non-Linear HOTS — melibatkan kuadrat (a² − b²), akar kuadrat, atau jumlah digit bilangan dua angka.',
+      'Pola Deret Tabel Campuran Huruf-Angka: Terkadang tabel berisi huruf A–Z (konversi ke posisi alfabet A=1, B=2, ..., Z=26) yang dipasangkan dengan bilangan untuk membentuk sel hasil, misalnya nilai huruf + angka baris = kolom hasil.',
+      'Jebakan Umum & Cara Mengatasinya: Jangan berhenti menguji pola setelah hanya cocok di Baris 1! Satu aturan sah dalam tabel WAJIB berlaku tanpa pengecualian di semua baris/kolom referensi lain sebelum diterapkan pada sel target.',
+    ],
+    conceptVisuals: [
+      {
+        caption: 'Contoh Pola Deret Tabel 1 — Operasi Kombinasi Dua Kolom Menuju Kolom Hasil (K₃ = K₁ × K₂ − K₁):',
+        tablePrompt: {
+          caption: 'Perhatikan hubungan angka pada setiap baris untuk menentukan sel (?)',
+          headers: ['Kolom 1', 'Kolom 2', 'Kolom 3'],
+          rows: [
+            ['4', '5', '16'],
+            ['6', '4', '18'],
+            ['7', '6', '?'],
+          ],
+          highlightCells: [[2, 2]],
+        },
+        visual: {
+          kind: 'series-arcs',
+          title: 'Verifikasi Rumus Konsisten di Semua Baris: K₃ = K₁ × (K₂ − 1)',
+          mode: 'formula',
+          terms: ['Baris 1: 4×(5−1)=16', 'Baris 2: 6×(4−1)=18', 'Baris 3: 7×(6−1)=35'],
+          answerIndices: [2],
+          note: 'Uji pada Baris 1 dan Baris 2 sama-sama cocok 100%, maka sel (?) = 35.',
+        },
+      },
+      {
+        caption: 'Contoh Pola Deret Tabel 2 — Invarian Jumlah Baris & Sel Ganda (X dan Y):',
+        tablePrompt: {
+          caption: 'Setiap baris memiliki jumlah yang sama konstan. Tentukan X + Y.',
+          headers: ['A', 'B', 'C', 'D'],
+          rows: [
+            ['12', '18', '9', '11'],
+            ['15', 'X', '14', '8'],
+            ['7', '19', 'Y', '16'],
+          ],
+          highlightCells: [[1, 1], [2, 2]],
+        },
+      },
+    ],
+    keyPoints: [
+      'Selalu uji hipotesis rumus pada minimal DUA baris atau DUA kolom referensi sebelum menghitung sel target.',
+      'Jika angka di salah satu kolom jauh lebih besar daripada dua kolom lainnya, curigai operasi perkalian, kuadrat, atau pangkat.',
+      'Jika angka tampak acak dan tidak bisa dikali/dibagi rapi, segera uji hukum penjumlahan konstan (jumlah baris = konstan) atau penjumlahan digit.',
+    ],
+    formulasOrStrategies: [
+      'Checklist 15 Detik Deret Tabel: (1) Cek jumlah tiap baris/kolom → (2) Cek selisih/rasio tiap kolom → (3) Uji K₁±K₂, K₁×K₂±c, atau (K₁±K₂)×c → (4) Uji kuadrat & jumlah digit.',
+      'Jika soal menanyakan nilai gabungan seperti X + Y atau 2X − Y, tulis nilai X dan Y terlebih dahulu di kertas buram lalu hitung ekspresi akhirnya agar tidak keliru.',
+    ],
+    examples: [
+      'Contoh 1 (Kuadrat Selisih): Baris (8, 3 → 25), (11, 5 → 36), (13, 6 → ?). Pola: (K₁ − K₂)² → (13 − 6)² = 49.',
+      'Contoh 2 (Jumlah Digit): Baris (24, 35 → 14), (41, 28 → 15), (53, 19 → ?). Pola: (2+4)+(3+5)=14; maka (5+3)+(1+9)=18.',
+    ],
+    sampleQuestion: {
+      question:
+        'Perhatikan pola bilangan pada tabel berikut secara saksama. Bilangan yang paling tepat untuk menggantikan tanda tanya (?) adalah ...',
+      tablePrompt: {
+        caption: 'Matriks Pola Bilangan 3×4',
+        headers: ['Kolom 1', 'Kolom 2', 'Kolom 3', 'Hasil'],
+        rows: [
+          ['3', '5', '4', '19'],
+          ['6', '4', '7', '31'],
+          ['5', '7', '9', '?'],
+        ],
+        highlightCells: [[2, 3]],
+      },
+      options: ['A. 38', 'B. 41', 'C. 44', 'D. 46', 'E. 49'],
+      answerLabel: 'C. 44',
+      correctIndex: 2,
+      explanation:
+        'Uji pola antarkolom pada Baris 1 dan 2: Hasil = (Kolom 1 × Kolom 2) + Kolom 3. Cek Baris 1: (3 × 5) + 4 = 15 + 4 = 19 (cocok). Cek Baris 2: (6 × 4) + 7 = 24 + 7 = 31 (cocok). Maka pada Baris 3: (5 × 7) + 9 = 35 + 9 = 44.',
+    },
+    extraSampleQuestions: [
+      {
+        question:
+          'Dalam tabel berikut, setiap baris mengikuti aturan aljabar yang sama terhadap kuadrat kolom pertama dan kedua. Tentukan nilai pengganti X.',
+        tablePrompt: {
+          caption: 'Tabel Operasi Kuadrat & Selisih',
+          headers: ['P', 'Q', 'R'],
+          rows: [
+            ['5', '3', '16'],
+            ['7', '4', '33'],
+            ['9', '6', 'X'],
+          ],
+          highlightCells: [[2, 2]],
+        },
+        options: ['A. 39', 'B. 42', 'C. 45', 'D. 48', 'E. 54'],
+        answerLabel: 'C. 45',
+        correctIndex: 2,
+        explanation:
+          'Pola tiap baris adalah R = P² − Q² = (P − Q)(P + Q). Baris 1: 5² − 3² = 25 − 9 = 16. Baris 2: 7² − 4² = 49 − 16 = 33. Maka untuk Baris 3: X = 9² − 6² = 81 − 36 = 45.',
+      },
+      {
+        question:
+          'Amati pola pertumbuhan angka di setiap kolom maupun baris tabel berikut untuk menemukan nilai X + Y.',
+        tablePrompt: {
+          caption: 'Tabel Deret Ganda (Tentukan X + Y)',
+          headers: ['C1', 'C2', 'C3', 'C4'],
+          rows: [
+            ['4', '7', '10', '13'],
+            ['8', '14', '20', 'X'],
+            ['12', 'Y', '30', '39'],
+          ],
+          highlightCells: [[1, 3], [2, 1]],
+        },
+        options: ['A. 45', 'B. 47', 'C. 49', 'D. 51', 'E. 53'],
+        answerLabel: 'B. 47',
+        correctIndex: 1,
+        explanation:
+          'Perhatikan kelipatan per baris maupun beda konstan: Baris 2 adalah 2× Baris 1 (8, 14, 20, 26 → X = 26) dan sekaligus deret +6 per kolom. Baris 3 adalah 3× Baris 1 (12, 21, 30, 39 → Y = 21) dan sekaligus deret +9 per kolom. Jadi X + Y = 26 + 21 = 47.',
+      },
+    ],
+    referenceSource: 'Kisi-Kisi Penalaran Numerik & Matriks Pola BKN',
+  },
+  {
+    id: 'tiu-kecukupan-data',
+    category: 'TIU',
+    subcategory: 'Kecukupan Data',
+    group: 'Numerik',
+    title: 'Kecukupan Data (Data Sufficiency) Standar CAT BKN',
+    estimatedMinutes: 18,
+    summary:
+      'Menguji apakah informasi pada Pernyataan (1) dan Pernyataan (2)—secara terpisah maupun bersama-sama—sudah cukup menghasilkan tepat satu jawaban tunggal tanpa harus menghitung hingga tuntas.',
+    objectives: [
+      'Menguasai aturan 5 opsi baku (A, B, C, D, E) dan alur pengujian sistematis 1–2–12 tanpa mencampur kedua pernyataan sejak awal.',
+      'Membedakan pertanyaan "nilai tunggal" (berapa nilai x?) dengan pertanyaan "ya/tidak" (apakah x > 0?) dan memahami definisi "cukup".',
+      'Menghindari 5 jebakan HOTS klasik: akar kembar (x² = 16), nilai mutlak, kondisi tanda negatif/nol/pecahan, bentuk aljabar tersamar, dan soal geometri bertumpu asumsi visual.',
+    ],
+    concepts: [
+      'Prinsip Dasar Kecukupan Data: Anda TIDAK diminta menebak nilai akhir jika memang tidak diperlukan—tugas Anda adalah menentukan apakah data yang diberikan menghasilkan SATU JAWABAN TUNGGAL yang pasti (entah berupa angka tunggal untuk pertanyaan "Berapa...", atau konsisten selalu "Ya" / selalu "Tidak" untuk pertanyaan "Apakah..."). Jika satu pernyataan masih menghasilkan dua jawaban berbeda (misal x = 4 atau x = −4; atau kadang Ya, kadang Tidak), maka pernyataan tersebut TIDAK CUKUP.',
+      'Algoritma Wajib Uji 1–2–12: (Langkah 1) Uji Pernyataan (1) SENDIRIAN dengan melupakan Pernyataan (2). Jika CUKUP → kandidat jawaban tinggal A atau D. Jika TIDAK CUKUP → kandidat tinggal B, C, atau E; (Langkah 2) Uji Pernyataan (2) SENDIRIAN dengan melupakan Pernyataan (1)! Ini bagian paling sering dilanggar peserta; (Langkah 3) HANYA JIKA keduanya sama-sama gagal sendiri, gabungkan (1) + (2) untuk menentukan C atau E.',
+      'Makna Baku 5 Opsi Standar (A–E): (A) hanya (1) cukup; (B) hanya (2) cukup; (C) harus digabung (1) & (2) bersama; (D) masing-masing (1) saja cukup DAN (2) saja cukup; (E) digabung pun tetap tidak cukup.',
+      'Jebakan Mematikan: (1) Persamaan kuadrat seperti x² = 25 memberi dua nilai (+5 dan −5) → tidak cukup kecuali ada syarat x > 0; (2) Pertanyaan "Apakah ab > 0?" menghasilkan Ya jika a,b bertanda sama, Tidak jika berbeda tanda → selalu uji kasus negatif dan nol; (3) Dua persamaan tidak selalu cukup jika salah satunya hanyalah kelipatan persamaan lain (misal 2x + 4y = 10 dan x + 2y = 5); (4) Sebaliknya, satu persamaan cukup jika target soal memanipulasi langsung kombinasi (misal ditanya nilai 3x + 6y dan diketahui x + 2y = 7 → 21!).',
+    ],
+    conceptVisuals: [
+      {
+        caption: 'Pohon Keputusan Cepat 1–2–12 untuk Mengunci Opsi A, B, C, D, atau E:',
+        tablePrompt: {
+          variant: 'statements',
+          caption: 'Contoh Kerangka Soal — Berapakah nilai bilangan bulat positif x?',
+          rows: [
+            ['(1)', 'x² − 5x + 6 = 0 (menghasilkan x = 2 atau x = 3 → TIDAK TUNGGAL)'],
+            ['(2)', 'x adalah bilangan prima genap (hanya x = 2 → TUNGGAL)'],
+          ],
+        },
+        visual: {
+          kind: 'logic-flow',
+          title: 'Alur Keputusan 1–2–12',
+          steps: [
+            { label: 'Uji (1) Saja', sub: 'Cukup → sisa [A, D] | Tidak Cukup → sisa [B, C, E]' },
+            { label: 'Uji (2) Saja (Lupakan 1!)', sub: 'Jika (1) gagal & (2) berhasil → Langsung B' },
+            { label: 'Gabung (1) + (2)', sub: 'Hanya jika keduanya gagal sendiri → C (cukup) / E (gagal)' },
+          ],
+          conclusion: 'Pada contoh di atas: (1) gagal (dua akar), (2) tunggal x=2 → Kunci B.',
+        },
+      },
+    ],
+    keyPoints: [
+      'JANGAN PERNAH membawa informasi dari Pernyataan (1) saat sedang menguji Pernyataan (2) sendirian.',
+      'Untuk pertanyaan "Apakah ... ?", jawaban "Pasti TIDAK" juga berarti CUKUP! Yang tidak cukup adalah jika jawabannya bisa "Ya" dan bisa juga "Tidak".',
+      'Waspadai syarat tersembunyi pada konteks soal (misal "panjang sisi", "jumlah siswa", atau "bilangan bulat positif" otomatis membuang nilai negatif dan pecahan).',
+    ],
+    formulasOrStrategies: [
+      'Kotak Eliminasi BD vs ACE: Jika (1) cukup, langsung coret B, C, E. Jika (1) gagal, langsung coret A dan D!',
+      'Uji Kontra-Contoh (Counterexample): Untuk membuktikan suatu pernyataan TIDAK CUKUP, cukup temukan dua nilai uji berbeda yang sama-sama memenuhi syarat pernyataan tetapi memberi jawaban soal yang berlainan.',
+      'Jangan anggap 2 variabel selalu butuh 2 persamaan jika yang ditanya adalah rasio (x/y), kelipatan kombinasi linear, atau bentuk bersyarat bilangan bulat.',
+    ],
+    examples: [
+      'Contoh Aljabar Menjebak: Ditanya nilai x − y. (1) x² − y² = 21 dan (2) x + y = 7. Sendiri-sendiri keduanya tak tunggal, tetapi bersama-sama (x−y)(x+y)=21 → (x−y)(7)=21 → x−y = 3 → Kunci C.',
+      'Contoh Ya/Tidak: Apakah bilangan bulat n habis dibagi 6? (1) n habis dibagi 2; (2) n habis dibagi 3. Gabungan (1) & (2) berarti n habis dibagi KPK(2,3)=6 → selalu Ya → Kunci C.',
+    ],
+    sampleQuestion: {
+      question: 'Apakah bilangan bulat x bernilai positif (x > 0)?',
+      tablePrompt: {
+        variant: 'statements',
+        caption: 'Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut:',
+        rows: [
+          ['(1)', 'x² = 16'],
+          ['(2)', 'x³ + 64 = 0'],
+        ],
+      },
+      options: [
+        'A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.',
+        'B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.',
+        'C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.',
+        'D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.',
+        'E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.',
+      ],
+      answerLabel:
+        'B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.',
+      correctIndex: 1,
+      explanation:
+        'Uji (1) saja: x² = 16 memberi x = 4 (x > 0 → Ya) atau x = −4 (x > 0 → Tidak). Karena masih bisa Ya atau Tidak, (1) TIDAK CUKUP. Uji (2) saja: x³ = −64 memberi satu-satunya akar real x = −4, sehingga jawaban atas pertanyaan "Apakah x > 0?" pasti TIDAK secara tunggal dan konsisten. Maka (2) SAJA cukup (Kunci B).',
+    },
+    extraSampleQuestions: [
+      {
+        question: 'Berapakah harga 1 buku tulis dan 1 pulpen di Koperasi Pegawai?',
+        tablePrompt: {
+          variant: 'statements',
+          caption: 'Putuskan kecukupan pernyataan (1) dan (2):',
+          rows: [
+            ['(1)', 'Harga 3 buku tulis dan 3 pulpen adalah Rp36.000'],
+            ['(2)', 'Harga 1 buku tulis adalah Rp4.000 lebih mahal daripada 1 pulpen'],
+          ],
+        },
+        options: [
+          'A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.',
+          'B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.',
+          'C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.',
+          'D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.',
+          'E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.',
+        ],
+        answerLabel:
+          'A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.',
+        correctIndex: 0,
+        explanation:
+          'Perhatikan target soal: BUKAN harga masing-masing, melainkan jumlah 1 buku + 1 pulpen (b + p)! Uji (1): 3b + 3p = 36.000 → bagi 3 langsung didapat b + p = Rp12.000 secara tunggal → (1) SAJA CUKUP! Uji (2): hanya diketahui b − p = 4.000, nilai b + p tidak dapat ditentukan → tidak cukup. Jadi kunci A.',
+      },
+      {
+        question:
+          'Sebuah persegi panjang ABCD memiliki keliling 40 cm. Berapakah luas persegi panjang ABCD tersebut?',
+        tablePrompt: {
+          variant: 'statements',
+          caption: 'Putuskan kecukupan pernyataan (1) dan (2):',
+          rows: [
+            ['(1)', 'Panjang salah satu sisinya adalah 12 cm'],
+            ['(2)', 'Selisih antara panjang dan lebarnya adalah 4 cm'],
+          ],
+        },
+        options: [
+          'A. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.',
+          'B. Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.',
+          'C. DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.',
+          'D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.',
+          'E. Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.',
+        ],
+        answerLabel:
+          'D. Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.',
+        correctIndex: 3,
+        explanation:
+          'Dari soal utama: 2(p + l) = 40 → p + l = 20. Uji (1) saja: jika salah satu sisi 12 cm, maka sisi lainnya 20 − 12 = 8 cm, sehingga luasnya tunggal = 12 × 8 = 96 cm² (cukup). Uji (2) saja: p + l = 20 dan p − l = 4 → 2p = 24 → p = 12 dan l = 8, luas juga tunggal = 96 cm² (cukup). Jadi masing-masing pernyataan saja sudah cukup (Kunci D).',
+      },
+    ],
+    referenceSource: 'Modul Penalaran Kuantitatif & Kecukupan Data HOTS BKN',
+  },
+  {
+    id: 'tiu-perbandingan-biaya',
+    category: 'TIU',
+    subcategory: 'Analisis Perbandingan Biaya',
+    group: 'Numerik',
+    title: 'Analisis Perbandingan Biaya, Tarif Bertingkat & Efisiensi Paket',
+    estimatedMinutes: 17,
+    summary:
+      'Mengevaluasi alternatif tarif multi-komponen (biaya tetap + variabel, diskon bertingkat, PPN, biaya lembur/ongkir, harga per satuan efektif, dan titik impas) untuk menentukan pilihan paling hemat.',
+    objectives: [
+      'Menghitung total biaya sebenarnya dari tabel tarif yang mencampurkan biaya tetap (abonemen/admin/sewa dasar) dan biaya variabel (per unit/kg/km/jam).',
+      'Membandingkan diskon tunggal, diskon bertingkat (d₁ + d₂), cashback terbatas kuota maksimal, serta penambahan pajak PPN dengan urutan hitung yang benar.',
+      'Menentukan opsi paling efisien berdasarkan harga per unit efektif (Rp/kg, Rp/lembar, Rp/peserta) dan menghitung titik impas (break-even point) antar skema.',
+    ],
+    concepts: [
+      'Anatomi Soal Analisis Perbandingan Biaya BKN: Soal menyajikan tabel berisi 3 hingga 5 vendor, paket langganan, rute pengiriman, atau jasa sewa dengan komponen harga berbeda-beda. Jebakan utamanya terletak pada harga pokok yang terlihat murah di awal, tetapi membengkak saat ditambah biaya tersembunyi (ongkir, biaya admin, lembur, PPN, atau batas kuota gratis).',
+      'Lima Komponen Biaya yang Wajib Dijumlahkan: Total Biaya = (1) Biaya Tetap / Dasar + (2) Biaya Variabel × Kuantitas Kebutuhan + (3) Biaya Kelebihan Kuota / Lembur + (4) Ongkos Kirim / Administrasi − (5) Potongan Diskon / Cashback (perhatikan batas maksimum potongan!). Jika ada pajak PPN, kenakan PPN pada harga setelah diskon kecuali dinyatakan lain.',
+      'Harga Satuan Efektif untuk Paket Berbeda Isi: Jika Vendor A menjual paket 800 gram seharga Rp24.000 sedangkan Vendor B menjual 1,2 kg seharga Rp33.000, jangan bandingkan harga per bungkus—samakan ke harga per satuan standar (A = Rp30.000/kg vs B = Rp27.500/kg → B lebih hemat).',
+      'Titik Impas (Break-Even) Antar Paket: Saat membandingkan Paket A (biaya awal F_A lebih tinggi, tarif per unit V_A lebih rendah) melawan Paket B (F_B lebih rendah, V_B lebih mahal), ambang batas jumlah pemakaian n adalah n = (F_A − F_B) / (V_B − V_A). Di atas n, Paket A otomatis lebih murah.',
+    ],
+    conceptVisuals: [
+      {
+        caption: 'Simulasi Perbandingan 3 Vendor Pengadaan Perlengkapan (Kebutuhan: 40 Paket):',
+        tablePrompt: {
+          caption: 'Perbandingan Komponen Biaya Total untuk Pesanan 40 Unit',
+          headers: ['Vendor', 'Harga/Unit', 'Diskon', 'Ongkir/Admin', 'Total Bayar'],
+          rows: [
+            ['Vendor A', 'Rp50.000', '10% (min 30 unit)', 'Rp120.000', 'Rp1.920.000'],
+            ['Vendor B', 'Rp48.000', 'Tidak ada', 'Gratis ongkir', 'Rp1.920.000'],
+            ['Vendor C', 'Rp52.000', '15% (semua unit)', 'Rp80.000', 'Rp1.848.000'],
+          ],
+          highlightCells: [[2, 4]],
+        },
+        visual: {
+          kind: 'order-slots',
+          title: 'Urutan Efisiensi Biaya dari Termurah ke Termahal (40 Unit)',
+          orientation: 'horizontal',
+          slots: [
+            { pos: '#1 Hemat', label: 'Vendor C (Rp1.848.000)', highlight: true },
+            { pos: '#2 Seri', label: 'Vendor A & B (Rp1.920.000)' },
+          ],
+          constraints: [
+            'Harga satuan awal Vendor C tampak paling mahal (Rp52.000), tetapi diskon 15% menjadikannya termurah.',
+            'Selisih hemat Vendor C terhadap A dan B sebesar Rp72.000.',
+          ],
+        },
+      },
+    ],
+    keyPoints: [
+      'Jangan terkecoh oleh "Gratis Ongkir" atau "Harga Satuan Paling Rendah" sebelum seluruh diskon, pajak, dan batas maksimal kuota dihitung tuntas.',
+      'Untuk diskon bertingkat seperti 20% + 10%, persentase total efektif BUKAN 30%, melainkan sisa bayar 0,8 × 0,9 = 0,72 (diskon efektif 28%).',
+      'Saat menghitung biaya kelebihan jam/berat/peserta, kurangi dulu kebutuhan total dengan kuota paket dasar (sisanya saja yang dikali tarif tambahan).',
+    ],
+    formulasOrStrategies: [
+      'Diskon bertingkat d₁ lalu d₂: Harga Akhir = Harga Awal × (1 − d₁) × (1 − d₂).',
+      'Jika ada batas maksimum potongan ("diskon 30% maks. Rp50.000"), selalu hitung min(persen × belanja, plafon maksimal).',
+      'Gunakan pembulatan kasar terlebih dulu untuk mencoret vendor yang jelas jauh lebih mahal, lalu hitung tepat 2 vendor terketat.',
+    ],
+    examples: [
+      'Contoh Diskon Terplafon: Belanja Rp400.000 dengan promo "Diskon 25% maks. Rp70.000". Nilai 25% × 400.000 = Rp100.000 melebihi plafon, sehingga potongan tetap Rp70.000 (bayar Rp330.000).',
+      'Contoh Tarif Bertingkat: Sewa aula 4 jam pertama Rp1.500.000, lembur Rp300.000/jam. Pemakaian 7 jam membayar Rp1.500.000 + (7 − 4) × Rp300.000 = Rp2.400.000.',
+    ],
+    sampleQuestion: {
+      question:
+        'Panitia diklat membutuhkan 100 paket konsumsi rapat selama 1 hari. Berdasarkan tabel penawaran empat katering berikut, katering manakah yang memberikan total biaya PALING HEMAT untuk tepat 100 paket?',
+      tablePrompt: {
+        caption: 'Penawaran Harga Paket Konsumsi (Kebutuhan = 100 Paket)',
+        headers: ['Katering', 'Harga/Paket', 'Promo / Diskon', 'Biaya Antar'],
+        rows: [
+          ['Katering Prima', 'Rp35.000', 'Diskon 10% semua paket', 'Rp150.000'],
+          ['Katering Segar', 'Rp34.000', 'Beli 4 gratis 1', 'Rp180.000'],
+          ['Katering Harmoni', 'Rp32.000', 'Tidak ada diskon', 'Gratis antar'],
+          ['Katering Nusantara', 'Rp36.000', 'Diskon 15% (maks. Rp400.000)', 'Rp100.000'],
+        ],
+      },
+      options: [
+        'A. Katering Prima',
+        'B. Katering Segar',
+        'C. Katering Harmoni',
+        'D. Katering Nusantara',
+        'E. Prima dan Harmoni sama murahnya',
+      ],
+      answerLabel: 'B. Katering Segar',
+      correctIndex: 1,
+      explanation:
+        'Hitung total biaya tepat 100 paket: (1) Prima: 100 × 35.000 × 0,9 + 150.000 = 3.150.000 + 150.000 = Rp3.300.000; (2) Segar ("beli 4 gratis 1" artinya tiap 5 paket cukup bayar 4 → untuk 100 paket bayar 80 paket): 80 × 34.000 + 180.000 = 2.720.000 + 180.000 = Rp2.900.000; (3) Harmoni: 100 × 32.000 + 0 = Rp3.200.000; (4) Nusantara: 15% × 3.600.000 = 540.000 tetapi plafon maks Rp400.000 → 3.600.000 − 400.000 + 100.000 = Rp3.300.000. Paling hemat adalah Katering Segar (Rp2.900.000).',
+    },
+    extraSampleQuestions: [
+      {
+        question:
+          'Sebuah instansi akan menyewa mobil operasional selama 10 jam dengan estimasi jarak tempuh 120 km. Dari empat paket rental berikut, berapakah selisih biaya antara paket PALING HEMAT dan paket PALING MAHAL?',
+        tablePrompt: {
+          caption: 'Tabel Tarif Rental Mobil (Kebutuhan: 10 Jam, 120 Km)',
+          headers: ['Rental', 'Tarif Dasar (6 Jam)', 'Lembur / Jam (>6 Jam)', 'Tambahan BBM'],
+          rows: [
+            ['Rental A', 'Rp400.000', 'Rp60.000/jam', 'Sudah termasuk (all-in)'],
+            ['Rental B', 'Rp350.000', 'Rp50.000/jam', 'Rp1.500/km'],
+            ['Rental C', 'Rp500.000 (kuota 10 jam)', 'Rp75.000/jam', 'Rp100.000 flat'],
+            ['Rental D', 'Rp380.000', 'Rp45.000/jam', 'Rp150.000 flat'],
+          ],
+        },
+        options: ['A. Rp90.000', 'B. Rp110.000', 'C. Rp130.000', 'D. Rp150.000', 'E. Rp170.000'],
+        answerLabel: 'C. Rp130.000',
+        correctIndex: 2,
+        explanation:
+          'Kelebihan waktu untuk paket 6 jam adalah 10 − 6 = 4 jam. Total tiap rental: (A) 400.000 + 4(60.000) + 0 = Rp640.000; (B) 350.000 + 4(50.000) + 120(1.500) = 550.000 + 180.000 = Rp730.000; (C) karena kuota dasar sudah 10 jam, lembur = 0 → 500.000 + 100.000 = Rp600.000; (D) 380.000 + 4(45.000) + 150.000 = 380.000 + 180.000 + 150.000 = Rp710.000. Termurah = Rental C (Rp600.000), Termahal = Rental B (Rp730.000). Selisih = 730.000 − 600.000 = Rp130.000.',
+      },
+      {
+        question:
+          'Perusahaan memilih paket berlangganan internet kantor. Paket Hemat mematok biaya tetap Rp200.000/bulan plus Rp5.000 per GB pemakaian tambahan, sedangkan Paket Bisnis mematok biaya tetap Rp380.000/bulan plus Rp2.000 per GB pemakaian tambahan. Mulai pemakaian berapa GB keduanya tepat memiliki total tagihan yang SAMA (titik impas)?',
+        tablePrompt: {
+          caption: 'Perbandingan Skema Biaya Tetap vs Variabel',
+          headers: ['Skema Paket', 'Biaya Tetap / Bulan', 'Biaya Tambahan / GB'],
+          rows: [
+            ['Paket Hemat', 'Rp200.000', 'Rp5.000 / GB'],
+            ['Paket Bisnis', 'Rp380.000', 'Rp2.000 / GB'],
+          ],
+        },
+        options: ['A. 45 GB', 'B. 50 GB', 'C. 60 GB', 'D. 75 GB', 'E. 90 GB'],
+        answerLabel: 'C. 60 GB',
+        correctIndex: 2,
+        explanation:
+          'Samakan total biaya kedua paket pada pemakaian x GB: 200.000 + 5.000x = 380.000 + 2.000x → 3.000x = 180.000 → x = 60 GB. Pada 60 GB, keduanya tepat menagih Rp500.000; di atas 60 GB, Paket Bisnis lebih murah.',
+      },
+    ],
+    referenceSource: 'Modul Analisis Biaya, Tarif Bertingkat, & Optimasi Anggaran CAT BKN',
   },
 
   // FIGURAL

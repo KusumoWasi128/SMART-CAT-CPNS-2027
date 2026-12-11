@@ -289,10 +289,22 @@ export default function App() {
   };
 
   const openMaterialByRef = (category: Category, materialTitle: string) => {
+    const needle = materialTitle.toLowerCase();
+    const baseNeedle = needle.split('(')[0].trim();
     const found =
       ALL_MATERIALS.find(
-        (m) => m.category === category && m.title.toLowerCase().includes(materialTitle.toLowerCase())
-      ) || ALL_MATERIALS.find((m) => m.category === category);
+        (m) =>
+          m.category === category &&
+          (m.subcategory?.toLowerCase() === needle || m.title.toLowerCase().includes(needle))
+      ) ||
+      ALL_MATERIALS.find(
+        (m) =>
+          m.category === category &&
+          ((m.subcategory && needle.includes(m.subcategory.toLowerCase())) ||
+            m.title.toLowerCase().includes(baseNeedle) ||
+            (m.subcategory === 'Analisis' && needle.includes('analitis')))
+      ) ||
+      ALL_MATERIALS.find((m) => m.category === category);
     setSelectedMaterialId(found?.id || null);
     navigateTo('materi');
   };

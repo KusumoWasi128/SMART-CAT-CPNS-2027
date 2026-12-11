@@ -1,6 +1,20 @@
-import type { Difficulty, ExplanationVisual, FiguralVisual, Question } from '../../types';
+import type {
+  Difficulty,
+  ExplanationVisual,
+  FiguralVisual,
+  Question,
+  QuestionTableData,
+} from '../../types';
 
 export type RawQuestion = Omit<Question, 'id'>;
+
+export const KECUKUPAN_DATA_OPTIONS: [string, string, string, string, string] = [
+  'Pernyataan (1) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (2) SAJA tidak cukup.',
+  'Pernyataan (2) SAJA cukup untuk menjawab pertanyaan, tetapi pernyataan (1) SAJA tidak cukup.',
+  'DUA pernyataan BERSAMA-SAMA cukup untuk menjawab pertanyaan, tetapi SATU pernyataan SAJA tidak cukup.',
+  'Pernyataan (1) SAJA cukup untuk menjawab pertanyaan dan pernyataan (2) SAJA cukup.',
+  'Pernyataan (1) dan pernyataan (2) tidak cukup untuk menjawab pertanyaan.',
+];
 
 export function shuffleOptions(
   correct: string,
@@ -91,7 +105,8 @@ export class QuestionCollector {
     tip: string,
     seed: number,
     figural?: FiguralVisual,
-    explanationVisual?: ExplanationVisual
+    explanationVisual?: ExplanationVisual,
+    tablePrompt?: QuestionTableData
   ) {
     const q = question.trim();
     if (this.used.has(q)) return;
@@ -102,12 +117,58 @@ export class QuestionCollector {
       subcategory,
       difficulty,
       question: q,
+      tablePrompt,
       options,
       correctIndex,
       explanation,
       materialRef,
       tip,
       figural,
+      explanationVisual,
+    });
+  }
+
+  pushSufficiencyQ(
+    difficulty: Difficulty,
+    question: string,
+    statement1: string,
+    statement2: string,
+    answerLetter: 'A' | 'B' | 'C' | 'D' | 'E',
+    explanation: string,
+    tip: string,
+    explanationVisual?: ExplanationVisual,
+    caption?: string
+  ) {
+    const q = question.trim();
+    if (this.used.has(q)) return;
+    this.used.add(q);
+    const letterToIndex: Record<'A' | 'B' | 'C' | 'D' | 'E', number> = {
+      A: 0,
+      B: 1,
+      C: 2,
+      D: 3,
+      E: 4,
+    };
+    this.list.push({
+      category: 'TIU',
+      subcategory: 'Kecukupan Data',
+      difficulty,
+      question: q,
+      tablePrompt: {
+        variant: 'statements',
+        caption:
+          caption ??
+          'Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan tersebut:',
+        rows: [
+          ['(1)', statement1],
+          ['(2)', statement2],
+        ],
+      },
+      options: KECUKUPAN_DATA_OPTIONS,
+      correctIndex: letterToIndex[answerLetter],
+      explanation,
+      materialRef: 'Kecukupan Data',
+      tip,
       explanationVisual,
     });
   }

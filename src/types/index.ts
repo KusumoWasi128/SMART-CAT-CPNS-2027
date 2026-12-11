@@ -144,12 +144,24 @@ export type ExplanationVisual =
       conclusion: string;
     };
 
+export interface QuestionTableData {
+  caption?: string;
+  headers?: string[];
+  rows: string[][];
+  /** Optional [rowIdx, colIdx] pairs (0-based into rows) highlighted as target cells */
+  highlightCells?: Array<[number, number]>;
+  /** 'statements' renders structured Pernyataan (1) & (2) cards for Kecukupan Data */
+  variant?: 'table' | 'statements';
+}
+
 export interface Question {
   id: string;
   category: Category;
   subcategory: string;
   difficulty: Difficulty;
   question: string;
+  /** Optional structured data table or statements block (Deret Tabel, Kecukupan Data, Perbandingan Biaya) */
+  tablePrompt?: QuestionTableData;
   options: [string, string, string, string, string];
   /** For TWK & TIU: index 0..4 of the correct option */
   correctIndex?: number;
@@ -168,6 +180,7 @@ export interface Question {
 
 export interface StudyExample {
   question: string;
+  tablePrompt?: QuestionTableData;
   options: string[];
   answerLabel: string;
   explanation: string;
@@ -179,7 +192,8 @@ export interface StudyExample {
 
 export interface ConceptVisualItem {
   caption: string;
-  visual: ExplanationVisual;
+  tablePrompt?: QuestionTableData;
+  visual?: ExplanationVisual;
   figural?: FiguralVisual;
   correctIndex?: number;
 }

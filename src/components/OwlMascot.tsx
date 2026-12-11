@@ -262,7 +262,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
             SMART CAT CPNS 2027
           </h2>
           <p className="text-xs font-medium text-[var(--neu-text-muted)]">
-            Belajar SKD · Bank Soal 1.500 Butir · Simulasi Offline
+            Belajar SKD · Bank Soal 1.700 Butir · Simulasi Offline
           </p>
         </div>
       </div>

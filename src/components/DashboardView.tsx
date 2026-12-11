@@ -398,17 +398,20 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
           {/* Quick Category Launchers */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-            {(['TWK', 'TIU', 'TKP'] as const).map((cat) => (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => onStartPracticeCategory(cat)}
-                className="neu-btn p-3 text-left space-y-0.5"
-              >
-                <p className="text-xs font-extrabold text-[#269B63]">Latihan {cat}</p>
-                <p className="text-[11px] text-[var(--neu-text-muted)]">500 butir siap uji</p>
-              </button>
-            ))}
+            {(['TWK', 'TIU', 'TKP'] as const).map((cat) => {
+              const catTotal = ALL_QUESTIONS.filter((q) => q.category === cat).length;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => onStartPracticeCategory(cat)}
+                  className="neu-btn p-3 text-left space-y-0.5"
+                >
+                  <p className="text-xs font-extrabold text-[#269B63]">Latihan {cat}</p>
+                  <p className="text-[11px] text-[var(--neu-text-muted)]">{catTotal} butir siap uji</p>
+                </button>
+              );
+            })}
           </div>
         </div>
 

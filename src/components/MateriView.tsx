@@ -17,6 +17,7 @@ import type { Category, StudyModule } from '../types';
 import { OwlMascot } from './OwlMascot';
 import { FiguralDiagram } from './FiguralDiagram';
 import { ExplanationDiagram } from './ExplanationDiagram';
+import { QuestionTable } from './QuestionTable';
 
 interface MateriViewProps {
   completedModules: string[];
@@ -168,11 +169,14 @@ export const MateriView: React.FC<MateriViewProps> = ({
                     <p className="text-xs sm:text-sm font-semibold text-[var(--neu-text)]">
                       {cv.caption}
                     </p>
-                    <ExplanationDiagram
-                      visual={cv.visual}
-                      figural={cv.figural}
-                      correctIndex={cv.correctIndex}
-                    />
+                    {cv.tablePrompt && <QuestionTable data={cv.tablePrompt} />}
+                    {cv.visual && (
+                      <ExplanationDiagram
+                        visual={cv.visual}
+                        figural={cv.figural}
+                        correctIndex={cv.correctIndex}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -256,6 +260,7 @@ export const MateriView: React.FC<MateriViewProps> = ({
             <p className="text-sm sm:text-base font-medium text-[var(--neu-text)]">
               {activeQuiz.question}
             </p>
+            {activeQuiz.tablePrompt && <QuestionTable data={activeQuiz.tablePrompt} />}
             {activeQuiz.figural && (
               <FiguralDiagram figural={activeQuiz.figural} />
             )}
@@ -389,7 +394,10 @@ export const MateriView: React.FC<MateriViewProps> = ({
               Materi Pembelajaran SKD
             </h1>
             <p className="text-sm text-[var(--neu-text-muted)] max-w-2xl">
-              {ALL_MATERIALS.length} modul terstruktur mencakup TWK (12 modul), TIU Verbal-Numerik-Figural (15 modul), dan TKP (12 modul).
+              {ALL_MATERIALS.length} modul terstruktur mencakup TWK (
+              {ALL_MATERIALS.filter((m) => m.category === 'TWK').length} modul), TIU Verbal-Numerik-Figural (
+              {ALL_MATERIALS.filter((m) => m.category === 'TIU').length} modul), dan TKP (
+              {ALL_MATERIALS.filter((m) => m.category === 'TKP').length} modul).
             </p>
           </div>
         </div>
